@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>臨床讀片模擬器</title>
+<meta name="claude:search" content="腰薦椎臨床讀片模擬器。依病例自選理學檢查、定位神經根、選擇影像，再在 MRI 或 X 光示意圖上點出病灶，最後看解說與分數。傳統網站樣式的中文教學頁，有學習與測驗兩種模式與錯題重做。">
+<style>
+:root{--bg:#e4e4e4;--paper:#fff;--ink:#000;--muted:#555;--line:#a8a8a8;--bone:#b8924a;--bone-fill:#efe2c4;--bone-deep:#7a5a20;--accent:#1f3a60;--accent-soft:#dfe6ee;--clin:#9b2a1a;--clin-soft:#f6e6e0;--ok:#2a6a2a;--bad:#b00000;--nerve:#2f7d4a;--nerve-soft:#dcefe1;
+--f-display:"Times New Roman","PMingLiU","新細明體",serif;--f-body:"PMingLiU","新細明體","MingLiU","細明體","Times New Roman",serif;--f-mono:"Courier New","MingLiU",monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;padding:28px 16px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:20px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0}
+h1 span{color:var(--bone-deep)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:999px;background:var(--paper)}
+section{display:flex;flex-direction:column;gap:16px}
+h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.2;margin:0;display:flex;gap:12px;align-items:baseline}
+h2 .q{font-family:var(--f-mono);font-size:13px;color:var(--bone-deep);font-weight:500;border:1px solid var(--bone);padding:1px 7px;border-radius:4px}
+h3{font-size:17px;margin:4px 0 0}
+p{margin:0;max-width:68ch}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;max-width:68ch}
+.term{font-family:var(--f-mono);font-size:.92em;color:var(--accent)}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fig .scroll{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.cap{font-size:13px;color:var(--muted)}
+.cap b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.clin{background:var(--clin-soft);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.clin .tag{font-family:var(--f-mono);font-size:11.5px;color:var(--clin)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:12.5px;color:var(--muted);background:var(--bg)}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+details.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+details.card summary{cursor:pointer;font-weight:500;list-style:none;display:flex;gap:8px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::before{content:"Q";font-family:var(--f-mono);font-size:12px;border-radius:3px;padding:0 5px;height:fit-content;margin-top:4px}
+details.card .a{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}
+.quiz{display:flex;flex-direction:column;gap:14px}
+.qitem{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.qitem .stem{font-weight:500}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{font:inherit;font-size:15px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 10px;cursor:pointer}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:500}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{font-size:14.5px;color:var(--muted)}
+.score{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.ori,.lv{fill:#fff;font-family:var(--f-body);font-size:12px;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round}
+.steps{display:flex;flex-wrap:wrap;font-size:13px}
+.steps div{border:1px solid #999;background:#f0f0f0;padding:3px 10px;margin:0 -1px -1px 0}
+.steps div.on{background:#1f3a60;color:#fff}.steps div.past{color:#777}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.exg fieldset{border:2px groove #d0d0d0;margin:0;padding:6px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.exg legend{font-weight:bold;color:#1f3a60}
+button{font-family:var(--f-body);font-size:13px;padding:3px 12px;color:#000;background:#f0f0f0;border:1px solid #999;border-radius:2px;cursor:pointer}
+button:disabled{color:#888;cursor:default}
+.seqb{display:flex;gap:4px}.seqb button[aria-pressed="true"]{border-style:inset;font-weight:bold;color:#900}
+.opts button.picked{border-color:#1f3a60;color:#1f3a60;font-weight:bold}
+.fbx{display:flex;flex-direction:column;gap:6px;background:#f6f6f6;border:1px solid #c8c8c8;padding:8px 12px}
+.fbr{color:var(--ok);font-size:13px}.fbw{color:var(--bad);font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pair .fig svg{min-width:280px}
+#sagWrap svg,#axWrap svg,#oblWrap svg{cursor:crosshair;max-width:520px;margin:0 auto}
+.fig .scroll svg{max-width:560px;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+@media(max-width:600px){.fig svg{min-width:0}}
+</style>
+</head><body>
+<div class="wrap">
+<header>
+<div class="eyebrow">骨科學習筆記 / 臨床讀片模擬器</div>
+<h1>臨床讀片模擬器 <span>Clinical Imaging Reading Simulator</span></h1>
+<nav><a href="../">章節目錄</a><a href="../neuro-lower/">下肢神經機能階層</a><a href="../spine-imaging/">脊椎影像</a><a href="#how">使用說明</a><a href="#menu-s">病例選單</a><a href="#sim">模擬區</a><a href="#stat-s">成績與錯題</a><a href="#order">讀片順序</a></nav>
+</header>
+<section id="how">
+<h2>使用說明</h2>
+<p>一、每個病例依序有五步：病史與檢查、定位、選影像、讀片、解說。前一步完成後才會出現下一步。</p>
+<p>二、檢查由自己選，只有做了的檢查才會顯示結果。漏做關鍵檢查會在解說中指出，並扣 1 分。</p>
+<p>三、讀片時直接在示意圖上點出病灶。點錯時會顯示點到的是什麼構造。</p>
+<p>四、學習模式每一步作答後立即顯示對錯與理由，答錯可以再答一次，答對給一半分數。測驗模式每題只答一次，做完整例才看解說。</p>
+<p>五、每例滿分 10 分：關鍵檢查 1 分、定位 3 分、選影像 2 分、讀片 4 分。成績只存在目前使用的瀏覽器。</p>
+</section>
+<section id="menu-s">
+<h2>病例選單</h2>
+<div class="ctl"><label>模式：<select id="mode"><option value="learn">學習模式</option><option value="test">測驗模式</option></select></label><button id="testAll">測驗模式：隨機順序做完 4 例</button></div>
+<div id="menu"></div>
+</section>
+<section id="sim">
+<h2>模擬區</h2>
+<div id="simbody"><p>請從病例選單選一例。</p></div>
+</section>
+<section id="stat-s">
+<h2>成績與錯題</h2>
+<div id="stats"></div>
+</section>
+<section id="order">
+<h2>讀片順序</h2>
+<h3>腰椎 MRI（本模擬器用到的部分）</h3>
+<p>一、先確認序列與切面方向。軸切面要看定位線，確認切在椎間盤層級還是椎體層級。</p>
+<p>二、看矢狀 T2，找出變暗的椎間盤，以及腦脊髓液亮帶被擠窄的地方。</p>
+<p>三、到那一節的軸切面，看病灶的形態（膨出、突出、脫出、游離）、位置（中央、後外側、孔內、孔外），以及被壓到的是走行根還是出口根。</p>
+<p>四、回到臨床，確認影像上被壓的神經根與理學檢查定出的神經根一致。</p>
+<p class="cap">見：<a href="../spine-imaging/#int">脊椎影像：影像判讀順序</a></p>
+<h3>斜位 X 光</h3>
+<p>一、由第 12 肋骨或薦椎數出節段。</p>
+<p>二、每一節找出蘇格蘭犬：耳朵是上關節突，眼睛是椎弓根，脖子是峽部，前腳是下關節突。</p>
+<p>三、逐節看脖子有沒有項圈。有項圈就回到站立側位片，量前滑的程度。</p>
+<p class="cap">見：<a href="../spine-imaging/#xr">脊椎影像：腰椎 X 光</a></p>
+</section>
+<div class="src" id="src">個人學習整理。參考資料：Devlin VJ, ed. <em>Spine Secrets</em>（腰椎與薦椎、脊椎影像相關章節）；Hoppenfeld JD, Hoppenfeld S. <em>Orthopaedic Neurology</em>, 2nd ed. 病例為依筆記內容編寫的教學情境，不是真實病人。示意圖為自行繪製，不是真實影像；標示為重要補充的內容不在參考資料中。</div>
+</div>
+<script>
+/* ===== 連結與出處（公開版只需替換 LINKS 與 SRC 名稱） ===== */
+const LINKS={neuro:'../neuro-lower/',ls:'../lumbar-sacral/',xr:'../spine-imaging/#xr',def:'../spine-imaging/#choose',mri:'../spine-imaging/#mrid'};
+const SRCN={neuro:'下肢神經機能階層',ls:'腰薦椎整合筆記',xr:'脊椎影像：腰椎 X 光',def:'脊椎影像：從臨床問題選擇影像',mri:'脊椎影像：MRI 常見病灶'};
+/* ===== 檢查項目 ===== */
+const EXAMS=[
+ ['肌力','hip','髂腰肌（坐姿抬大腿）'],['肌力','quad','股四頭肌（伸膝）'],['肌力','add','內收肌群'],['肌力','ta','脛骨前肌（腳跟走路、背屈內翻）'],['肌力','ehl','伸拇長肌（大拇趾上翹）'],['肌力','gmed','臀中肌（側臥外展）'],['肌力','per','腓骨長短肌（外翻）'],['肌力','gs','腓腸肌與比目魚肌（單腳墊腳尖跳）'],['肌力','gmax','臀大肌（俯臥抬大腿）'],
+ ['感覺','sAnt','大腿前側'],['感覺','sMed','小腿與足部內側'],['感覺','sLat','小腿外側與足背'],['感覺','sLft','足外側'],['感覺','sSad','肛門周圍'],
+ ['反射','knee','髕腱反射'],['反射','ankle','跟腱反射'],['反射','anal','肛門反射'],
+ ['其他','slr','直腿抬高'],['其他','ham','膕旁肌觸診'],['其他','blad','排尿情形']];
+const N='兩側正常。';
+const ROOTS=['L2','L3','L4','L5','S1','S2 到 S4（馬尾）','非根性'];
+const SITES=['L3-4 後外側','L4-5 後外側','L4-5 極外側','L5-S1 後外側','L5-S1 極外側','L4-5 中央大型脫出','後方元件（峽部）'];
+const IMGS=[['xr',''],['obl','斜位 X 光'],['flex','屈曲伸展片'],['full','全脊椎站立片'],['mri',''],['gd','腰椎 MRI，加顯影劑']];
+const TERMS=['膨出','突出','脫出','游離'];
+/* ===== 病例 ===== */
+const CASES=[
+{id:1,title:'搬重物後的單側腿痛',
+ hist:'45 歲男性，三週前搬重物後開始下背痛。之後左腿痛由臀部延伸到小腿外側與足背，保守治療後仍未改善。排尿正常。',
+ res:{hip:N,quad:N,add:N,ta:N,ehl:'左側 4 分，右側 5 分。',gmed:'左側 4+ 分，右側 5 分。',per:N,gs:'兩側單腳墊腳尖跳各 5 次，正常。',gmax:N,sAnt:N,sMed:N,sLat:'左側感覺遲鈍，右側正常。',sLft:N,sSad:'正常。',knee:'兩側對稱，正常。',ankle:'兩側對稱，正常。',anal:'正常。',slr:'左側陽性，引發左腿痛。',ham:'無明顯緊繃。',blad:'正常。'},
+ key:['ehl','sLat','knee','ankle'],
+ keyWhy:'L5 沒有容易引出的反射，所以要靠伸拇長肌與小腿外側、足背感覺定位，並確認髕腱與跟腱反射正常，才能排除 L4 與 S1。',
+ loc:{root:'L5',site:'L4-5 後外側',alt:'L5-S1 極外側'},
+ locWhy:'伸拇長肌無力與小腿外側、足背感覺遲鈍都屬於 L5，髕腱與跟腱反射正常，所以不是 L4 也不是 S1。神經根在同號椎弓根下方出孔，椎弓根位在椎體上三分之一，所以出口根不經過下方的椎間盤；L4-5 後外側突出壓到的是正要跨過這個椎間盤的 L5 走行根。L5-S1 極外側突出也會壓到 L5 出口根，但較少見，因此只給一半分數。',
+ locSrc:[['neuro',''],['ls','']],
+ img:{need:['xr','mri'],bad:['obl','flex','full','gd'],neu:[]},
+ imgWhy:'單一節段的根痛先照站立腰椎正側位片，神經根與椎間盤則要靠 MRI。顯影劑只用於懷疑感染、硬膜內腫瘤或術後；斜位片只在懷疑峽部問題時加照；屈曲伸展片用於懷疑不穩定；全脊椎站立片用於整條脊椎的問題。',
+ imgSrc:[['def',''],['mri','']],
+ read:{kind:'mri',deg:['L4-5'],level:'L4-5',les:{t:'pl',side:'L'},term:'突出',
+  why:'矢狀 T2 上 L4-5 椎間盤變暗，代表脫水退化。正中矢狀切面不經過偏向一側的突出，所以要到 L4-5 軸切面找病灶。軸切面上病人左側在影像右側。椎間盤左後外側有局部凸出，凸出的基底寬於深度，所以是突出。被壓到的是硬膜囊前外側的左側 L5 走行根；椎間孔內的 L4 出口根沒有受壓。',
+  src:[['mri','']],
+  legend:['突出的椎間盤','受壓的左側 L5 走行根','左側 L4 出口根，在椎間孔內，未受壓','硬膜囊']},
+ clin:'每次看診都重做神經機能階層檢查。沒有客觀神經缺損，且肌電圖不支持時，繼續保守治療。',clinSrc:[['neuro','']]},
+{id:2,title:'墊腳尖無力的腿痛',
+ hist:'38 歲女性，兩週前彎腰提重物後，右腿痛由臀部延伸到小腿後側與足外側。排尿正常。',
+ res:{hip:N,quad:N,add:N,ta:N,ehl:N,gmed:N,per:'右側 4 分，左側 5 分。',gs:'右側單腳墊腳尖跳只能 2 次，左側 5 次。',gmax:'右側 4+ 分，左側 5 分。',sAnt:N,sMed:N,sLat:N,sLft:'右側感覺遲鈍，左側正常。',sSad:'正常。',knee:'兩側對稱，正常。',ankle:'右側減弱，左側正常。',anal:'正常。',slr:'右側陽性，引發右腿痛。',ham:'無明顯緊繃。',blad:'正常。'},
+ key:['gs','per','ankle','sLft'],
+ keyWhy:'腓腸肌與比目魚肌力量太大，徒手測不出輕微無力，所以要請病人單腳墊腳尖跳約 5 次。S1 的肌力、跟腱反射與足外側感覺三者合看。',
+ loc:{root:'S1',site:'L5-S1 後外側'},
+ locWhy:'外翻與墊腳尖無力、跟腱反射下降、足外側感覺遲鈍都屬於 S1。L5-S1 後外側突出壓到的是正要跨過這個椎間盤的 S1 走行根；L5 出口根在這一層已經位在椎間孔內，因此通常壓不到。',
+ locSrc:[['neuro',''],['ls','']],
+ img:{need:['xr','mri'],bad:['obl','flex','full','gd'],neu:[]},
+ imgWhy:'與單側 L5 根痛相同：先照站立腰椎正側位片，再以不加顯影劑的 MRI 看椎間盤與神經根。',
+ imgSrc:[['def',''],['mri','']],
+ read:{kind:'mri',deg:['L5-S1'],level:'L5-S1',les:{t:'ext',side:'R'},term:'脫出',
+  why:'矢狀 T2 上 L5-S1 椎間盤變暗。L5-S1 軸切面上病人右側在影像左側。凸出部分比它與椎間盤相連的地方寬，也就是頭比脖子寬，所以是脫出。被壓到的是右側 S1 走行根；右側 L5 出口根在椎間孔內，沒有受壓。',
+  src:[['mri','']],
+  legend:['脫出的椎間盤','受壓的右側 S1 走行根','右側 L5 出口根，在椎間孔內，未受壓','硬膜囊']},
+ clin:'重要補充：脫出與游離的碎片會往上或往下移位，所以要在矢狀切面上追蹤它的位置。',clinSrc:[['mri','']]},
+{id:4,title:'腰痛合併排尿困難',
+ hist:'52 歲男性，下背痛兩週。昨晚起兩腿都痛，會陰部麻木，今天早上解不出小便。',
+ res:{hip:N,quad:N,add:N,ta:N,ehl:'兩側 4 分。',gmed:'兩側 4+ 分。',per:'兩側 4 分。',gs:'兩側單腳墊腳尖跳各只能 2 次。',gmax:'兩側 4+ 分。',sAnt:N,sMed:N,sLat:'兩側感覺遲鈍。',sLft:'兩側感覺遲鈍。',sSad:'肛門周圍三圈的感覺都減退。',knee:'兩側對稱，正常。',ankle:'兩側減弱。',anal:'消失。',slr:'兩側陽性。',ham:'無明顯緊繃。',blad:'解不出小便，下腹部膀胱脹。'},
+ key:['sSad','anal','blad'],
+ keyWhy:'懷疑馬尾受壓時，一定要查肛門周圍感覺與肛門反射，並問排尿情形。S2 到 S4 是膀胱運動的主要來源。',
+ loc:{root:'S2 到 S4（馬尾）',site:'L4-5 中央大型脫出'},
+ locWhy:'兩側 L5 與 S1 都受影響，再加上 S2 到 S4 的感覺、肛門反射與膀胱，代表多條神經根同時受壓。S2 到 S4 位在馬尾內；中央大型突出或中央狹窄會一次壓到多根，因此出現馬鞍區麻木、肛門反射消失與膀胱異常。',
+ locSrc:[['neuro','']],
+ img:{need:['mri'],bad:['obl','flex','full','gd'],neu:['xr']},
+ imgWhy:'要直接看到中央管被壓迫只能靠 MRI，所以 MRI 一項就給滿分。站立正側位片可以照，但不能取代 MRI。重要補充：馬尾症候群要緊急安排 MRI 並評估減壓手術，不應等待。',
+ imgSrc:[['def','']],
+ read:{kind:'mri',deg:['L4-5'],level:'L4-5',ext:'L4-5',les:{t:'cen'},term:'脫出',
+  why:'矢狀 T2 上 L4-5 椎間盤後方有一團與椎間盤相連的暗色組織，往下延伸超出椎間隙的高度，所以是脫出。L4-5 軸切面上脫出物位在中央，把硬膜囊擠成後方一條新月形，兩側 L5 走行根與其餘馬尾都被擠到後方。',
+  src:[['mri','']],
+  legend:['中央脫出的椎間盤','兩側受壓的 L5 走行根','被擠到後方的硬膜囊與馬尾']},
+ clin:'這個病人的 L4 功能（脛骨前肌、髕腱反射、小腿內側感覺）正常，與 L4-5 層級吻合，因為 L4 出口根在這一層已經位在椎間孔內，中央的脫出壓不到它。',clinSrc:[['neuro',''],['ls','']]},
+{id:5,title:'青少年運動員的下背痛',
+ hist:'16 歲體操選手，近幾個月運動後下背痛，休息後減輕。沒有腿痛，也沒有麻木。',
+ res:{hip:N,quad:N,add:N,ta:N,ehl:N,gmed:N,per:N,gs:'兩側單腳墊腳尖跳各 5 次，正常。',gmax:N,sAnt:N,sMed:N,sLat:N,sLft:N,sSad:'正常。',knee:'兩側對稱，正常。',ankle:'兩側對稱，正常。',anal:'正常。',slr:'兩側受限於大腿後側緊繃，沒有引發腿痛。',ham:'兩側膕旁肌緊繃。',blad:'正常。'},
+ key:['ham','ehl','sLat'],
+ keyWhy:'L5-S1 滑脫會牽扯 L5 與 S1，造成膕旁肌痙攣。也要確認 L5 根沒有受累，例如伸拇長肌與足背感覺，因為合併突出時會出現 L5 的症狀。',
+ loc:{root:'非根性',site:'後方元件（峽部）'},
+ locWhy:'神經學檢查正常，只有膕旁肌緊繃，所以不是單一神經根受壓。青少年運動後背痛加上膕旁肌緊繃，要想到峽部解離與滑脫；解離最常見於 L5，其次是 L4。',
+ locSrc:[['neuro',''],['ls','']],
+ img:{need:['xr','obl'],bad:['full','gd'],neu:['mri','flex']},
+ imgWhy:'單一節段問題先照站立正側位片，懷疑峽部問題才加照斜位片。站著照是因為滑脫在站立時加重，平躺時剪力消失而縮回。',
+ imgSrc:[['def',''],['xr','']],
+ read:{kind:'xr',level:'L5',
+  viewQ:{q:'哪一張片子看得到峽部斷裂？',opts:['站立前後位','站立側位','斜位'],a:'斜位',why:'峽部是外側的小骨橋。正面時它疊在椎弓根後方，側面時左右兩側重疊，轉 45 度後同側的後方元件才沿著光束展開。'},
+  gradeQ:{q:'依站立側位片，L5 前滑屬於第幾級？',opts:['一級（25% 以內）','二級（25% 到 50%）','三級（50% 到 75%）','四級（超過 75%）'],a:'一級（25% 以內）',why:'把 S1 上終板分成四等份，L5 後下角落在第一個四分之一以內，所以是一級。分級的名稱 Meyerding 是書外名稱；疼痛與分級不一定相關。'},
+  why:'斜位片上 L5 的脖子有一條橫過去的暗線，也就是蘇格蘭犬戴上項圈，代表峽部斷裂。峽部位在椎弓根下緣假想線上，上下關節突的力量都經過它，所以斷裂出現在脖子。',
+  src:[['xr',''],['ls','']],
+  legend:['鼻子：橫突（重要補充，書中未列鼻子）','耳朵：上關節突','眼睛：椎弓根','脖子：峽部，L5 這裡有項圈','前腳：下關節突','身體：椎板','後腳：對側下關節突','尾巴：棘突'],
+  latLegend:['L5 後下角','S1 上終板，黃線分成四等份']},
+ clin:'症狀加劇時常合併椎間盤突出，而且位置比骨病變高一節：L5 解離常合併 L4-5 突出，會出現直腿抬高陽性、伸趾無力與足背感覺變差。重要補充：每張斜位片主要顯示靠近底片的一側，所以左右要各照一張。',clinSrc:[['neuro',''],['xr','']]}
+];
+const KN={sub:'皮下脂肪',gut:'腹腔內容物',psoas:'腰大肌',pm:'背側肌群',efat:'硬膜外脂肪',disc:'椎間盤',ffat:'椎間孔脂肪',froot:'出口根',sac:'硬膜囊',trav:'走行根',cauda:'馬尾',facet:'小面關節',lam:'椎板與棘突',lf:'黃韌帶',lesion:'病灶',fat:'皮下脂肪',sp:'棘突',csf:'硬膜囊（腦脊髓液）',conus:'脊髓圓錐',body:'椎體',
+ xbody:'椎體',tp:'橫突（鼻子）',sap:'上關節突（耳朵）',ped:'椎弓根（眼睛）',pars:'峽部（脖子）',iap:'下關節突（前腳）',ciap:'對側下關節突（後腳）',spx:'棘突（尾巴）',xsac:'薦椎',sacr:'薦椎',olam:'椎板（身體）',ssap:'薦椎上關節突'};
+const LOOKUP=`<div class="tbl"><table><tr><th>層級</th><th>肌肉</th><th>反射</th><th>感覺</th></tr>
+<tr><td>L4</td><td>脛骨前肌</td><td>髕腱反射</td><td>小腿與足部內側</td></tr>
+<tr><td>L5</td><td>伸拇長肌、伸趾長短肌、臀中肌</td><td>沒有容易引出的反射</td><td>小腿外側與足背</td></tr>
+<tr><td>S1</td><td>腓骨長短肌、腓腸肌與比目魚肌、臀大肌</td><td>跟腱反射</td><td>足外側與部分足底</td></tr>
+<tr><td>S2 到 S4</td><td>足內在肌、膀胱</td><td>肛門反射</td><td>肛門周圍同心圓</td></tr></table></div>
+<p class="cap">見：<a href="${LINKS.neuro}">下肢神經機能階層</a></p>`;
+
+/* ===== 示意圖（純函式，回傳 SVG 字串） ===== */
+const RAD=Math.PI/180,dA=a=>[-Math.cos(a*RAD),Math.sin(a*RAD)],nU=a=>[-Math.sin(a*RAD),-Math.cos(a*RAD)],pB=a=>[Math.cos(a*RAD),-Math.sin(a*RAD)];
+const add=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k],pt=p=>p[0].toFixed(1)+' '+p[1].toFixed(1),poly=ps=>'M'+ps.map(pt).join(' L')+' Z';
+const NUM=(x,y,n)=>`<g class="mk" pointer-events="none"><circle cx="${x}" cy="${y}" r="6.5" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000">${n}</text></g>`;
+const ORI=(x,y,t,anc)=>`<text x="${x}" y="${y}" class="ori" text-anchor="${anc||'start'}">${t}</text>`;
+/* 腰椎正中矢狀幾何：由 S1 上終板往上堆，角度為終板前端下傾的度數 */
+function spineGeo(slip){
+  const W=64,seq=[['L5-S1','d',10,26],['L5','b',34,18],['L4-5','d',13,12],['L4','b',34,7],['L3-4','d',13,3],['L3','b',33,-2],['L2-3','d',12,-6],['L2','b',32,-9],['L1-2','d',11,-12],['L1','b',31,-14],['T12-L1','d',9,-16],['T12','b',30,-18]];
+  let p=[226,372],a=40;const S1A=add(p,dA(40),62),eps=[{p,a,ant:S1A}],out=[];
+  seq.forEach(([n,t,h,a2],i)=>{let p2=add(p,nU((a+a2)/2),h);if(i===0&&slip)p2=add(p2,dA(40),slip*62);const ant2=add(p2,dA(a2),W);const lowAnt=add(p,dA(a),i===0?62:W);out.push({n,t,q:[ant2,p2,p,lowAnt],aU:a2,aL:a});eps.push({p:p2,a:a2,ant:ant2});p=p2;a=a2;});
+  return {els:out,eps,S1:{p:[226,372],ant:S1A}};
+}
+const SAGC={T1:{mar:'#cfcfcf',ann:'#2a2a2a',nuc:'#8a8a8a',deg:'#6a6a6a',csf:'#4d4d4d',root:'#7a7a7a',mus:'#808080',fat:'#f2f2f2',cor:'#151515',gut:'#5a5a5a',her:'#5a5a5a',cord:'#8a8a8a'},
+ T2:{mar:'#6e6e6e',ann:'#707070',nuc:'#f2f2f2',deg:'#3a3a3a',csf:'#f2f2f2',root:'#4a4a4a',mus:'#555555',fat:'#8a8a8a',cor:'#151515',gut:'#3a3a3a',her:'#3a3a3a',cord:'#6a6a6a'}};
+/* o: {seq, deg:[levels], ext:level|null, reveal, debug, loc:level|null, hit:level} */
+function sagSVG(o){
+  const c=SAGC[o.seq],g=spineGeo(0),els=g.els,eps=g.eps;
+  let s=`<svg viewBox="0 0 360 470" class="fsvg" role="img" aria-label="腰椎正中矢狀切面示意"><rect width="360" height="470" fill="#000"/><rect x="18" y="0" width="324" height="470" fill="${c.gut}"/><g transform="translate(0,-20)">`;
+  /* 椎管後緣、硬膜囊 */
+  const top=eps.slice().reverse();
+  const inner=top.map(e=>add(e.p,pB(e.a),3)),outer=top.map(e=>add(e.p,pB(e.a),30));
+  const sacBot=add(add(g.S1.p,[0.64,0.77],46),pB(50),3),sacBot2=add(add(g.S1.p,[0.64,0.77],40),pB(50),16);
+  /* 後方軟組織：由椎管外緣到皮下 */
+  s+=`<path d="M${pt([outer[0][0],0])} L${outer.map(pt).join(' L')} L${pt([outer[outer.length-1][0]+40,520])} L318 520 L318 0 Z" fill="${c.mus}"/><rect x="318" y="0" width="24" height="520" fill="${c.fat}" data-k="fat"/>`;
+  /* 棘突 */
+  els.filter(e=>e.t==='b').forEach(e=>{const m=add(e.q[1],[e.q[2][0]-e.q[1][0],e.q[2][1]-e.q[1][1]],0.5),pa=pB((e.aU+e.aL)/2),b0=add(m,pa,36),w=14;s+=`<path d="${poly([add(b0,[0,-w],1),add(add(b0,pa,46),[0,-w+2],1),add(add(b0,pa,46),[0,w-2],1),add(b0,[0,w],1)])}" fill="${c.mar}" stroke="${c.cor}" stroke-width="2.5" data-k="sp"/>`;});
+  /* 硬膜囊 */
+  s+=`<path d="M${pt([inner[0][0],0])} L${inner.map(pt).join(' L')} L${pt(sacBot)} L${pt(sacBot2)} L${outer.slice().reverse().map(pt).join(' L')} L${pt([outer[0][0],0])} Z" fill="${c.csf}" data-k="csf"/>`;
+  /* 圓錐與馬尾 */
+  const T=eps[eps.length-1],L12=eps[eps.length-4];
+  const cx0=add(T.p,pB(T.a),16),cx1=add(L12.p,pB(L12.a),15);
+  s+=`<path d="M${pt([cx0[0]-6,0])} L${pt([cx0[0]+6,0])} L${pt([cx1[0]+5,cx1[1]-30])} L${pt(cx1)} L${pt([cx1[0]-5,cx1[1]-30])} Z" fill="${c.cord}" data-k="conus"/>`;
+  [9,15,21].forEach(d=>{const ps=top.slice(3).map(e=>add(e.p,pB(e.a),d));s+=`<path d="M${ps.map(pt).join(' L')}" stroke="${c.root}" stroke-width="1.5" fill="none" data-k="cauda"/>`;});
+  /* 薦椎 */
+  const P0=g.S1.p,A0=g.S1.ant;
+  s+=`<path d="${poly([A0,P0,add(P0,[0.64,0.77],100),add(A0,[0.55,0.83],96)])}" fill="${c.mar}" stroke="${c.cor}" stroke-width="3" data-k="sacr"/>`;
+  /* 椎體與椎間盤 */
+  els.forEach(e=>{
+    if(e.t==='b'){s+=`<path d="${poly(e.q)}" fill="${c.mar}" stroke="${c.cor}" stroke-width="3" data-k="body"/>`;return;}
+    const k='d'+e.n.replace('-','');const deg=(o.deg||[]).includes(e.n);
+    s+=`<path d="${poly(e.q)}" fill="${c.ann}" data-k="${k}"/>`;
+    const cen=e.q.reduce((m,p)=>[m[0]+p[0]/4,m[1]+p[1]/4],[0,0]);const nq=e.q.map(p=>[cen[0]+(p[0]-cen[0])*0.72,cen[1]+(p[1]-cen[1])*0.5]);
+    s+=`<path d="${poly(nq)}" fill="${deg?c.deg:c.nuc}" data-k="${k}" stroke="none"/>`;
+    if(o.ext===e.n){/* 中央大型脫出：脖子窄、頭寬，往下超出椎間隙 */
+      const pu=e.q[1],pl=e.q[2],pa=pB((e.aU+e.aL)/2),dn=[-(nU(e.aL)[0]),-(nU(e.aL)[1])];
+      const n1=add(pu,dn,1.5),n2=add(pl,dn,-1.5);
+      const h1=add(add(n1,pa,15),dn,-3),h2=add(add(n2,pa,24),dn,16),h3=add(add(n2,pa,10),dn,22);
+      s+=`<path d="M${pt(n1)} C${pt(add(n1,pa,6))} ${pt(add(h1,pa,8))} ${pt(add(h1,pa,10))} S${pt(add(h2,pa,4))} ${pt(h2)} S${pt(h3)} ${pt(h3)} C${pt(add(h3,pa,-4))} ${pt(add(n2,pa,2))} ${pt(n2)} Z" fill="${c.her}" stroke="${o.debug?'red':c.cor}" stroke-width="${o.debug?4:1}" data-k="lesion"/>`;
+    }
+  });
+  /* 節段標示 */
+  els.filter(e=>e.t==='b').forEach(e=>{const m=add(e.q[0],[e.q[3][0]-e.q[0][0],e.q[3][1]-e.q[0][1]],0.5);s+=`<text x="${(m[0]-8).toFixed(0)}" y="${(m[1]+4).toFixed(0)}" class="lv" text-anchor="end">${e.n}</text>`;});
+  s+=`<text x="${(A0[0]-4).toFixed(0)}" y="${(A0[1]+26).toFixed(0)}" class="lv" text-anchor="end">S1</text>`;
+  /* 定位線 */
+  if(o.loc){const e=els.find(x=>x.n===o.loc);const m1=add(e.q[0],[e.q[3][0]-e.q[0][0],e.q[3][1]-e.q[0][1]],0.5),m2=add(e.q[1],[e.q[2][0]-e.q[1][0],e.q[2][1]-e.q[1][1]],0.5);const dv=[m2[0]-m1[0],m2[1]-m1[1]],L=Math.hypot(...dv),u=[dv[0]/L,dv[1]/L];s+=`<line x1="${pt(add(m1,u,-40)).replace(' ','" y1="')}" x2="${pt(add(m2,u,150)).replace(' ','" y2="')}" stroke="#ffd400" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"/>`;}
+  /* 點擊判定區：整個目標椎間盤加 6 px 容錯 */
+  if(o.hit){const e=els.find(x=>x.n===o.hit);s+=`<path d="${poly(e.q)}" fill="${o.debug?'rgba(255,0,0,.35)':'transparent'}" stroke="${o.debug?'red':'transparent'}" stroke-width="4" stroke-linejoin="round" data-k="hit" class="hz"/>`;
+    if(o.ext){/* 脫出本身也算命中 */}
+  }
+  if(o.reveal&&o.hit){const e=els.find(x=>x.n===o.hit);const m=add(e.q[1],[e.q[2][0]-e.q[1][0],e.q[2][1]-e.q[1][1]],0.5);const cen=e.q.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);s+=o.ext?NUM(m[0]+44,m[1]-14,1):NUM(cen[0],cen[1],1);}
+  s+='</g>'+ORI(24,16,'上')+ORI(24,462,'前')+ORI(312,462,'後','end')+`<text x="312" y="16" class="ori" text-anchor="end">${o.seq}</text></svg>`;
+  return s;
+}
+/* 椎間盤層級軸切 T2；lesion: null | {t:'pl',side:'L'|'R'} | {t:'ext',side} | {t:'cen'} */
+const AXC={fat:'#8a8a8a',mus:'#505050',mar:'#7a7a7a',cor:'#151515',csf:'#f2f2f2',root:'#3a3a3a',lig:'#202020',nuc:'#e6e6e6',deg:'#3f3f3f',ann:'#222',gut:'#353535',her:'#3f3f3f'};
+const AXR={'L3-4':['L4','L3'],'L4-5':['L5','L4'],'L5-S1':['S1','L5']};
+function axSVG(level,les,o){o=o||{};const c=AXC,R=AXR[level],L5=level==='L5-S1';const sacR=L5?27:31;
+  let s=`<svg viewBox="0 0 360 300" class="fsvg" role="img" aria-label="${level} 椎間盤層級軸切示意"><rect width="360" height="300" fill="#000"/><ellipse cx="180" cy="160" rx="176" ry="136" fill="${c.fat}" data-k="sub"/><ellipse cx="180" cy="160" rx="164" ry="124" fill="${c.gut}" data-k="gut"/>`;
+  s+=`<g data-k="psoas" fill="${c.mus}"><ellipse cx="92" cy="98" rx="34" ry="28"/><ellipse cx="268" cy="98" rx="34" ry="28"/></g>`;
+  s+=`<g data-k="pm" fill="${c.mus}"><ellipse cx="140" cy="248" rx="34" ry="30"/><ellipse cx="220" cy="248" rx="34" ry="30"/><ellipse cx="88" cy="228" rx="26" ry="34"/><ellipse cx="272" cy="228" rx="26" ry="34"/></g>`;
+  s+=`<path d="M130 148 Q138 121 180 121 Q222 121 230 148 Q236 208 180 208 Q124 208 130 148 Z" fill="${c.fat}" data-k="efat"/>`;
+  s+=`<g data-k="disc"><ellipse cx="180" cy="80" rx="64" ry="42" fill="${c.ann}"/><ellipse cx="180" cy="80" rx="48" ry="30" fill="${o.deg?c.deg:c.nuc}"/></g>`;
+  s+=`<g data-k="ffat" fill="${c.fat}"><ellipse cx="114" cy="134" rx="17" ry="13"/><ellipse cx="246" cy="134" rx="17" ry="13"/></g><g data-k="froot" fill="${c.root}"><circle cx="112" cy="136" r="6.5"/><circle cx="248" cy="136" r="6.5"/></g>`;
+  /* 硬膜囊：中央脫出時被擠成後方新月形 */
+  if(les&&les.t==='cen') s+=`<path d="M${180-sacR} 156 Q180 174 ${180+sacR} 156 Q${180+sacR} 172 180 171 Q${180-sacR} 172 ${180-sacR} 156 Z" fill="${c.csf}" data-k="sac"/>`;
+  else s+=`<ellipse cx="180" cy="148" rx="${sacR}" ry="22" fill="${c.csf}" data-k="sac"/>`;
+  /* 走行根 */
+  const tr={R:[180-23,140],L:[180+23,140]};let trv='';
+  ['R','L'].forEach(sd=>{let [x,y]=tr[sd];const hit=les&&les.side===sd;if(les&&les.t==='cen')return;if(hit){const dx=sd==='R'?-1:1;trv+=`<ellipse cx="${x+dx*9}" cy="${y+(les.t==='ext'?14:6)}" rx="6.5" ry="2.6" fill="${c.root}"/>`;}else trv+=`<circle cx="${x}" cy="${y}" r="4.8" fill="${c.root}"/>`;});
+  s+=`<g data-k="trav">${trv}</g>`;
+  if(!(les&&les.t==='cen')) s+=`<g data-k="cauda" fill="${c.root}"><circle cx="172" cy="160" r="3.2"/><circle cx="180" cy="163" r="3.2"/><circle cx="188" cy="160" r="3.2"/><circle cx="176" cy="154" r="2.8"/><circle cx="184" cy="154" r="2.8"/></g>`;
+  else s+=`<g data-k="cauda" fill="${c.root}"><circle cx="168" cy="166" r="2.4"/><circle cx="174" cy="168" r="2.4"/><circle cx="180" cy="168.5" r="2.4"/><circle cx="186" cy="168" r="2.4"/><circle cx="192" cy="166" r="2.4"/></g>`;
+  /* 小面關節：上關節突在前外，下關節突在後內；L5-S1 較偏冠狀 */
+  const rot=L5?34:18,jl=L5?[[142,176],[118,206]]:[[138,172],[124,212]];
+  s+=`<g data-k="facet"><ellipse cx="124" cy="186" rx="13" ry="22" transform="rotate(${rot} 124 186)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><ellipse cx="140" cy="198" rx="11" ry="19" transform="rotate(${rot} 140 198)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><ellipse cx="236" cy="186" rx="13" ry="22" transform="rotate(${-rot} 236 186)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><ellipse cx="220" cy="198" rx="11" ry="19" transform="rotate(${-rot} 220 198)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><line x1="${jl[0][0]}" y1="${jl[0][1]}" x2="${jl[1][0]}" y2="${jl[1][1]}" stroke="${c.cor}" stroke-width="2.5"/><line x1="${360-jl[0][0]}" y1="${jl[0][1]}" x2="${360-jl[1][0]}" y2="${jl[1][1]}" stroke="${c.cor}" stroke-width="2.5"/></g>`;
+  s+=`<g data-k="lam"><path d="M140 210 L172 232 L188 232 L220 210 L224 222 L188 246 L172 246 L136 222 Z" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><rect x="173" y="244" width="14" height="30" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/></g>`;
+  s+=`<path d="M138 176 Q160 196 180 198 Q200 196 222 176" fill="none" stroke="${c.lig}" stroke-width="6" data-k="lf"/>`;
+  /* 病灶 */
+  let lp='',mk=null;
+  if(les){const sg=les.side==='L'?1:-1,X=x=>180+sg*(x-180);
+    if(les.t==='pl'){/* 突出：基底寬於深度 */lp=`M${X(190)} 120 Q${X(205)} 118 ${X(222)} 114 Q${X(224)} 132 ${X(212)} 140 Q${X(198)} 142 ${X(191)} 128 Z`;mk=[X(207),128];}
+    if(les.t==='ext'){/* 脫出：脖子窄、頭寬 */lp=`M${X(197)} 119 L${X(209)} 117 Q${X(212)} 124 ${X(222)} 128 Q${X(228)} 142 ${X(212)} 150 Q${X(194)} 152 ${X(194)} 137 Q${X(197)} 128 ${X(197)} 119 Z`;mk=[X(210),138];}
+    if(les.t==='cen'){lp=`M168 121 L192 121 Q196 132 206 138 Q212 152 196 157 Q180 161 164 157 Q148 152 154 138 Q164 132 168 121 Z`;mk=[180,141];}
+    s+=`<path d="${lp}" fill="${c.her}" stroke="#111" stroke-width="1" data-k="lesion"/>`;
+    if(les.t==='cen')s+=`<g data-k="trav" fill="${c.root}"><ellipse cx="153" cy="160" rx="3" ry="5.5" transform="rotate(30 153 160)"/><ellipse cx="207" cy="160" rx="3" ry="5.5" transform="rotate(-30 207 160)"/></g>`;
+    s+=`<path d="${lp}" fill="${o.debug?'rgba(255,0,0,.35)':'transparent'}" stroke="${o.debug?'red':'transparent'}" stroke-width="4" stroke-linejoin="round" data-k="hit" class="hz"/>`;
+  }
+  if(o.reveal){
+    const sd=les?les.side:null;const tx=sd==='L'?203:157,ex=sd==='L'?248:112;
+    if(mk)s+=NUM(mk[0],mk[1],1);
+    if(les&&les.t==='cen'){s+=NUM(142,170,2)+NUM(218,170,2)+NUM(180,178,3);}
+    else{const sg=sd==='L'?1:-1,ry=140+(les.t==='ext'?14:6);s+=NUM(180+sg*(23+9+14),ry+4,2)+NUM(ex+sg*12,122,3)+NUM(180-sg*10,132,4);}
+  }
+  s+=`<text x="180" y="16" class="ori" text-anchor="middle">前</text><text x="180" y="294" class="ori" text-anchor="middle">後</text><text x="6" y="160" class="ori">病人右</text><text x="354" y="160" class="ori" text-anchor="end">病人左</text><text x="354" y="16" class="ori" text-anchor="end">T2　${level}</text></svg>`;
+  return s;
+}
+
+/* X 光：斜位片（蘇格蘭犬）。前方在左。o:{collar:'L5', reveal, debug} */
+function dog(cx,cy,lv,o){const B='#d9d9d9',E='#f4f4f4';let s='';
+  s+=`<path d="M${cx-150} ${cy-46} L${cx-48} ${cy-46} L${cx-44} ${cy+38} L${cx-150} ${cy+38} Z" fill="#8a8a8a" stroke="#bdbdbd" stroke-width="2" data-k="xbody"/>`;
+  s+=`<g fill="${B}" stroke="${E}" stroke-width="2">`;
+  s+=`<path d="M${cx-30} ${cy-14} L${cx-92} ${cy-8} L${cx-94} ${cy+6} L${cx-30} ${cy+8} Z" data-k="tp"/>`;
+  s+=`<path d="M${cx-16} ${cy-22} L${cx-10} ${cy-62} L${cx+4} ${cy-60} L${cx+6} ${cy-22} Z" data-k="sap"/>`;
+  s+=`<path d="M${cx+60} ${cy+38} L${cx+80} ${cy+40} L${cx+76} ${cy+66} L${cx+66} ${cy+66} Z" data-k="ciap"/>`;
+  s+=`<path d="M${cx+16} ${cy+12} L${cx+80} ${cy+12} L${cx+82} ${cy+40} L${cx+16} ${cy+34} Z" data-k="olam"/>`;
+  s+=`<path d="M${cx+80} ${cy+12} L${cx+110} ${cy+4} L${cx+112} ${cy+20} L${cx+82} ${cy+34} Z" data-k="spx"/>`;
+  s+=`<path d="M${cx-30} ${cy-24} L${cx+18} ${cy-24} L${cx+18} ${cy+12} L${cx-30} ${cy+12} Z" data-k="ped"/>`;
+  s+=`<path d="M${cx-4} ${cy+12} L${cx+16} ${cy+12} L${cx+16} ${cy+34} L${cx-4} ${cy+34} Z" data-k="pars"/>`;
+  s+=`<path d="M${cx-4} ${cy+34} L${cx+16} ${cy+34} L${cx+22} ${cy+66} L${cx+10} ${cy+66} Z" data-k="iap"/>`;
+  s+=`</g><ellipse cx="${cx-8}" cy="${cy-6}" rx="12" ry="9" fill="none" stroke="#fff" stroke-width="3" data-k="ped"/>`;
+  if(o.collar===lv)s+=`<path d="M${cx-4} ${cy+21} L${cx+16} ${cy+25}" stroke="#111" stroke-width="4" data-k="pars" pointer-events="none"/>`;
+  s+=`<text x="${cx-156}" y="${cy+4}" class="lv" text-anchor="end">${lv}</text>`;
+  return s;}
+function oblSVG(o){o=o||{};let s=`<svg viewBox="0 0 380 340" class="fsvg" role="img" aria-label="腰椎斜位 X 光示意"><rect width="380" height="340" fill="#1a1a1a"/>`;
+  s+=`<path d="M20 304 L150 304 L178 340 L20 340 Z" fill="#8a8a8a" stroke="#bdbdbd" stroke-width="2" data-k="xsac"/>`;
+  s+=`<path d="M194 340 L196 300 L204 298 L212 300 L214 340 Z" fill="#d9d9d9" stroke="#f4f4f4" stroke-width="2" data-k="ssap"/>`;
+  [[210,70,'L3'],[210,166,'L4'],[210,262,'L5']].forEach(([x,y,l])=>s+=dog(x,y,l,o));
+  if(o.collar){s+=`<path d="M206 274 L226 274 L226 296 L206 296 Z" fill="${o.debug?'rgba(255,0,0,.35)':'transparent'}" stroke="${o.debug?'red':'transparent'}" stroke-width="4" stroke-linejoin="round" data-k="hit" class="hz"/>`;}
+  if(o.reveal){s+=NUM(140,66,1)+NUM(204,30,2)+NUM(202,64,3)+NUM(194,285,4)+NUM(219,122,5)+NUM(258,95,6)+NUM(281,122,7)+NUM(306,82,8);}
+  s+=ORI(8,16,'上')+ORI(8,332,'前')+ORI(372,332,'後','end')+`<text x="372" y="16" class="ori" text-anchor="end">斜位</text></svg>`;return s;}
+/* X 光：站立側位，L5 對 S1 前滑。o:{slip, reveal} */
+function latSVG(o){o=o||{};const g=spineGeo(o.slip||0),B='#d9d9d9',E='#f4f4f4';
+  let s=`<svg viewBox="0 0 360 470" class="fsvg" role="img" aria-label="腰椎站立側位 X 光示意"><rect width="360" height="470" fill="#1a1a1a"/><g transform="translate(0,-40)">`;
+  const P0=g.S1.p,A0=g.S1.ant;
+  s+=`<path d="${poly([A0,P0,add(P0,[0.64,0.77],100),add(A0,[0.55,0.83],96)])}" fill="${B}" stroke="${E}" stroke-width="2.5" data-k="xsac"/>`;
+  g.els.forEach(e=>{if(e.t!=='b')return;s+=`<path d="${poly(e.q)}" fill="${B}" stroke="${E}" stroke-width="2.5" data-k="xbody"/>`;
+    const pa=pB((e.aU+e.aL)/2),u=add(e.q[1],[e.q[2][0]-e.q[1][0],e.q[2][1]-e.q[1][1]],0.1),l=add(e.q[1],[e.q[2][0]-e.q[1][0],e.q[2][1]-e.q[1][1]],0.5);
+    s+=`<path d="${poly([u,add(u,pa,26),add(l,pa,26),l])}" fill="#bfbfbf" stroke="${E}" stroke-width="2" data-k="xped"/>`;
+    const m=add(e.q[0],[e.q[3][0]-e.q[0][0],e.q[3][1]-e.q[0][1]],0.5);s+=`<text x="${(m[0]-8).toFixed(0)}" y="${(m[1]+4).toFixed(0)}" class="lv" text-anchor="end">${e.n}</text>`;});
+  s+=`<text x="${(A0[0]-4).toFixed(0)}" y="${(A0[1]+26).toFixed(0)}" class="lv" text-anchor="end">S1</text>`;
+  if(o.reveal){/* S1 上終板四等分與 L5 後下角 */const d=dA(40);for(let i=1;i<4;i++){const q=add(P0,d,62*i/4);s+=`<line x1="${pt(add(q,nU(40),-6)).replace(' ','" y1="')}" x2="${pt(add(q,nU(40),8)).replace(' ','" y2="')}" stroke="#ffd400" stroke-width="2"/>`;}
+    s+=`<line x1="${pt(P0).replace(' ','" y1="')}" x2="${pt(A0).replace(' ','" y2="')}" stroke="#ffd400" stroke-width="2"/>`;
+    const L5=g.els.find(e=>e.n==='L5');const pi=L5.q[2];s+=`<circle cx="${pi[0].toFixed(1)}" cy="${pi[1].toFixed(1)}" r="4" fill="#ff5050"/>`+NUM(pi[0]+22,pi[1]-14,1)+NUM(P0[0]+20,P0[1]+10,2);}
+  s+='</g>'+ORI(8,16,'上')+ORI(8,462,'前')+ORI(352,462,'後','end')+`<text x="352" y="16" class="ori" text-anchor="end">站立側位</text></svg>`;return s;}
+
+{
+const $=s=>document.querySelector(s),esc=t=>String(t);
+const SKEY='orthoSim01';
+const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY))||{hist:[]}}catch(e){return {hist:[]}}};
+const save=d=>{try{localStorage.setItem(SKEY,JSON.stringify(d))}catch(e){}};
+const srcHTML=a=>a&&a.length?`<p class="cap">見：${[...new Set(a.map(x=>x[0]))].map(k=>`<a href="${LINKS[k]}">${SRCN[k]}</a>`).join('、')}</p>`:'';
+const STEPS=['一、病史與檢查','二、定位','三、選影像','四、讀片','五、解說'];
+let S=null;/* 目前作答狀態 */
+let mode='learn';
+
+function menu(){const d=load();
+  $('#menu').innerHTML=`<div class="tbl"><table><tr><th>病例</th><th>臨床情境</th><th>最近分數</th><th>最佳分數</th><th></th></tr>${CASES.map((c,i)=>{const h=d.hist.filter(x=>x.id===c.id);const last=h.length?h[h.length-1].tot:null,best=h.length?Math.max(...h.map(x=>x.tot)):null;
+   return `<tr><td class="num">${i+1}</td><td>${c.title}</td><td class="num">${last===null?'未做':last+' 分'}</td><td class="num">${best===null?'':best+' 分'}</td><td><button class="go" data-i="${i}">開始</button></td></tr>`}).join('')}</table></div>`;
+  document.querySelectorAll('#menu .go').forEach(b=>b.onclick=()=>start(+b.dataset.i));}
+
+function start(i,qList){const c=CASES[i];S={c,i,step:0,done:new Set(),sc:{ex:0,loc:0,img:0,read:0},tries:{},rec:{},queue:qList||null,readSub:0};
+  $('#mode').disabled=true;render();location.hash='sim';$('#sim').scrollIntoView();}
+
+function bar(){return `<div class="steps">${STEPS.map((t,k)=>`<div class="${k===S.step?'on':k<S.step?'past':''}">${t}</div>`).join('')}</div><p class="score">病例：${S.c.title}　模式：${mode==='learn'?'學習':'測驗'}　目前得分：${tot()} 分</p>`;}
+const tot=()=>Math.round((S.sc.ex+S.sc.loc+S.sc.img+S.sc.read)*10)/10;
+const fbShow=()=>mode==='learn';
+
+function render(){const st=S.step,el=$('#simbody');let h=bar();
+  if(st===0)h+=stepExam();if(st===1)h+=stepLoc();if(st===2)h+=stepImg();if(st===3)h+=stepRead();if(st===4)h+=stepExpl();
+  el.innerHTML=h;bind();}
+
+/* 一、病史與檢查 */
+function stepExam(){const c=S.c;const groups=[...new Set(EXAMS.map(e=>e[0]))];
+  let h=`<h3>病史</h3><p>${c.hist}</p><h3>選擇要做的檢查</h3><p class="cap">勾選後按「做檢查」，只會顯示已做檢查的結果。可以分次加做。</p><div class="exg">`;
+  groups.forEach(g=>{h+=`<fieldset><legend>${g}</legend>${EXAMS.filter(e=>e[0]===g).map(e=>`<label><input type="checkbox" value="${e[1]}" ${S.done.has(e[1])?'checked disabled':''}> ${e[2]}</label>`).join('')}</fieldset>`;});
+  h+=`</div><p><button id="doEx">做檢查</button></p>`;
+  if(S.done.size){h+=`<div class="tbl"><table><tr><th>檢查</th><th>結果</th></tr>${EXAMS.filter(e=>S.done.has(e[1])).map(e=>`<tr><td>${e[2]}</td><td>${c.res[e[1]]}</td></tr>`).join('')}</table></div>`;}
+  h+=`<details class="card"><summary>定位查表</summary><div class="a">${LOOKUP}</div></details>`;
+  h+=`<p><button id="next0" ${S.done.size?'':'disabled'}>完成檢查，進入定位</button></p>`;return h;}
+
+/* 二、定位 */
+function stepLoc(){return mcq('root','受影響的是哪一條神經根或哪個部位？',ROOTS)+(S.rec.root!==undefined?mcq('site','推測的病灶位置是？',SITES):'')+(S.rec.site!==undefined?`<p><button id="next">進入選影像</button></p>`:'');}
+/* 三、選影像 */
+function stepImg(){let h=`<h3>要安排哪些影像？（可複選）</h3><div class="exg"><fieldset>${IMGS.map(([k,t])=>`<label><input type="checkbox" value="${k}" ${S.rec.img?'disabled':''} ${S.rec.img&&S.rec.img.includes(k)?'checked':''}> ${t}</label>`).join('')}</fieldset></div>`;
+  if(!S.rec.img)h+=`<p><button id="doImg">送出</button></p>`;else{if(fbShow())h+=imgFb();h+=`<p><button id="next">進入讀片</button></p>`;}return h;}
+function imgFb(){const c=S.c,sel=S.rec.img;const miss=c.img.need.filter(k=>!sel.includes(k)),bad=sel.filter(k=>c.img.bad.includes(k));const nm=k=>IMGS.find(x=>x[0]===k)[1];
+  return `<div class="fbx"><p>本題得 ${S.sc.img} 分（滿分 2 分）。${miss.length?'漏掉：'+miss.map(nm).join('、')+'。':''}${bad.length?'不必要：'+bad.map(nm).join('、')+'。':''}</p><p>${c.imgWhy}</p>${srcHTML(c.imgSrc)}</div>`;}
+
+/* 四、讀片 */
+function stepRead(){const r=S.c.read;let h='';
+  if(r.kind==='mri'){
+    h+=mcq('seq','要判斷椎間盤後緣與硬膜囊的關係，主要看哪一種序列？',['T1','T2','STIR','顯影後 T1'],'讀片');
+    if(S.rec.seq!==undefined){const seq=S.seqView||'T2';
+      h+=`<h3>在矢狀切面上點出有問題的椎間盤</h3><div class="fig"><div class="seqb"><button data-seq="T1" aria-pressed="${seq==='T1'}">T1</button><button data-seq="T2" aria-pressed="${seq==='T2'}">T2</button></div><div class="scroll" id="sagWrap">${sagSVG({seq,deg:r.deg,ext:r.ext,hit:r.level,loc:S.rec.sag!==undefined?r.level:null,reveal:false})}</div><div class="cap"><b>圖 1</b>　腰椎正中矢狀切面示意。前方在左。T2 上腦脊髓液與健康髓核是亮的。</div>${clickFb('sag')}</div>`;}
+    if(S.rec.sag!==undefined){h+=`<h3>在 ${r.level} 軸切面上點出病灶</h3><div class="fig"><div class="scroll" id="axWrap">${axSVG(r.level,r.les,{deg:1})}</div><div class="cap"><b>圖 2</b>　${r.level} 椎間盤層級軸切 T2 示意，位置見圖 1 的黃色虛線。前方在上，病人右側在影像左側。</div>${clickFb('ax')}</div>`;}
+    if(S.rec.ax!==undefined)h+=mcq('term','這個病灶的形態用詞是？',TERMS,'讀片');
+    if(S.rec.term!==undefined)h+=`<p><button id="next">看解說</button></p>`;
+  }else{
+    h+=mcq('view',r.viewQ.q,r.viewQ.opts,'讀片');
+    if(S.rec.view!==undefined){h+=`<h3>在斜位片上點出斷裂的峽部</h3><div class="fig"><div class="scroll" id="oblWrap">${oblSVG({collar:'L5'})}</div><div class="cap"><b>圖 1</b>　腰椎斜位 X 光示意，L3 到 L5。前方在左。</div>${clickFb('obl')}</div>`;}
+    if(S.rec.obl!==undefined){h+=`<div class="fig"><div class="scroll">${latSVG({slip:0.2})}</div><div class="cap"><b>圖 2</b>　腰椎站立側位 X 光示意，只畫椎體與椎弓根。前方在左。</div></div>`+mcq('grade',r.gradeQ.q,r.gradeQ.opts,'讀片');}
+    if(S.rec.grade!==undefined)h+=`<p><button id="next">看解說</button></p>`;
+  }return h;}
+function clickFb(k){const t=S.tries[k]||[];if(!t.length)return '<p class="cap">直接在圖上點選。</p>';const last=t[t.length-1];
+  if(S.rec[k]===undefined)return `<p class="fbw">點到的是${last}，不是病灶。${mode==='learn'?'請再點一次。':''}</p>`;
+  if(!fbShow())return '<p class="cap">已記錄。</p>';
+  return S.rec[k]?`<p class="fbr">點中病灶。${t.length>1?'第二次才點中，給一半分數。':''}</p>`:`<p class="fbw">兩次都沒有點中，正確位置在解說中標出。</p>`;}
+
+/* 五、解說 */
+function stepExpl(){const c=S.c,r=c.read;const nm=k=>IMGS.find(x=>x[0]===k)[1];
+  const d=load();if(!S.saved){d.hist.push({id:c.id,mode,t:Date.now(),s:{...S.sc},tot:tot()});save(d);S.saved=1;}
+  let h=`<h3>得分</h3><div class="tbl"><table><tr><th>步驟</th><th>得分</th><th>滿分</th></tr><tr><td>關鍵檢查</td><td class="num">${S.sc.ex}</td><td class="num">1</td></tr><tr><td>定位</td><td class="num">${S.sc.loc}</td><td class="num">3</td></tr><tr><td>選影像</td><td class="num">${S.sc.img}</td><td class="num">2</td></tr><tr><td>讀片</td><td class="num">${S.sc.read}</td><td class="num">4</td></tr><tr><td>合計</td><td class="num">${tot()}</td><td class="num">10</td></tr></table></div>`;
+  h+=`<h3>一、檢查</h3><p>關鍵檢查：${c.key.map(k=>EXAMS.find(e=>e[1]===k)[2]).join('、')}。${S.sc.ex?'全部做了。':'有漏做的項目。'}</p><p>${c.keyWhy}</p>`;
+  h+=`<h3>二、定位</h3><p>答案：${c.loc.root}，${c.loc.site}。作答：${S.rec.rootA}，${S.rec.siteA}。</p><p>${c.locWhy}</p>${srcHTML(c.locSrc)}`;
+  h+=`<h3>三、選影像</h3><p>需要：${c.img.need.map(nm).join('、')}。已選：${S.rec.img.length?S.rec.img.map(nm).join('、'):'無'}。</p><p>${c.imgWhy}</p>${srcHTML(c.imgSrc)}`;
+  h+=`<h3>四、讀片</h3>`;
+  if(r.kind==='mri'){h+=`<div class="pair"><div class="fig"><div class="scroll">${sagSVG({seq:'T2',deg:r.deg,ext:r.ext,hit:r.level,loc:r.level,reveal:true})}</div><div class="cap"><b>圖 3</b>　矢狀 T2，前方在左。① 是有問題的 ${r.level} 椎間盤，黃色虛線是圖 4 的切面位置。</div></div><div class="fig"><div class="scroll">${axSVG(r.level,r.les,{deg:1,reveal:true})}</div><div class="cap"><b>圖 4</b>　${r.level} 軸切 T2，前方在上，病人右側在影像左側。${r.legend.map((t,k)=>'①②③④'[k]+' '+t).join('；')}。</div></div></div>`;
+    h+=`<p>序列：T2。因為 T2 上腦脊髓液是亮的，椎間盤後緣與後縱韌帶成為一條清楚的黑線，所以椎間盤與硬膜囊的交界最清楚。形態用詞：${r.term}。</p>`;}
+  else{h+=`<div class="pair"><div class="fig"><div class="scroll">${oblSVG({collar:'L5',reveal:true})}</div><div class="cap"><b>圖 3</b>　斜位片，前方在左。以 L3 標示蘇格蘭犬各部位，④ 在 L5。${r.legend.map((t,k)=>'①②③④⑤⑥⑦⑧'[k]+' '+t).join('；')}。</div></div><div class="fig"><div class="scroll">${latSVG({slip:0.2,reveal:true})}</div><div class="cap"><b>圖 4</b>　站立側位，前方在左。${r.latLegend.map((t,k)=>'①②'[k]+' '+t).join('；')}。</div></div></div>`;
+    h+=`<p>${r.viewQ.why}</p><p>${r.gradeQ.why}</p>`;}
+  h+=`<p>${r.why}</p>${srcHTML(r.src)}`;
+  h+=`<div class="clin"><div class="tag">臨床上</div><p>${c.clin}</p>${srcHTML(c.clinSrc)}</div>`;
+  h+=`<p><button id="again">重做這一例</button> <button id="nextCase">${S.queue&&S.queue.length?'下一例':'回病例選單'}</button></p>`;
+  return h;}
+
+/* 選擇題：學習模式可再答一次（半分），測驗模式只答一次 */
+const PTS={root:2,site:1,seq:1,term:1,view:1,grade:1};
+function mcq(k,q,opts,grp){const r=S.rec,tr=S.tries[k]||[];const ans=answerOf(k);
+  let h=`<div class="qitem"><div class="stem">${q}</div><div class="opts">${opts.map(o=>{let cl='';if(mode==='learn'){if(tr.includes(o))cl=(o===ans||(k==='site'&&o===S.c.loc.alt))?'right':'wrong';if(r[k]!==undefined&&o===ans)cl='right';}else if(tr.includes(o))cl='picked';
+    return `<button class="${cl}" data-q="${k}" data-o="${o}" ${r[k]!==undefined?'disabled':''}>${o}</button>`}).join('')}</div>`;
+  if(r[k]!==undefined&&fbShow())h+=`<div class="fb">${mcqFb(k)}</div>`;else if(tr.length&&fbShow())h+=`<div class="fb">答錯。請再選一次，答對給一半分數。</div>`;
+  return h+'</div>';}
+function answerOf(k){const c=S.c,r=c.read;return {root:c.loc.root,site:c.loc.site,seq:'T2',term:r.term,view:r.viewQ&&r.viewQ.a,grade:r.gradeQ&&r.gradeQ.a}[k];}
+function mcqFb(k){const c=S.c;if(k==='root'||k==='site')return k==='site'?c.locWhy+srcHTML(c.locSrc):'';if(k==='seq')return 'T2 上腦脊髓液亮，椎間盤後緣成為清楚的黑線，所以看得出椎間盤有沒有往後頂到硬膜囊。';if(k==='term')return c.read.why;if(k==='view')return c.read.viewQ.why;if(k==='grade')return c.read.gradeQ.why;return '';}
+function answer(k,o){const ans=answerOf(k),tr=(S.tries[k]=S.tries[k]||[]);if(tr.includes(o))return;tr.push(o);
+  let pts=0;const full=PTS[k];if(o===ans)pts=full;else if(k==='site'&&o===S.c.loc.alt)pts=full/2;
+  const ok=pts>0;
+  if(ok||mode==='test'||tr.length>=2){if(ok&&tr.length>1)pts=pts/2;S.rec[k]=pts;S.rec[k+'A']=o;const grp=(k==='root'||k==='site')?'loc':'read';S.sc[grp]+=pts;}
+  render();}
+
+/* 點圖 */
+function clickAt(k,ev){if(S.rec[k]!==undefined)return;const els=document.elementsFromPoint(ev.clientX,ev.clientY);let hit=false,name='背景';
+  for(const e of els){const d=e.getAttribute&&e.getAttribute('data-k')||(e.parentNode&&e.parentNode.getAttribute&&e.parentNode.getAttribute('data-k'));if(!d)continue;if(d==='hit'||d==='lesion'){hit=true;break;}if(KN[d]){name=KN[d];break;}if(/^d/.test(d)&&d!=='disc'){name=d.slice(1).replace(/^(L\d|T12)(.*)$/,'$1-$2')+' 椎間盤';break;}}
+  const tr=(S.tries[k]=S.tries[k]||[]);tr.push(hit?'病灶':name);
+  const full=k==='obl'?2:1;
+  if(hit){S.rec[k]=tr.length>1?full/2:full;S.sc.read+=S.rec[k];}
+  else if(mode==='test'||tr.length>=2){S.rec[k]=0;}
+  render();}
+
+function bind(){const st=S.step;
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>answer(b.dataset.q,b.dataset.o));
+  const ne=$('#next');if(ne)ne.onclick=()=>{S.step++;render();$('#sim').scrollIntoView();};
+  if(st===0){$('#doEx').onclick=()=>{document.querySelectorAll('.exg input:checked').forEach(i=>S.done.add(i.value));render();};
+    $('#next0').onclick=()=>{S.sc.ex=S.c.key.every(k=>S.done.has(k))?1:0;S.step=1;render();};}
+  if(st===2&&$('#doImg'))$('#doImg').onclick=()=>{const sel=[...document.querySelectorAll('.exg input:checked')].map(i=>i.value);const c=S.c;
+    let p=c.img.need.filter(k=>sel.includes(k)).length*(2/c.img.need.length)-sel.filter(k=>c.img.bad.includes(k)).length;S.sc.img=Math.max(0,Math.round(p*10)/10);S.rec.img=sel;render();};
+  document.querySelectorAll('[data-seq]').forEach(b=>b.onclick=()=>{S.seqView=b.dataset.seq;render();});
+  [['#sagWrap','sag'],['#axWrap','ax'],['#oblWrap','obl']].forEach(([id,k])=>{const w=$(id);if(w)w.querySelector('svg').addEventListener('click',e=>clickAt(k,e));});
+  if(st===4){$('#again').onclick=()=>start(S.i,S.queue);$('#nextCase').onclick=()=>{if(S.queue&&S.queue.length){const n=S.queue.shift();start(n,S.queue);}else{S=null;$('#simbody').innerHTML='<p>請從病例選單選一例。</p>';$('#mode').disabled=false;menu();stats();location.hash='menu';}};}
+}
+function stats(){const d=load();if(!d.hist.length){$('#stats').innerHTML='<p>還沒有作答紀錄。成績只存在目前使用的瀏覽器。</p>';return;}
+  const n=d.hist.length,avg=k=>Math.round(d.hist.reduce((a,x)=>a+x.s[k],0)/n*10)/10;
+  const wrong=CASES.filter(c=>{const h=d.hist.filter(x=>x.id===c.id);return h.length&&h[h.length-1].tot<10;});
+  $('#stats').innerHTML=`<p>共作答 ${n} 次。各步驟平均得分如下，得分率最低的一步就是目前的弱點。</p><div class="tbl"><table><tr><th>步驟</th><th>平均得分</th><th>滿分</th></tr><tr><td>關鍵檢查</td><td class="num">${avg('ex')}</td><td class="num">1</td></tr><tr><td>定位</td><td class="num">${avg('loc')}</td><td class="num">3</td></tr><tr><td>選影像</td><td class="num">${avg('img')}</td><td class="num">2</td></tr><tr><td>讀片</td><td class="num">${avg('read')}</td><td class="num">4</td></tr></table></div>
+  <h3>錯題清單</h3>${wrong.length?`<p>最近一次未滿分的病例：${wrong.map(c=>c.title).join('、')}。</p><p><button id="redo">依序重做錯題</button></p>`:'<p>目前沒有錯題。</p>'}<p><button id="clr">清除紀錄</button></p>`;
+  const r=$('#redo');if(r)r.onclick=()=>{const q=wrong.map(c=>CASES.indexOf(c));start(q.shift(),q);};
+  $('#clr').onclick=()=>{if($('#clr').dataset.ok){save({hist:[]});stats();menu();}else{$('#clr').dataset.ok=1;$('#clr').textContent='再按一次確認清除';}};}
+$('#mode').onchange=e=>{mode=e.target.value;};
+$('#testAll').onclick=()=>{mode='test';$('#mode').value='test';const q=CASES.map((c,i)=>i).sort(()=>Math.random()-0.5);start(q.shift(),q);};
+menu();stats();
+}
+
+</script>
+<style>
+body{font-size:14px;line-height:1.6;padding-block:12px 24px}
+.wrap{max-width:900px;background:var(--paper);border:1px solid #808080;gap:22px;padding-bottom:0}
+.wrap>section,.wrap>.src{padding-left:18px;padding-right:18px}
+header{background:#1f3a60;color:#fff;border-bottom:3px solid #b8860b;padding:12px 18px 0;gap:6px}
+.eyebrow{color:#cfd8e3;letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:12px}
+h1{font-size:26px;color:#fff;font-weight:bold;font-family:var(--f-display)}
+h1 span{color:#e8d7a8;font-size:18px}
+.lede{color:#dfe6ee;font-size:13px;max-width:none}
+nav{background:#ece9d8;margin:6px -18px 0;padding:4px 18px;border-top:1px solid #808080;gap:2px 0}
+nav a{font-family:var(--f-body);font-size:13px;color:#0033cc!important;text-decoration:underline;border:none!important;border-right:1px solid #999!important;border-radius:0;background:none;padding:0 8px}
+nav a:hover{color:#cc0000!important}
+h2{font-family:var(--f-display);font-size:20px;border-bottom:2px solid #1f3a60;padding-bottom:3px;color:#1f3a60}
+h2 .q{font-family:var(--f-body);font-size:12px;color:#fff;background:#1f3a60;border:none;border-radius:0;padding:0 6px}
+h3{font-size:15px;color:#1f3a60;font-family:var(--f-display)}
+p,ul{max-width:none}
+.fig,.panel{border:2px groove #d0d0d0;border-radius:0}
+.cap{font-size:12px;color:#444}
+.cap b{font-family:var(--f-body);font-weight:bold}
+.clin{background:#fffbe6;border:1px solid #c9b46a;border-left-width:1px;padding:8px 12px}
+.clin .tag{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:bold;color:#7a5a00;font-size:13px}
+table{font-size:13px}
+th{background:#e8e8e8;color:#000;font-family:var(--f-body);font-size:13px;letter-spacing:0;font-weight:normal}
+th,td{border-color:#b0b0b0}
+details.card{border-radius:0;border:1px solid #b0b0b0;background:#fafafa}
+details.card summary::before{border-radius:0;font-family:var(--f-body);background:#1f3a60;color:#fff;border:none}
+details.card[open]{border-color:#1f3a60}
+.qitem{border-radius:0;border:1px solid #b0b0b0}
+.opts button,.scen button{border-radius:2px;background:#f0f0f0;border:1px solid #999;font-family:var(--f-body);font-size:13px;color:#000}
+.opts button.right{border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.scen button[aria-pressed="true"]{border-style:inset;font-weight:bold;color:#900;background:#f0f0f0}
+.score{font-family:var(--f-body);font-size:13px}
+.panel .grp{font-family:var(--f-body)}
+.src{border-top:1px solid #808080;font-size:12px;background:#f0f0f0;padding-top:8px;padding-bottom:8px}
+.term{color:#1f3a60}
+</style>
+</body></html>
