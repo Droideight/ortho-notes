@@ -111,7 +111,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .scen button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .blob{fill:var(--clin);opacity:.85}
 .hit>*{fill:var(--clin-soft)!important;stroke:var(--clin)!important;stroke-width:3.5!important}
-#ov-lf.thick line{stroke-width:15}
+#ov-lf.sel line{stroke:var(--clin)!important;stroke-width:9!important}#ov-lf.thick line,#ov-lf.thick.sel line{stroke:var(--clin)!important;stroke-width:15!important}
 </style><style>
 body{font-size:14px;line-height:1.6;padding-block:12px 24px}
 .wrap{max-width:900px;background:var(--paper);border:1px solid #808080;gap:22px;padding-bottom:0}
@@ -185,7 +185,7 @@ details.card[open]{border-color:#1f3a60}
         <text x="340" y="117" text-anchor="middle" class="t">椎間盤</text>
         <g class="hot" data-k="pll" tabindex="0"><path d="M288 184 Q340 196 392 184" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/></g>
         <text x="340" y="172" text-anchor="middle" class="t-a">PLL</text>
-        <g class="hot" data-k="sac" tabindex="0">
+        <g class="hot" data-k="sac" id="ov-sac" tabindex="0">
           <circle cx="340" cy="238" r="38" fill="var(--bg)" stroke="var(--nerve)" stroke-width="1.5"/>
           <circle cx="322" cy="226" r="3.5" fill="var(--nerve)"/><circle cx="340" cy="222" r="3.5" fill="var(--nerve)"/><circle cx="358" cy="226" r="3.5" fill="var(--nerve)"/>
           <circle cx="318" cy="248" r="3.5" fill="var(--nerve)"/><circle cx="362" cy="248" r="3.5" fill="var(--nerve)"/>
@@ -219,7 +219,7 @@ details.card[open]{border-color:#1f3a60}
         </g>
         <text x="362" y="402" class="t-m">棘突</text>
         <g class="hot" data-k="trav" tabindex="0">
-          <circle cx="282" cy="212" r="11" class="s-nerve"/>
+          <circle cx="282" cy="212" r="11" class="s-nerve" id="ov-travL"/>
           <circle cx="398" cy="212" r="11" class="s-nerve" id="ov-travR"/>
         </g>
         <text x="282" y="216" text-anchor="middle" class="t-n">L5</text>
@@ -232,17 +232,18 @@ details.card[open]{border-color:#1f3a60}
         <text x="482" y="174" text-anchor="middle" class="t-n">L4</text>
         <ellipse id="blobA" class="blob" cx="388" cy="192" rx="16" ry="10" hidden/>
         <ellipse id="blobB" class="blob" cx="458" cy="172" rx="13" ry="10" hidden/>
+        <path id="blobC" class="blob" d="M262 168 Q340 214 418 168 Q340 196 262 168Z" hidden/>
       </svg>
       <div class="scen" role="group" aria-label="情境">
         <button type="button" id="sc-a" aria-pressed="false">L4-5 後外側突出（zone 1）</button>
         <button type="button" id="sc-b" aria-pressed="false">L4-5 極外側突出（zone 3）</button>
         <button type="button" id="sc-c" aria-pressed="false">退化性中央狹窄</button>
       </div>
-      <div class="cap" id="sc-note"><b>圖 0A</b> 軸切面，前方在上，病人右側在左。綠色為神經。L4-L5 這一層：中間跨過去的是 L5 走行根（traversing root），外側已經出孔的是 L4 出口根（exiting root）。底部 1, 2, 3 為側方狹窄（lateral stenosis）分區，只在左側標示。</div>
+      <div class="cap" id="sc-note"><b>圖 0A</b> 軸切面，前方在上，病人右側在左。綠色為神經。L4-L5 這一層：中間跨過去的是 L5 走行根（traversing root），外側已經出孔的是 L4 出口根（exiting root）。底部 1、2、3 為側方狹窄（lateral stenosis）分區，只在左側標示。</div>
     </div>
 
     <div class="panel" id="ov-panel" aria-live="polite">
-      <div class="grp" id="pg">前柱（anterior column）/ 椎體（vertebral body）間連接</div>
+      <div class="grp" id="pg">前柱（anterior column）：椎體（vertebral body）間連接</div>
       <h3 id="pn">椎間盤</h3>
       <dl>
         <dt>位置說明</dt><dd id="pf"></dd>
@@ -292,7 +293,7 @@ details.card[open]{border-color:#1f3a60}
       <line x1="466" y1="218" x2="372" y2="218" class="s-line" stroke-width=".8"/>
     </svg>
     </div>
-    <div class="cap"><b>圖 0B</b> 一個「解剖節段（anatomic segment）」包含一節椎體，它的後方元件（posterior elements）與下方椎間盤，由下往上分成三層樓。L5 的 SAP 從下方往上頂，構成神經孔（neural foramen）後壁的下半與 lateral recess 的頂；這就是 facet 肥大會同時壓到走行根與出口根的原因。</div>
+    <div class="cap"><b>圖 0B</b> 側面示意，前方在左。一個「解剖節段（anatomic segment）」包含一節椎體，它的後方元件（posterior elements）與下方椎間盤，由下往上分成三層樓。L5 的 SAP 從下方往上頂，構成神經孔（neural foramen）後壁的下半與 lateral recess 的頂；這就是 facet 肥大會同時壓到走行根與出口根的原因。</div>
   </div>
 
   <div class="tbl">
@@ -318,17 +319,17 @@ details.card[open]{border-color:#1f3a60}
 <script>
 (function(){
 const D={
- disc:{g:"前柱（anterior column）/ 椎體（vertebral body）間連接",n:"椎間盤（L4-L5）",f:"承重與吸震；外圈纖維環包住中央髓核。腰椎前凸（lordosis）80% 來自椎間盤楔形，最下三個占一半。",b:"前為 ALL，後為 PLL 與硬膜囊（thecal sac）；後外側緊貼 lateral recess 內的 L5 走行根（traversing root）；外側緊鄰 L4 出口根（exiting root）。",x:"後外側突出（最常見）壓 L5 走行根；極外側突出壓 L4 出口根；中央大突出壓馬尾（cauda equina）；退化塌陷使孔變矮並流失前凸。"},
- all:{g:"前柱（anterior column）/ 椎體（vertebral body）間連接",n:"前縱韌帶 ALL",f:"貼椎體與椎間盤（intervertebral disc）前面，寬而強，限制過度伸展。",b:"前方是大血管，L5-S1 前方有 superior hypogastric plexus。",x:"ALIF 由前方進入時需切開 ALL；剝離 L5-S1 前方組織可能傷及 superior hypogastric plexus。"},
- pll:{g:"前柱（anterior column）/ 椎體（vertebral body）間連接",n:"後縱韌帶 PLL",f:"貼椎體與椎間盤（intervertebral disc）後面，即椎管（spinal canal）前壁。",b:"正後方為硬膜囊（thecal sac）；兩側較薄處正對 lateral recess。",x:"正中最強，把突出擠向較薄的兩側，所以突出多為後外側（paracentral），壓走行根（traversing root）。"},
- sac:{g:"神經，椎管（spinal canal）內容物",n:"硬膜囊（thecal sac）與馬尾（cauda equina）",f:"成人脊髓（spinal cord）在 L1-L2 以 conus medullaris 結束，以下硬膜囊內為馬尾：所有腰、薦、尾神經根（nerve root）。",b:"前為椎間盤（intervertebral disc）與 PLL；後為黃韌帶（ligamentum flavum）與椎板（lamina）；兩側往外即 lateral recess。",x:"前（椎間盤）後（黃韌帶，facet）夾擠，造成中央管狹窄（central canal stenosis），表現為神經性間歇性跛行；大型中央突出可致馬尾症候群。"},
+ disc:{g:"前柱（anterior column）：椎體（vertebral body）間連接",n:"椎間盤（L4-L5）",f:"承重與吸震；外圈纖維環包住中央髓核。腰椎前凸（lordosis）80% 來自椎間盤楔形，最下三個占一半。",b:"前為 ALL，後為 PLL 與硬膜囊（thecal sac）；後外側緊貼 lateral recess 內的 L5 走行根（traversing root）；外側緊鄰 L4 出口根（exiting root）。",x:"後外側突出（最常見）壓 L5 走行根；極外側突出壓 L4 出口根；中央大突出壓馬尾（cauda equina）；退化塌陷使孔變矮並流失前凸。"},
+ all:{g:"前柱（anterior column）：椎體（vertebral body）間連接",n:"前縱韌帶 ALL",f:"貼椎體與椎間盤（intervertebral disc）前面，寬而強，限制過度伸展。",b:"前方是大血管，L5-S1 前方有 superior hypogastric plexus。",x:"ALIF 由前方進入時需切開 ALL；剝離 L5-S1 前方組織可能傷及 superior hypogastric plexus。"},
+ pll:{g:"前柱（anterior column）：椎體（vertebral body）間連接",n:"後縱韌帶 PLL",f:"貼椎體與椎間盤（intervertebral disc）後面，即椎管（spinal canal）前壁。",b:"正後方為硬膜囊（thecal sac）；兩側較薄處正對 lateral recess。",x:"正中最強，把突出擠向較薄的兩側，所以突出多為後外側（paracentral），壓走行根（traversing root）。"},
+ sac:{g:"神經，椎管（spinal canal）內容物",n:"硬膜囊（thecal sac）與馬尾（cauda equina）",f:"成人脊髓（spinal cord）在 L1-L2 以 conus medullaris 結束，以下硬膜囊內為馬尾：所有腰、薦、尾神經根（nerve root）。",b:"前為椎間盤（intervertebral disc）與 PLL；後為黃韌帶（ligamentum flavum）與椎板（lamina）；兩側往外即 lateral recess。",x:"前（椎間盤）後（黃韌帶、facet）夾擠，造成中央管狹窄（central canal stenosis），表現為神經性間歇性跛行；大型中央突出可致馬尾症候群。"},
  trav:{g:"神經",n:"走行根（traversing root）（此層為 L5）",f:"在 L4 解剖節段（anatomic segment）內往下走，跨過 L4-5 椎間盤（intervertebral disc），到下一節 L5 椎弓根（pedicle）下方才出孔。",b:"位於 lateral recess (zone 1)：前為椎間盤後外側，後外側為 L5 的 SAP，後內側為黃韌帶（ligamentum flavum）。",x:"L4-5 後外側突出，SAP 肥大，黃韌帶肥厚都在這裡壓到 L5。"},
  exit:{g:"神經",n:"出口根（exiting root）（此層為 L4）",f:"從 L4 椎弓根（pedicle）正下方的神經孔（zone 2）出去，再往外下走（zone 3）。",b:"上為 L4 椎弓根，前為椎體（vertebral body）下半與椎間盤（intervertebral disc），後為 facet（L5 SAP 尖端）。",x:"L4-5 極外側突出（zone 3）壓 L4；椎間盤塌陷或 SAP 往上頂使孔變窄也壓 L4。出孔後 L2-L4 穿過髂腰肌（iliopsoas）合成股神經（femoral nerve），所以 L4 受壓表現為股四頭肌（quadriceps）無力。"},
  sap:{g:"後方元件（posterior elements）/ facet",n:"下一節的上關節突（L5 SAP）",f:"facet 的前外側半；與 L4 IAP 組成關節，決定這一層能動的方向。",b:"其內下方就是 lateral recess（zone 1 的頂）；其尖端構成神經孔（neural foramen）後壁。",x:"退化肥大最常造成 lateral recess 狹窄壓 L5 走行根（traversing root），尖端上頂也會讓孔變窄壓 L4 出口根（exiting root）。"},
  iap:{g:"後方元件（posterior elements）/ facet",n:"上一節的下關節突（L4 IAP）",f:"facet 的後內側半。上中腰椎 facet 呈矢狀面：可屈伸，擋旋轉；L5-S1 呈冠狀面：擋前滑。",b:"前外側為 L5 SAP，內側延續為 L4 椎板（lamina）與黃韌帶（ligamentum flavum）。",x:"facet 關節炎（背痛）；矢狀面方向擋不住前滑，是 L4-5 退化性滑脫（degenerative spondylolisthesis）的原因之一。"},
  lf:{g:"後方，骨弓間連接",n:"黃韌帶 ligamentum flavum",f:"連接上下椎板（lamina），構成椎管（spinal canal）後壁，外側延續到 facet 關節囊。",b:"前方即硬膜囊（thecal sac）與 lateral recess 內的走行根（traversing root）；後方為椎板。",x:"肥厚與伸展時往前皺折，造成中央管與 lateral recess 狹窄；前彎時被拉平，所以病人推購物車會舒服。"},
  lamina:{g:"後方元件（posterior elements）",n:"椎板 lamina",f:"後方元件線下三者之一，經 pars 接到椎弓根（pedicle），合成骨弓保護椎管（spinal canal）後方。",b:"前方附著黃韌帶（ligamentum flavum）；外側接 pars 與 facet；中線接棘突（spinous process）。",x:"減壓手術（laminectomy、laminotomy）移除的對象；外側切太多會傷 pars 或 facet。"},
- sp:{g:"後方元件（posterior elements）/ 骨弓間連接",n:"棘突（spinous process）與棘間，棘上韌帶（supraspinous ligament）",f:"肌肉槓桿與後方張力帶，限制過度屈曲。",b:"兩棘突間為棘間韌帶（interspinous ligament），尖端串著棘上韌帶。",x:"手術時觸診定位層級；後方張力帶受損（例如 flexion-distraction 骨折）影響穩定度。"},
+ sp:{g:"後方元件（posterior elements）：骨弓間連接",n:"棘突（spinous process）與棘間，棘上韌帶（supraspinous ligament）",f:"肌肉槓桿與後方張力帶，限制過度屈曲。",b:"兩棘突間為棘間韌帶（interspinous ligament），尖端串著棘上韌帶。",x:"手術時觸診定位層級；後方張力帶受損（例如 flexion-distraction 骨折）影響穩定度。"},
  zone:{g:"定位系統",n:"中央管與側方三區",f:"以椎弓根（pedicle）為參考點，由內到外定位病灶：中央管是硬膜囊（thecal sac）所在區域；zone 1 位於椎弓根內側，SAP 下方（lateral recess）；zone 2 位於椎弓根下方（神經孔（neural foramen））；zone 3 位於椎弓根外側（孔外）。",b:"zone 1 放的是走行根（traversing root），zone 2 與 3 放的是出口根（exiting root）。",x:"同一層的突出，在 zone 1 壓下一號根，在 zone 3 壓同號根。"}
 };
 const svg=document.getElementById('ovsvg');
@@ -337,15 +338,16 @@ function show(k){const d=D[k];if(!d)return;pg.textContent=d.g;pn.textContent=d.n
  svg.querySelectorAll('.hot').forEach(h=>h.classList.toggle('sel',h.dataset.k===k));}
 svg.querySelectorAll('.hot').forEach(h=>{h.addEventListener('click',()=>show(h.dataset.k));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(h.dataset.k)}});});
 show('disc');
-const A=document.getElementById('blobA'),B=document.getElementById('blobB'),tr=document.getElementById('ov-travR'),ex=document.getElementById('ov-exitR'),lf=document.getElementById('ov-lf');
+const A=document.getElementById('blobA'),B=document.getElementById('blobB'),C=document.getElementById('blobC'),tl=document.getElementById('ov-travL'),tr=document.getElementById('ov-travR'),ex=document.getElementById('ov-exitR'),lf=document.getElementById('ov-lf');
 const sapG=svg.querySelector('[data-k="sap"]'),iapG=svg.querySelector('[data-k="iap"]'),sac=svg.querySelector('[data-k="sac"]');
 const note=document.getElementById('sc-note'),base=note.innerHTML;
 const btns=[...document.querySelectorAll('.scen button')];
-function reset(){A.hidden=B.hidden=true;[tr,ex].forEach(e=>e.classList.remove('hitc'));[tr.parentNode,ex.parentNode].forEach(()=>{});tr.style.cssText=ex.style.cssText='';lf.classList.remove('thick');[sapG,iapG,sac].forEach(g=>g.classList.remove('hit'));btns.forEach(b=>b.setAttribute('aria-pressed','false'));note.innerHTML=base;}
+function vis(e,on){if(on)e.removeAttribute('hidden');else e.setAttribute('hidden','');}
+function reset(){[A,B,C].forEach(e=>vis(e,false));tr.style.cssText=tl.style.cssText=ex.style.cssText='';lf.classList.remove('thick');sac.querySelector('circle').setAttribute('r','38');[sapG,iapG,sac].forEach(g=>g.classList.remove('hit'));btns.forEach(b=>b.setAttribute('aria-pressed','false'));note.innerHTML=base;}
 const red='fill:var(--clin-soft);stroke:var(--clin);stroke-width:4';
-document.getElementById('sc-a').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';reset();if(!on)return;e.currentTarget.setAttribute('aria-pressed','true');A.hidden=false;tr.style.cssText=red;note.innerHTML='<b>情境</b> L4-5 後外側突出落在 zone 1，被 PLL 擠向一側，直接頂到 lateral recess 內的 <b>L5 走行根</b>；L4 出口根已在外側，不受影響。';show('trav');};
-document.getElementById('sc-b').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';reset();if(!on)return;e.currentTarget.setAttribute('aria-pressed','true');B.hidden=false;ex.style.cssText=red;note.innerHTML='<b>情境</b> L4-5 極外側突出落在 zone 3（椎弓根外側），壓到的是已經出孔的 <b>L4 出口根</b>；MRI 若只看中央管會漏掉。';show('exit');};
-document.getElementById('sc-c').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';reset();if(!on)return;e.currentTarget.setAttribute('aria-pressed','true');lf.classList.add('thick');sapG.classList.add('hit');iapG.classList.add('hit');sac.classList.add('hit');tr.style.cssText=red;note.innerHTML='<b>情境</b> 退化性狹窄：黃韌帶肥厚加 facet 肥大由後方與後外側往內擠，前方再加上膨出的椎間盤，硬膜囊變成三葉形，lateral recess 內的 <b>L5 走行根</b>也一起被夾。';show('lf');};
+document.getElementById('sc-a').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';reset();if(!on)return;e.currentTarget.setAttribute('aria-pressed','true');vis(A,true);tr.style.cssText=red;note.innerHTML='<b>情境</b> L4-5 後外側突出落在 zone 1，被 PLL 擠向一側，直接頂到 lateral recess 內的 <b>L5 走行根</b>；L4 出口根已在外側，不受影響。';show('trav');};
+document.getElementById('sc-b').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';reset();if(!on)return;e.currentTarget.setAttribute('aria-pressed','true');vis(B,true);ex.style.cssText=red;note.innerHTML='<b>情境</b> L4-5 極外側突出落在 zone 3（椎弓根外側），壓到的是已經出孔的 <b>L4 出口根</b>；MRI 若只看中央管會漏掉。';show('exit');};
+document.getElementById('sc-c').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';reset();if(!on)return;e.currentTarget.setAttribute('aria-pressed','true');lf.classList.add('thick');vis(C,true);sapG.classList.add('hit');iapG.classList.add('hit');sac.classList.add('hit');sac.querySelector('circle').setAttribute('r','29');tr.style.cssText=tl.style.cssText=red;note.innerHTML='<b>情境</b> 退化性狹窄：黃韌帶肥厚加 facet 肥大由後方與後外側往內擠，前方再加上膨出的椎間盤，硬膜囊被擠小，椎管變成三葉形，兩側 lateral recess 內的 <b>L5 走行根</b>也一起被夾。';show('lf');};
 })();
 </script>
 <section id="nr">
@@ -423,7 +425,7 @@ document.getElementById('sc-c').onclick=e=>{const on=e.currentTarget.getAttribut
   <h3>五、一條神經根的完整路線（以 L4 為例）</h3>
   <div class="fig">
     <div class="scroll">
-    <svg viewBox="0 0 680 250" role="img" aria-label="L4 神經根路線：馬尾，L3-4 lateral recess, L4 椎弓根下神經孔與 DRG，孔外 zone 3, psoas 內腰神經叢，股神經與閉孔神經到股四頭肌與內收肌；每站標出會壓到它的病灶">
+    <svg viewBox="0 0 680 250" role="img" aria-label="L4 神經根路線：馬尾，L3-4 lateral recess、L4 椎弓根下神經孔與 DRG，孔外 zone 3、psoas 內腰神經叢，股神經與閉孔神經到股四頭肌與內收肌；每站標出會壓到它的病灶">
       <g font-size="12">
       <rect x="10" y="30" width="150" height="70" fill="var(--paper)" stroke="var(--nerve)" stroke-width="1.5"/>
       <text x="85" y="54" text-anchor="middle" class="t-n">1 硬膜囊內馬尾</text>
@@ -435,7 +437,7 @@ document.getElementById('sc-c').onclick=e=>{const on=e.currentTarget.getAttribut
       <text x="255" y="92" text-anchor="middle" class="t-c">L3-4 後外側突出</text>
       <rect x="350" y="30" width="150" height="70" fill="var(--paper)" stroke="var(--nerve)" stroke-width="1.5"/>
       <text x="425" y="54" text-anchor="middle" class="t-n">3 L4 椎弓根下孔</text>
-      <text x="425" y="74" text-anchor="middle" class="t-m">出口根，DRG, zone 2</text>
+      <text x="425" y="74" text-anchor="middle" class="t-m">出口根、DRG、zone 2</text>
       <text x="425" y="92" text-anchor="middle" class="t-c">孔變矮，SAP 上頂</text>
       <rect x="520" y="30" width="150" height="70" fill="var(--paper)" stroke="var(--nerve)" stroke-width="1.5"/>
       <text x="595" y="54" text-anchor="middle" class="t-n">4 孔外 zone 3</text>
@@ -460,7 +462,7 @@ document.getElementById('sc-c').onclick=e=>{const on=e.currentTarget.getAttribut
       </g>
     </svg>
     </div>
-    <div class="cap"><b>圖 I-1</b> 綠字為所在位置，灰字為出處，紅字為在這一站會壓到它的原因。孔支動脈 在第 3 站進入。</div>
+    <div class="cap"><b>圖 I-1</b> 綠字為所在位置，灰字為出處，紅字為在這一站會壓到它的原因。孔支動脈在第 3 站進入。</div>
   </div>
   <p>病人就診時表現的是第 7 站的症狀（無力，麻）；診斷就是沿這條路往回推，找出是哪一站。</p>
 
@@ -485,11 +487,11 @@ document.getElementById('sc-c').onclick=e=>{const on=e.currentTarget.getAttribut
 </div>
 <script>
 const Q=[
- {s:"下列何者位於「椎弓根下緣假想線」以下？",o:["Superior articular process","Transverse process","Lamina","Pedicle"],a:2,e:"線下三者為 lamina, IAP, SP。"},
+ {s:"下列何者位於「椎弓根下緣假想線」以下？",o:["Superior articular process","Transverse process","Lamina","Pedicle"],a:2,e:"線下三者為 lamina、IAP、SP。"},
  {s:"在 L3，椎弓根的內側緣與下列哪一條線對齊？",o:["Pars 內側緣","Pars 外側緣","棘突中線","橫突上緣"],a:1,e:"L1-L4 的椎弓根內側緣，對齊 pars 外側緣。"},
- {s:"在 L5, pars 的外側緣對應椎弓根的哪個位置？",o:["內側緣","外側緣","正中","下緣"],a:2,e:"L5 的 pars 外側緣標記椎弓根中線。"},
+ {s:"在 L5，pars 的外側緣對應椎弓根的哪個位置？",o:["內側緣","外側緣","正中","下緣"],a:2,e:"L5 的 pars 外側緣標記椎弓根中線。"},
  {s:"腰椎椎弓根寬度最大與最小分別為？",o:["L5 18 mm，L1 6 mm","L4 15 mm，L1 8 mm","L5 12 mm，L2 6 mm","L3 18 mm，L1 6 mm"],a:0,e:"L5 最寬，為 18 mm；L1 最窄，為 6 mm。"},
- {s:"L5 椎弓根的內傾角約為？",o:["12°","20°","30°","45°"],a:2,e:"L5 30°, L1 12°，由遠端往近端遞減。"},
+ {s:"L5 椎弓根的內傾角約為？",o:["12°","20°","30°","45°"],a:2,e:"L5 30°、L1 12°，由遠端往近端遞減。"},
  {s:"Lateral sacral crest 由哪一種突起融合而成？",o:["棘突","關節突","橫突","肋骨成分"],a:2,e:"Median 棘突，intermediate 關節突，lateral 橫突。"},
  {s:"Sacral cornua 是何者的殘留？",o:["S5 橫突","下關節突","上關節突","S5 棘突"],a:1,e:"Sacral cornua 為 inferior articular process 殘留，與 coccygeal cornua 相關節。"},
  {s:"做 caudal epidural injection 時，觸診哪個地標來找進針點？",o:["Sacral promontory","Posterior superior iliac spine","Sacral cornua","Median sacral crest 最高點"],a:2,e:"兩側 sacral cornua 之間即 sacral hiatus。"},
@@ -498,7 +500,7 @@ const Q=[
  {s:"下列何者「不是」相鄰腰椎骨弓之間的連接構造？",o:["黃韌帶","棘間韌帶","後縱韌帶","橫突間韌帶"],a:2,e:"PLL 屬於椎體間連接（與 ALL，椎間盤同組）。"},
  {s:"Iliolumbar ligament 的起點是？",o:["L4 棘突","L5 橫突前下方","S1 上關節突","髂後上棘"],a:1,e:"起自 L5 橫突前下方，往外下到髂骨內面，並併入薦骨底的前 SI 韌帶。"},
  {s:"正常腰椎前凸的 apex 通常位於？",o:["L1-L2 椎間盤","L3-L4 椎間盤","L5-S1 椎間盤","L2 椎體"],a:1,e:"apex 在 L3-L4 椎間盤。"},
- {s:"正常腰椎前凸約有多少比例位於 L4-S1？",o:["1/4","1/3","1/2","2/3"],a:3,e:"2/3 在 L4-S1, 1/3 在 L1-L3。"},
+ {s:"正常腰椎前凸約有多少比例位於 L4-S1？",o:["1/4","1/3","1/2","2/3"],a:3,e:"2/3 在 L4-S1、1/3 在 L1-L3。"},
  {s:"腰椎前凸中，最下方三個椎間盤的楔形約貢獻總前凸的多少？",o:["20%","三分之一","一半","80%"],a:2,e:"椎間盤合計 80%，椎體 20%；最下三個椎間盤即占一半。"},
  {s:"SI 關節最重要的韌帶支撐是？",o:["前 SI 韌帶","骨間韌帶","後 SI 韌帶","Sacrospinous ligament"],a:2,e:"anterior SI, interosseous, and most importantly posterior SI ligaments."},
  {s:"Sacrotuberous ligament 連接薦椎與？",o:["坐骨棘","坐骨粗隆","髂前上棘","恥骨聯合"],a:1,e:"Sacrotuberous：坐骨粗隆 到 薦椎；sacrospinous：坐骨棘 到 薦椎。"},
