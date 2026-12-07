@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脊椎影像整合筆記</title>
+<meta name="claude:search" content="脊椎影像的整合學習筆記，涵蓋腰椎 X 光、全脊椎站立片與矢狀面平衡、MRI 序列與腰椎常見病灶。頁面有可切換序列的互動示意圖、椎間盤形態與狹窄判讀練習、圖卡與病例測驗。外觀為傳統網站風格的深藍標頭講義。">
+<style>
+:root{
+  --bg:#e4e4e4; --paper:#ffffff; --ink:#000000; --muted:#555555; --line:#a8a8a8;
+  --bone:#b8924a; --bone-fill:#efe2c4; --bone-deep:#7a5a20;
+  --accent:#1f3a60; --accent-soft:#dfe6ee;
+  --clin:#9b2a1a; --clin-soft:#f6e6e0;
+  --ok:#2a6a2a; --bad:#b00000;
+  --f-display:"Times New Roman","PMingLiU","新細明體",serif;
+  --f-body:"PMingLiU","新細明體","MingLiU","細明體","Times New Roman",serif;
+  --f-mono:"Courier New","MingLiU",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:20px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--bone-deep)}
+.lede{color:var(--muted);margin:0;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:999px;background:var(--paper)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+section{display:flex;flex-direction:column;gap:16px}
+h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.2;margin:0;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .q{font-family:var(--f-mono);font-size:13px;color:var(--bone-deep);font-weight:500;border:1px solid var(--bone);padding:1px 7px;border-radius:4px}
+h3{font-size:17px;margin:4px 0 0}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px;max-width:68ch}
+em{font-style:italic}
+a{color:var(--accent)}
+.term{font-family:var(--f-mono);font-size:.92em;color:var(--accent)}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fig .scroll{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.cap{font-size:13px;color:var(--muted)}
+.cap b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.clin{background:var(--clin-soft);border-left:3px solid var(--clin);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.clin .tag{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--clin)}
+.clin p,.clin ul{font-size:15px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:12.5px;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+.s-bone{fill:var(--bone-fill);stroke:var(--bone);stroke-width:2}
+.s-hi{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.s-ped{fill:none;stroke:var(--clin);stroke-width:2;stroke-dasharray:5 4}
+.s-line{stroke:var(--ink);stroke-width:1.4;fill:none}
+.s-dash{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:7 5;fill:none}
+.s-red{stroke:var(--clin);stroke-width:2;fill:none}
+.s-hole{fill:var(--bg);stroke:var(--bone);stroke-width:1.5}
+.s-soft{fill:#e9e2d6;stroke:#9a8c74;stroke-width:1.2;stroke-dasharray:4 3}
+.s-beam{stroke:var(--clin);stroke-width:2;fill:none}
+.s-beam2{stroke:var(--accent);stroke-width:2;fill:none}
+.t{fill:var(--ink);font-family:var(--f-body);font-size:13px}
+.t-m{fill:var(--muted);font-family:var(--f-body);font-size:12px}
+.t-a{fill:var(--accent);font-family:var(--f-body);font-size:13px}
+.t-c{fill:var(--clin);font-family:var(--f-body);font-size:13px}
+.t-h{fill:var(--ink);font-family:var(--f-display);font-size:17px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+details.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+details.card summary{cursor:pointer;font-weight:500;list-style:none;display:flex;gap:8px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::before{content:"Q";font-family:var(--f-mono);font-size:12px;color:var(--bone-deep);border:1px solid var(--bone);border-radius:3px;padding:0 5px;height:fit-content;margin-top:4px}
+details.card[open]{border-color:var(--accent)}
+details.card .a{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.quiz{display:flex;flex-direction:column;gap:14px}
+.qitem{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.qitem .stem{font-weight:500}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{font:inherit;font-size:15px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 10px;cursor:pointer}
+.opts button:hover,.opts button:focus-visible{border-color:var(--accent);outline:none}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:500}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{font-size:14.5px;color:var(--muted)}
+.score{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+:root{
+  --bg:#e4e4e4; --paper:#ffffff; --ink:#000000; --muted:#555555; --line:#a8a8a8;
+  --bone:#b8924a; --bone-fill:#efe2c4; --bone-deep:#7a5a20;
+  --accent:#1f3a60; --accent-soft:#dfe6ee;
+  --clin:#9b2a1a; --clin-soft:#f6e6e0;
+  --ok:#2a6a2a; --bad:#b00000;
+  --f-display:"Times New Roman","PMingLiU","新細明體",serif;
+  --f-body:"PMingLiU","新細明體","MingLiU","細明體","Times New Roman",serif;
+  --f-mono:"Courier New","MingLiU",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:20px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--bone-deep)}
+.lede{color:var(--muted);margin:0;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:999px;background:var(--paper)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+section{display:flex;flex-direction:column;gap:16px}
+h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.2;margin:0;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .q{font-family:var(--f-mono);font-size:13px;color:var(--bone-deep);font-weight:500;border:1px solid var(--bone);padding:1px 7px;border-radius:4px}
+h3{font-size:17px;margin:4px 0 0}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px;max-width:68ch}
+ol{max-width:none}
+a{color:var(--accent)}
+.term{font-family:var(--f-mono);font-size:.92em;color:var(--accent)}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fig .scroll{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.cap{font-size:13px;color:var(--muted)}
+.cap b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.clin{background:var(--clin-soft);border-left:3px solid var(--clin);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.clin .tag{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--clin)}
+.clin p,.clin ul{font-size:15px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:12.5px;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+td.sw{white-space:nowrap}
+.chip{display:inline-block;width:1.6em;height:1em;border:1px solid #808080;vertical-align:-2px;margin-right:6px}
+.s-line{stroke:var(--ink);stroke-width:1.4;fill:none}
+.t{fill:var(--ink);font-family:var(--f-body);font-size:13px}
+.t-m{fill:var(--muted);font-family:var(--f-body);font-size:12px}
+.t-a{fill:var(--accent);font-family:var(--f-body);font-size:13px}
+.t-c{fill:var(--clin);font-family:var(--f-body);font-size:13px}
+.t-h{fill:var(--ink);font-family:var(--f-display);font-size:17px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+details.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+details.card summary{cursor:pointer;font-weight:500;list-style:none;display:flex;gap:8px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::before{content:"Q";font-family:var(--f-mono);font-size:12px;color:var(--bone-deep);border:1px solid var(--bone);border-radius:3px;padding:0 5px;height:fit-content;margin-top:4px}
+details.card[open]{border-color:var(--accent)}
+details.card .a{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.quiz{display:flex;flex-direction:column;gap:14px}
+.qitem{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.qitem .stem{font-weight:500}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{font:inherit;font-size:15px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 10px;cursor:pointer}
+.opts button:hover,.opts button:focus-visible{border-color:var(--accent);outline:none}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:500}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{font-size:14.5px;color:var(--muted)}
+.score{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.viewer{display:flex;flex-direction:column;gap:8px}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vbar button,.vlist button{font:inherit;font-size:13px;padding:3px 10px;background:#f0f0f0;border:1px solid #999;border-radius:2px;cursor:pointer;color:#000}
+.vbar button[aria-pressed="true"],.vlist button[aria-pressed="true"]{border-style:inset;font-weight:bold;color:#900}
+.vbar .qz{margin-left:auto;background:#fffbe6;border-color:#c9b46a}
+.vone{font-size:13px;color:#444;border:1px solid #b0b0b0;padding:2px 8px;background:#fafafa}
+.vsc{font-size:13px;color:#555}
+#vMF .vgrid{grid-template-columns:1fr}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:640px){.vgrid{grid-template-columns:1fr}}
+.vimg svg{display:block;width:100%;height:auto;min-width:0!important;max-height:520px}
+.vimg [data-k]{cursor:pointer}
+.vimg .hl,.vimg .hl *{stroke:#ff2a2a!important;stroke-width:4px!important}
+.vinfo{border:1px solid #b0b0b0;background:#fafafa;padding:8px 12px;font-size:14px;min-height:120px}
+.vinfo h3{margin:0 0 4px}
+.vinfo dl{margin:0;display:grid;grid-template-columns:5em 1fr;gap:4px 8px}
+.vinfo dt{color:#555;font-size:13px}.vinfo dd{margin:0}
+.vhint{color:#555;font-size:13px}.vq{font-weight:bold;color:#1f3a60}.vok{color:var(--ok);font-weight:bold}.vbad{color:var(--bad);font-weight:bold}
+.vlist{display:flex;flex-wrap:wrap;gap:6px}
+.ori{fill:#cfcfcf;font-size:12px;font-family:var(--f-body)}
+.lv{fill:#bdbdbd;font-size:11px;font-family:"Times New Roman",serif}
+svg text.ori,svg text.lv,svg text[fill="#ccc"],svg text[fill="#bbb"]{paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round}
+.morph{display:flex;flex-direction:column;gap:8px}
+.mimg svg{min-width:560px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.term-card{border:2px groove #d0d0d0;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.term-card svg{width:100%;max-width:220px;height:auto;align-self:center}
+.term-card h3{margin:0}
+.term-card dl{margin:0;display:grid;grid-template-columns:4.5em 1fr;gap:4px 8px;font-size:13.5px}
+.term-card dt{color:#555}.term-card dd{margin:0}
+.coach{display:flex;flex-direction:column;gap:8px}
+.cq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.cq button{font:inherit;font-size:13px;padding:3px 10px;background:#f0f0f0;border:1px solid #999;border-radius:2px;cursor:pointer;color:#000}
+.cq button.right{border-color:var(--ok);color:var(--ok);font-weight:bold}.cq button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.cqt{font-weight:bold;color:#1f3a60}.cres{font-weight:bold;margin-left:6px}
+.cimg svg{display:block;width:100%;height:auto;min-width:0!important;margin:0 auto}
+.cinfo p{margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#9b2a1a"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1f3a60"/></marker>
+  </defs>
+</svg>
+<div class="wrap">
+<header>
+  <div class="eyebrow">骨科學習筆記 / 脊椎影像</div>
+  <h1>脊椎影像 <span>Spine Imaging</span></h1>
+  <nav>
+    <a href="../">章節目錄</a><a href="../lumbar-sacral/">腰薦椎整合筆記</a><a href="../lumbar-sacral/3d.html">3D 模型</a><a href="../neuro-lower/">下肢神經機能階層</a><a href="balance.html">矢狀面平衡模擬</a><a href="#choose">選擇影像</a><a href="#xr">腰椎 X 光</a><a href="#whole">全脊椎與平衡</a><a href="#mrip">MRI 序列</a><a href="#mrin">MRI 正常構造</a><a href="#mrid">MRI 常見病灶</a><a href="#int">判讀順序</a><a href="#cards">圖卡</a><a href="#quiz">測驗</a>
+  </nav>
+</header>
+
+<section id="choose">
+  <h2>從臨床問題選擇影像</h2>
+  <p>X 光把立體的脊椎投影成一張平面，所以一個部位至少要照兩張互相垂直的片子，才能把構造放回空間。X 光看骨頭的輪廓與排列，也是唯一能在站立負重下看整條脊椎的方法。MRI 沒有游離輻射，能直接看到椎間盤內部、神經、骨髓與軟組織，但多數在平躺時掃描。因此選擇影像時，先問臨床上要回答的是哪一種問題。</p>
+  <div class="tbl"><table>
+    <tr><th>臨床問題</th><th>先做的影像</th><th>依問題加做</th></tr>
+    <tr><td>單一節段的問題：下背痛、神經根痛、滑脫、骨折、感染、腫瘤</td><td>站立腰椎前後位片與側位片</td><td>斜位片（峽部）、屈曲伸展片（不穩定）、Ferguson 攝影（L5-S1）</td></tr>
+    <tr><td>整條脊椎的問題：側彎、後凸、站不直、融合手術的規劃與追蹤</td><td>站立全脊椎片，有設備時以 EOS 連同下肢一起照</td><td>柔軟度攝影（決定融合範圍）</td></tr>
+    <tr><td>神經、椎管、椎間盤內部、骨髓與軟組織</td><td>區域 MRI</td><td>STIR（骨髓水腫）、打顯影劑後的 T1 加脂肪飽和（感染、腫瘤、術後）</td></tr>
+    <tr><td>變形合併神經軸異常，或轉移、感染、高能量外傷這類多區域疾病</td><td>全脊椎 MRI 篩檢</td><td>依病灶位置加做軸切面</td></tr>
+  </table></div>
+</section>
+
+<section id="xr">
+  <h2>腰椎 X 光</h2>
+
+  <h3>站著照的原因</h3>
+  <p>下腰椎的終板往前下方傾斜，所以體重落在椎間盤上時分成兩個分力：垂直壓向椎間盤的壓縮力，以及把上一節往前下方推的剪力。擋住剪力的是後方的小面關節與峽部，下一節的上關節突在上一節下關節突的前方頂住它。L4-L5 的小面關節偏向矢狀面，擋剪力的效果較差（見<a href="../lumbar-sacral/">腰薦椎整合筆記</a>），所以退化性滑脫在站立時往前滑，平躺時剪力消失而縮回。CT 與 MRI 多在平躺時掃描，因此只有站立片能看到負重下的排列。</p>
+  <div id="fig-x1"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 330" role="img" aria-label="站立時體重在傾斜的椎間盤上分解成壓縮力與往前下方的剪力，下一節上關節突在後方頂住">
+      <g transform="rotate(-28 320 200)">
+        <rect x="200" y="200" width="240" height="80" rx="8" class="s-bone"/>
+        <rect x="200" y="110" width="240" height="80" rx="8" class="s-hi"/>
+        <rect x="444" y="168" width="22" height="46" class="s-bone"/>
+        <rect x="470" y="150" width="26" height="54" class="s-hi"/>
+      </g>
+      <line x1="296" y1="156" x2="296" y2="256" class="s-beam" marker-end="url(#ar)"/>
+      <line x1="296" y1="156" x2="256" y2="178" class="s-beam2" stroke-width="3" marker-end="url(#ab)"/>
+      <line x1="296" y1="156" x2="336" y2="232" class="s-beam2" marker-end="url(#ab)"/>
+      <text x="304" y="270" class="t-c">體重</text>
+      <text x="150" y="176" class="t-a">剪力（往前下）</text>
+      <text x="344" y="248" class="t-a">壓縮力</text>
+      <text x="226" y="110" class="t-h">L4</text>
+      <text x="330" y="300" class="t-h">L5</text>
+      <line x1="470" y1="130" x2="540" y2="80" class="s-line" stroke-width=".8"/>
+      <text x="470" y="72" class="t">L5 上關節突頂住 L4 下關節突</text>
+      <text x="20" y="24" class="t-m">前</text><text x="610" y="24" class="t-m">後</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 1</b>　側面示意，前方在左。藍色為上一節。終板越斜，剪力佔體重的比例越大；擋住剪力的是後方的小面關節與峽部。</div>
+  </div></div>
+
+  <h3>前後位片：光束切線通過的皮質最清楚</h3>
+  <p>X 光上一條骨頭的邊緣要清楚，光束必須沿著那片皮質的切線方向穿過，穿過的骨量才多。椎弓根是一段前後走向的骨管，前後位片的光束沿著它的長軸穿過，所以每個椎弓根投影成一個環。棘突投影在中線，上下排成一直線代表這幾節沒有旋轉。上中腰椎的小面關節偏矢狀面，和光束平行，所以看得到關節間隙；L5-S1 的小面關節偏冠狀面，前後位片上看不到間隙。腰大肌外面有後腹腔脂肪，兩者密度不同，所以肌肉外緣顯出一條線。</p>
+  <div id="fig-x2"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 520" role="img" aria-label="重畫：腰椎前後位片示意，標出椎弓根，棘突，橫突，小面關節，薦髂關節，前薦孔與腰大肌外緣">
+      <path d="M262 30 L150 470" class="s-dash" style="stroke:#7a5a20"/>
+      <path d="M378 30 L490 470" class="s-dash" style="stroke:#7a5a20"/>
+      <rect x="240" y="40" width="160" height="70" rx="8" class="s-bone"/>
+      <rect x="240" y="126" width="160" height="70" rx="8" class="s-bone"/>
+      <rect x="240" y="212" width="160" height="70" rx="8" class="s-bone"/>
+      <rect x="170" y="70" width="72" height="12" rx="4" class="s-bone"/><rect x="398" y="70" width="72" height="12" rx="4" class="s-bone"/>
+      <rect x="182" y="156" width="60" height="12" rx="4" class="s-bone"/><rect x="398" y="156" width="60" height="12" rx="4" class="s-bone"/>
+      <rect x="188" y="238" width="54" height="20" rx="6" class="s-bone"/><rect x="398" y="238" width="54" height="20" rx="6" class="s-bone"/>
+      <g fill="none" stroke="#1f3a60" stroke-width="2.5">
+        <ellipse cx="270" cy="62" rx="14" ry="17"/><ellipse cx="370" cy="62" rx="14" ry="17"/>
+        <ellipse cx="270" cy="148" rx="14" ry="17"/><ellipse cx="370" cy="148" rx="14" ry="17"/>
+        <ellipse cx="270" cy="234" rx="15" ry="17"/><ellipse cx="370" cy="234" rx="15" ry="17"/>
+      </g>
+      <g class="s-bone"><path d="M320 80 L311 100 L320 124 L329 100 Z"/><path d="M320 166 L311 186 L320 210 L329 186 Z"/><path d="M320 252 L311 272 L320 294 L329 272 Z"/></g>
+      <g stroke="#9b2a1a" stroke-width="2"><line x1="282" y1="104" x2="282" y2="134"/><line x1="288" y1="104" x2="288" y2="134"/><line x1="352" y1="104" x2="352" y2="134"/><line x1="358" y1="104" x2="358" y2="134"/></g>
+      <polygon points="200,300 440,300 380,470 260,470" class="s-bone"/>
+      <path d="M232 312 L258 430" stroke="#000" stroke-width="2" fill="none"/>
+      <path d="M408 312 L382 430" stroke="#000" stroke-width="2" fill="none"/>
+      <g class="s-hole"><ellipse cx="292" cy="336" rx="9" ry="6"/><ellipse cx="348" cy="336" rx="9" ry="6"/><ellipse cx="296" cy="374" rx="8" ry="5"/><ellipse cx="344" cy="374" rx="8" ry="5"/><ellipse cx="300" cy="410" rx="7" ry="5"/><ellipse cx="340" cy="410" rx="7" ry="5"/></g>
+      <text x="300" y="30" class="t-h">L3</text><text x="166" y="232" class="t-h">L5</text>
+      <line x1="178" y1="76" x2="120" y2="60" class="s-line" stroke-width=".8"/><text x="40" y="58" class="t">L3 橫突</text>
+      <line x1="282" y1="120" x2="120" y2="120" class="s-line" stroke-width=".8"/><text x="10" y="124" class="t-c">小面關節</text>
+      <text x="10" y="140" class="t-m">（L3 下關節突與</text><text x="10" y="154" class="t-m">L4 上關節突）</text>
+      <line x1="384" y1="148" x2="510" y2="130" class="s-line" stroke-width=".8"/><text x="516" y="134" class="t-a">L4 椎弓根</text>
+      <line x1="326" y1="190" x2="510" y2="190" class="s-line" stroke-width=".8"/><text x="516" y="194" class="t">L4 棘突</text>
+      <line x1="470" y1="330" x2="516" y2="300" class="s-line" stroke-width=".8"/><text x="476" y="296" class="t">腰大肌外緣</text>
+      <line x1="240" y1="380" x2="120" y2="400" class="s-line" stroke-width=".8"/><text x="40" y="404" class="t">右薦髂關節</text>
+      <line x1="352" y1="374" x2="516" y2="404" class="s-line" stroke-width=".8"/><text x="516" y="420" class="t">前薦孔</text>
+      <text x="300" y="460" class="t">薦椎</text>
+      <text x="10" y="508" class="t-m">影像慣例：病人的右側在畫面左側。</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 2</b>　腰椎前後位片示意，影像左側為病人右側。藍環為椎弓根，紅線為小面關節間隙，褐色虛線為腰大肌外緣。</div>
+  </div></div>
+
+  <h3>側位片：排列、椎間盤高度與椎間孔</h3>
+  <p>側位片的光束和終板平行，所以椎間盤的高度量得準。椎體後緣連成的弧線用來找前後錯開的節段。腰椎的椎間孔朝向外側，側面光束正好穿過它，所以孔在側位片上呈鑰匙孔形：頂是上一節的椎弓根，底是下一節的椎弓根，前方是椎體與椎間盤，後方是下一節的上關節突。因此椎間盤塌陷使孔變矮，上關節突增生使孔變窄，兩者都會擠到從孔上半部離開的出口根。第 12 肋骨所在的胸椎是往下數節段的起點。</p>
+  <div id="fig-x3"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 520" role="img" aria-label="重畫：腰椎側位片示意，標出第 12 肋骨，L2 上關節突，L2 棘突，L3-L4 椎間孔，L4 椎弓根與 L5 橫突">
+      <rect x="140" y="0" width="120" height="48" rx="6" class="s-bone" opacity=".7"/>
+      <path d="M250 30 Q360 34 470 74" stroke="#7a5a20" stroke-width="5" fill="none"/>
+      <g id="lv">
+        <rect x="140" y="64" width="120" height="58" rx="6" class="s-bone"/>
+        <rect x="140" y="138" width="120" height="58" rx="6" class="s-bone"/>
+        <rect x="140" y="212" width="120" height="58" rx="6" class="s-bone"/>
+        <rect x="140" y="286" width="120" height="58" rx="6" class="s-bone"/>
+        <rect x="140" y="360" width="120" height="58" rx="6" class="s-bone"/>
+      </g>
+      <polygon points="146,434 262,434 300,520 170,520" class="s-bone"/>
+      <g class="s-bone">
+        <rect x="258" y="70" width="42" height="22"/><rect x="258" y="144" width="42" height="22"/><rect x="258" y="218" width="42" height="22"/><rect x="258" y="292" width="42" height="22" class="s-hi"/><rect x="258" y="366" width="42" height="22"/>
+      </g>
+      <g class="s-bone">
+        <rect x="296" y="52" width="22" height="44"/><rect x="296" y="126" width="22" height="44"/><rect x="296" y="200" width="22" height="44"/><rect x="296" y="274" width="22" height="44"/><rect x="296" y="348" width="22" height="44"/>
+        <rect x="318" y="96" width="22" height="44"/><rect x="318" y="170" width="22" height="44"/><rect x="318" y="244" width="22" height="44"/><rect x="318" y="318" width="22" height="44"/><rect x="318" y="392" width="22" height="40"/>
+        <polygon points="318,74 440,90 440,112 318,100"/><polygon points="318,148 440,164 440,186 318,174"/><polygon points="318,222 440,238 440,260 318,248"/><polygon points="318,296 440,312 440,334 318,322"/><polygon points="318,370 420,384 420,404 318,396"/>
+      </g>
+      <ellipse cx="282" cy="378" rx="26" ry="11" fill="none" stroke="#7a5a20" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="262" y="244" width="32" height="46" rx="10" fill="#dfe6ee" stroke="#1f3a60" stroke-width="2"/>
+      <text x="170" y="98" class="t-h">L1</text><text x="170" y="394" class="t-h">L5</text>
+      <line x1="420" y1="58" x2="470" y2="30" class="s-line" stroke-width=".8"/><text x="476" y="30" class="t">第 12 肋骨</text>
+      <line x1="308" y1="132" x2="476" y2="132" class="s-line" stroke-width=".8"/><text x="482" y="136" class="t">L2 上關節突</text>
+      <line x1="430" y1="174" x2="476" y2="174" class="s-line" stroke-width=".8"/><text x="482" y="178" class="t">L2 棘突</text>
+      <line x1="278" y1="268" x2="476" y2="250" class="s-line" stroke-width=".8"/><text x="482" y="254" class="t-a">L3-L4 椎間孔</text>
+      <line x1="278" y1="303" x2="476" y2="300" class="s-line" stroke-width=".8"/><circle cx="278" cy="303" r="2.5" fill="#1f3a60"/><text x="482" y="304" class="t-a">L4 椎弓根</text>
+      <line x1="300" y1="378" x2="476" y2="380" class="s-line" stroke-width=".8"/><text x="482" y="384" class="t">L5 橫突（重疊）</text>
+      <text x="20" y="24" class="t-m">前</text><text x="610" y="24" class="t-m">後</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 3</b>　腰椎側位片示意，前方在左。藍框為 L3-L4 椎間孔：上下是兩節的椎弓根，前方是椎體與椎間盤，後方是 L4 上關節突。</div>
+  </div></div>
+
+  <h3>椎弓根影消失</h3>
+  <p>椎弓根的環是被切線方向看到的皮質。皮質被破壞後，光束不再穿過一圈連續的骨壁，環就斷掉或消失。單側消失稱為眨眼貓頭鷹徵象（winking owl sign），最先要想到轉移。椎體內部的病灶被大量骨頭重疊遮住，椎弓根的環卻很細，所以常常最早露出破綻。轉移的癌細胞經過沒有瓣膜的硬膜外靜脈叢（Batson plexus）到達脊椎。其他原因包括原發骨腫瘤、組織球增生症、感染，以及先天缺如或發育不全。</p>
+  <div id="fig-x4"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 260" role="img" aria-label="左為軸切面，前後方向的光束沿椎弓根長軸穿過；右為前後位片，一側椎弓根皮質被破壞後環消失">
+      <text x="20" y="22" class="t-h">軸切面（前方在上）</text>
+      <circle cx="160" cy="80" r="52" class="s-bone"/>
+      <rect x="104" y="124" width="26" height="48" class="s-bone"/>
+      <rect x="190" y="124" width="26" height="48" class="s-bone" stroke="#9b2a1a" stroke-dasharray="4 3"/>
+      <path d="M104 172 L80 186 M216 172 L240 186" class="s-line"/>
+      <path d="M117 172 Q160 210 203 172" class="s-bone" fill="none" stroke-width="10" stroke="#efe2c4"/>
+      <path d="M117 172 Q160 210 203 172" fill="none" stroke="#b8924a" stroke-width="2"/>
+      <rect x="153" y="194" width="14" height="44" class="s-bone"/>
+      <g class="s-beam2"><line x1="117" y1="30" x2="117" y2="230" marker-end="url(#ab)"/><line x1="203" y1="30" x2="203" y2="230" marker-end="url(#ab)"/></g>
+      <text x="230" y="150" class="t-c">皮質被破壞</text>
+      <text x="20" y="252" class="t-m">光束沿椎弓根長軸穿過</text>
+      <g transform="translate(330 0)">
+        <text x="0" y="22" class="t-h">前後位片</text>
+        <rect x="40" y="50" width="220" height="150" rx="22" class="s-bone"/>
+        <ellipse cx="100" cy="100" rx="22" ry="28" fill="none" stroke="#1f3a60" stroke-width="3"/>
+        <ellipse cx="200" cy="100" rx="22" ry="28" fill="none" stroke="#9b2a1a" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <path d="M150 130 L141 156 L150 186 L159 156 Z" class="s-bone"/>
+        <text x="60" y="150" class="t-a">睜開的眼睛</text>
+        <text x="178" y="150" class="t-c">閉起的眼睛</text>
+        <text x="164" y="196" class="t-m">鳥喙是棘突</text>
+      </g>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 4</b>　椎弓根環的來源與眨眼貓頭鷹徵象。影像上病人右側在左，判讀時要換回病人的左右。</div>
+  </div></div>
+  <div class="clin"><div class="tag">臨床應用</div><p>有癌症病史的背痛病人，看前後位片時要逐節確認兩側都有椎弓根環。椎體高度正常也不能排除轉移。</p></div>
+
+  <h3>斜位片與峽部</h3>
+  <p>峽部（pars interarticularis）是上下關節突之間外側的一小段骨橋。前後位片上它疊在椎弓根的後方，側位片上左右兩側互相重疊，所以兩種片子都不容易看清楚。病人轉 45 度後，同側的後方元件沿著光束展開，形狀像一隻蘇格蘭犬，峽部正好落在狗的脖子。上下關節突的力量都經過峽部，所以疲勞性斷裂出現在這裡，斜位片上像狗戴了項圈。斜位片也用來評估後外側融合的骨塊。</p>
+  <div id="fig-x5"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 380" role="img" aria-label="腰椎軸切面，三種光束方向：前後位光束使峽部與椎弓根重疊，側位光束使左右峽部重疊，45 度斜位光束使同側後方元件展開">
+      <circle cx="320" cy="90" r="62" class="s-bone"/>
+      <rect x="262" y="140" width="26" height="40" class="s-bone"/><rect x="352" y="140" width="26" height="40" class="s-bone"/>
+      <rect x="230" y="150" width="34" height="14" class="s-bone"/><rect x="376" y="150" width="34" height="14" class="s-bone"/>
+      <polygon points="262,180 290,180 296,214 256,214" fill="#f6e6e0" stroke="#9b2a1a" stroke-width="2"/>
+      <polygon points="350,180 378,180 384,214 344,214" fill="#f6e6e0" stroke="#9b2a1a" stroke-width="2"/>
+      <path d="M296 214 Q320 236 344 214" fill="none" stroke="#b8924a" stroke-width="10"/>
+      <rect x="313" y="228" width="14" height="50" class="s-bone"/>
+      <text x="300" y="96" class="t-h">椎體</text>
+      <text x="186" y="234" class="t-c">右峽部</text><text x="400" y="234" class="t-c">左峽部</text>
+      <g class="s-beam2"><line x1="276" y1="10" x2="276" y2="300" marker-end="url(#ab)"/></g>
+      <text x="200" y="20" class="t-a">前後位光束</text>
+      <line x1="120" y1="197" x2="520" y2="197" style="stroke:#7a5a20;stroke-width:2"/>
+      <text x="530" y="201" class="t" fill="#7a5a20">側位光束</text>
+      <g class="s-beam"><line x1="150" y1="40" x2="400" y2="290" marker-end="url(#ar)"/></g>
+      <text x="40" y="40" class="t-c">45 度斜位光束</text>
+      <text x="20" y="352" class="t-m">前方在上。前後位光束：峽部疊在椎弓根後面。側位光束：左右峽部互相重疊。</text><text x="20" y="370" class="t-m">斜位光束：同側的後方元件沿光束展開。</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 5</b>　軸切面示意，前方在上，比較三種光束方向。紅色為峽部。</div>
+  </div></div>
+  <div id="fig-x6"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 300" role="img" aria-label="斜位片上的蘇格蘭犬：耳朵上關節突，頭椎弓根，脖子峽部，前腳下關節突，身體椎板，後腳對側下關節突，尾巴棘突">
+      <rect x="60" y="118" width="110" height="30" rx="6" class="s-bone" opacity=".6"/>
+      <polygon points="186,112 214,36 244,112" class="s-bone"/>
+      <ellipse cx="210" cy="134" rx="40" ry="30" class="s-bone"/>
+      <circle cx="214" cy="128" r="10" class="s-hi"/>
+      <rect x="200" y="162" width="56" height="30" fill="#f6e6e0" stroke="#9b2a1a" stroke-width="2"/>
+      <rect x="252" y="150" width="220" height="60" rx="8" class="s-bone"/>
+      <rect x="204" y="190" width="40" height="80" class="s-bone"/>
+      <rect x="430" y="208" width="40" height="62" class="s-bone"/>
+      <polygon points="466,154 540,86 556,100 484,176" class="s-bone"/>
+      <line x1="214" y1="160" x2="246" y2="194" stroke="#000" stroke-width="3"/>
+      <text x="20" y="104" class="t-m">鼻子是橫突（重要補充）</text>
+      <text x="250" y="52" class="t">耳朵：上關節突</text>
+      <text x="258" y="132" class="t-a">頭：椎弓根</text>
+      <text x="70" y="186" class="t-c">脖子：峽部</text>
+      <text x="130" y="290" class="t">前腳：下關節突</text>
+      <text x="310" y="186" class="t">身體：椎板</text>
+      <text x="370" y="290" class="t">後腳：對側下關節突</text>
+      <text x="500" y="76" class="t">尾巴：棘突</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 6</b>　斜位片的蘇格蘭犬。耳朵是上關節突，頭是椎弓根，脖子是峽部，前腳是下關節突，身體是椎板，後腳是對側下關節突，尾巴是棘突。黑線為項圈處的裂縫，代表脊椎解離。</div>
+  </div></div>
+  <div class="clin"><div class="tag">重要補充</div><p>每張斜位片主要顯示靠近底片那一側的後方元件，所以懷疑峽部斷裂時左右各照一張。</p></div>
+
+  <h3>Ferguson 攝影與縮小照野</h3>
+  <p>薦椎上緣平均往前傾約 40 度，所以 L5-S1 椎間盤面朝前上方。水平的光束斜切過這個椎間隙，L5 下緣與薦椎上緣疊在一起。Ferguson 攝影是對準腰薦交界的前後位片，X 光管往頭側傾斜 30 到 35 度，使光束和椎間盤平行，椎間隙才打開。L5 橫突與薦椎翼之間的植骨也在同一個斜面上，所以這張片子也用來評估 L5-S1 的橫突間融合。嚴重滑脫時，還可以加一張只照 L5-S1 的局部側位片。散射線來自被照到的組織，照野越小散射越少，所以局部細節的對比較高。</p>
+  <div id="fig-x7"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 340" role="img" aria-label="側面示意：薦椎上緣前傾約 40 度，水平光束斜切 L5-S1 椎間隙；Ferguson 光束向頭側傾斜 30 到 35 度與椎間盤平行">
+      <polygon points="227,231 410,91 385,20 207,149" class="s-bone"/>
+      <polygon points="232,256 412,105 450,250 300,330" class="s-bone"/>
+      <line x1="231" y1="249" x2="411" y2="98" stroke="#1f3a60" stroke-width="3"/>
+      <line x1="412" y1="105" x2="320" y2="105" stroke="#000" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M352 105 A60 60 0 0 1 366 144" fill="none" stroke="#000" stroke-width="1"/>
+      <text x="300" y="132" class="t">40 度</text>
+      <line x1="40" y1="180" x2="600" y2="180" class="s-dash" stroke="#555"/>
+      <text x="40" y="172" class="t-m">水平光束：斜切椎間隙</text>
+      <line x1="120" y1="306" x2="520" y2="26" class="s-beam" marker-end="url(#ar)"/>
+      <text x="92" y="326" class="t-c">X 光管向頭側傾斜 30 到 35 度</text>
+      <text x="290" y="90" class="t-h">L5</text>
+      <text x="340" y="230" class="t-h">薦椎</text>
+      <text x="428" y="132" class="t-a">L5-S1 椎間盤</text>
+      <text x="20" y="24" class="t-m">前</text><text x="610" y="24" class="t-m">後</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 7</b>　側面示意，前方在左，頭側在上。紅線是 Ferguson 攝影的光束，與藍色的椎間盤面接近平行。</div>
+  </div></div>
+
+  <h3>屈曲伸展片</h3>
+  <p>屈曲伸展側位片量的是一個活動節段在兩個極端姿勢之間的移動量。影像上的不穩定沒有公認的定義，無症狀的人也可以有最多 3 mm 的平移與 7 到 14 度的角度變化。因此有活動不等於不穩定。只憑一張屈伸片就判定不穩定，可能讓病人接受不必要的融合手術。</p>
+
+  <h3>腰薦移行椎</h3>
+  <p>正常時薦椎上方有五節沒有肋骨的腰椎。胚胎時期腰椎與薦椎的分界可以上下移動一節。只有四節時稱為 L5 薦椎化，有六節時稱為 S1 腰椎化。單看腰椎片很難確定這一節是第 24 還是第 25 節，所以統稱為腰薦移行椎（lumbosacral transitional vertebra）。L5 的橫突原本就被髂腰韌帶綁向骨盆，分界往上移時，這個橫突會變大，和薦椎形成假關節，甚至完全融合，外觀就像薦椎翼。變化可以是單側或雙側、部分或完全。</p>
+  <div id="fig-x8"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 290" role="img" aria-label="左為正常腰薦交界，右為移行椎：左側橫突肥大並與薦椎形成關節">
+      <text x="20" y="22" class="t-h">正常</text>
+      <rect x="90" y="40" width="120" height="56" rx="6" class="s-bone"/>
+      <rect x="40" y="58" width="52" height="16" rx="5" class="s-bone"/><rect x="208" y="58" width="52" height="16" rx="5" class="s-bone"/>
+      <rect x="90" y="112" width="120" height="56" rx="6" class="s-bone"/>
+      <rect x="54" y="126" width="38" height="22" rx="6" class="s-bone"/><rect x="208" y="126" width="38" height="22" rx="6" class="s-bone"/>
+      <polygon points="40,184 260,184 210,280 90,280" class="s-bone"/>
+      <text x="140" y="74" class="t">L4</text><text x="140" y="146" class="t">L5</text><text x="134" y="236" class="t">薦椎</text>
+      <g transform="translate(330 0)">
+        <text x="0" y="22" class="t-h">移行椎</text>
+        <rect x="90" y="40" width="120" height="56" rx="6" class="s-bone"/>
+        <rect x="40" y="58" width="52" height="16" rx="5" class="s-bone"/><rect x="208" y="58" width="52" height="16" rx="5" class="s-bone"/>
+        <rect x="90" y="112" width="120" height="56" rx="6" class="s-bone"/>
+        <rect x="26" y="118" width="66" height="62" rx="6" class="s-bone"/><rect x="208" y="126" width="38" height="22" rx="6" class="s-bone"/>
+        <polygon points="20,186 260,186 210,280 90,280" class="s-bone"/>
+        <line x1="26" y1="183" x2="92" y2="183" stroke="#9b2a1a" stroke-width="3"/>
+        <text x="140" y="146" class="t">移行椎</text><text x="134" y="236" class="t">薦椎</text>
+        <line x1="40" y1="200" x2="10" y2="240" class="s-line" stroke-width=".8"/><text x="-20" y="256" class="t-c">肥大橫突與薦椎形成關節</text>
+      </g>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 8</b>　前後位片示意。移行椎的橫突像薦椎翼，紅線是它與薦椎之間的假關節。</div>
+  </div></div>
+  <div class="clin"><div class="tag">臨床應用</div><p>手術前必須正確辨認節段，否則會開錯節。重要補充：從頸椎往下數的全脊椎片最可靠；有移行椎時，神經根的功能可能和編號差一節，要用神經學檢查確認是哪一條根（見<a href="../neuro-lower/">下肢神經機能階層</a>）。</p></div>
+
+  <h3>排列異常的方向</h3>
+  <p>滑脫（spondylolisthesis）是上一節相對下一節往前移位，以移位量佔下一節椎體前後徑的百分比分級。後滑脫（retrolisthesis）往後，側向滑脫（lateral listhesis）往側方，旋轉半脫位（rotatory subluxation）則是繞著縱軸旋轉。四者只是平移與旋轉的方向不同。前後方向的移位看側位片；側向移位與旋轉看前後位片，旋轉時棘突偏離中線，兩側椎弓根一大一小。椎間孔夾在上下兩節之間，所以任何一種移位都會擠窄椎間孔，壓到出口根。這些移位都在站立時最明顯。</p>
+  <div id="fig-x9"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 220" role="img" aria-label="四種排列異常的方向：側位片上的前滑與後滑，前後位片上的側向滑脫，由上往下看的旋轉半脫位">
+      <g><text x="10" y="20" class="t-h">滑脫</text><text x="60" y="20" class="t-m">側位，前在左</text>
+        <rect x="30" y="100" width="100" height="44" rx="5" class="s-bone"/><rect x="6" y="50" width="100" height="44" rx="5" class="s-hi"/>
+        <line x1="70" y1="40" x2="40" y2="40" class="s-beam" marker-end="url(#ar)"/></g>
+      <g transform="translate(160 0)"><text x="10" y="20" class="t-h">後滑脫</text><text x="72" y="20" class="t-m">側位</text>
+        <rect x="20" y="100" width="100" height="44" rx="5" class="s-bone"/><rect x="44" y="50" width="100" height="44" rx="5" class="s-hi"/>
+        <line x1="80" y1="40" x2="110" y2="40" class="s-beam" marker-end="url(#ar)"/></g>
+      <g transform="translate(320 0)"><text x="10" y="20" class="t-h">側向滑脫</text><text x="86" y="20" class="t-m">前後位</text>
+        <rect x="20" y="100" width="100" height="44" rx="5" class="s-bone"/><rect x="40" y="50" width="100" height="44" rx="5" class="s-hi"/>
+        <line x1="80" y1="40" x2="110" y2="40" class="s-beam" marker-end="url(#ar)"/></g>
+      <g transform="translate(480 0)"><text x="10" y="20" class="t-h">旋轉</text><text x="54" y="20" class="t-m">由上往下看</text>
+        <circle cx="70" cy="110" r="38" class="s-bone"/><rect x="64" y="148" width="12" height="40" class="s-bone"/>
+        <g transform="rotate(20 70 110)"><circle cx="70" cy="110" r="38" fill="none" stroke="#1f3a60" stroke-width="2"/><rect x="64" y="148" width="12" height="40" fill="none" stroke="#1f3a60" stroke-width="2"/></g>
+        <path d="M30 70 A56 56 0 0 1 70 54" class="s-beam" marker-end="url(#ar)"/></g>
+      <text x="10" y="210" class="t-m">藍色為上一節，褐色為下一節，紅箭頭為移位方向。</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 9</b>　四種排列異常的移位方向。</div>
+  </div></div>
+</section>
+
+<section id="whole">
+  <h2>全脊椎站立片與平衡</h2>
+
+  <h3>全脊椎站立片</h3>
+  <p>側彎、後凸、融合手術的規劃與術後追蹤，需要一組站立的後前位片與側位片，照野從顱頸交界到股骨近端。平衡與骨盆參數的參考點在兩端，上端是 C7，下端是薦椎與股骨頭，所以照野一定要涵蓋這兩處。區域片的局部細節較好，全脊椎片則用來看各段之間的相對關係。無法獨立站立的病人，例如年幼兒童、癱瘓或嚴重神經肌肉疾病的病人，改用坐姿或平躺。重要補充：後前位使乳房與甲狀腺位在光束的出口端，劑量較低，這對需要反覆追蹤的青少年側彎特別重要。</p>
+
+  <h3>柔軟度攝影</h3>
+  <p>柔軟度攝影用來決定融合的範圍。病人往凸側彎腰時，能被拉直的是柔軟的代償曲度，拉不直的是結構性曲度。平躺時沒有體重與肌肉防衛，脊椎能彎到最大，所以平躺側彎片評估冠狀面柔軟度比站立側彎片好。神經肌肉型側彎改用牽引片，同時評估骨盆傾斜能矯正多少。後凸的柔軟度用在頂點墊枕的過度伸展側位片評估，前凸變形則用過度屈曲側位片。</p>
+  <div id="fig-d1"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 300" role="img" aria-label="側彎片判斷柔軟度：站立時曲度 40 度；往凸側彎腰後，柔軟曲度降到 15 度，結構性曲度仍有 38 度">
+      <g fill="none" stroke-linecap="round">
+        <path d="M110 40 C170 110 170 190 110 260" stroke="#efe2c4" stroke-width="18"/><path d="M110 40 C170 110 170 190 110 260" stroke="#b8924a" stroke-width="2"/>
+        <path d="M320 40 C340 110 340 190 320 260" stroke="#efe2c4" stroke-width="18"/><path d="M320 40 C340 110 340 190 320 260" stroke="#1f3a60" stroke-width="2"/>
+        <path d="M530 40 C590 112 588 192 530 260" stroke="#efe2c4" stroke-width="18"/><path d="M530 40 C590 112 588 192 530 260" stroke="#9b2a1a" stroke-width="2"/>
+      </g>
+      <text x="60" y="24" class="t-h">站立</text><text x="98" y="290" class="t">曲度 40 度</text>
+      <text x="250" y="24" class="t-h">往凸側彎：柔軟</text><text x="292" y="290" class="t-a">降到 15 度</text>
+      <text x="460" y="24" class="t-h">往凸側彎：僵硬</text><text x="500" y="290" class="t-c">仍有 38 度</text>
+      <line x1="370" y1="150" x2="410" y2="150" class="s-beam2" marker-end="url(#ab)"/><text x="372" y="140" class="t-m">彎腰方向</text>
+      <line x1="590" y1="150" x2="630" y2="150" class="s-beam" marker-end="url(#ar)"/>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 10</b>　前後位示意，凸側在右。往凸側彎腰時，曲度的凹側被拉開。能被拉直的是柔軟曲度，拉不直的是結構性曲度。</div>
+  </div></div>
+
+  <h3>Cobb 角</h3>
+  <p>先找出上下兩個端椎，也就是傾斜最多的兩節。沿上端椎的上終板與下端椎的下終板各畫一條線，再各畫一條垂直線，量兩條垂直線的夾角。曲度小時兩條終板線幾乎平行，交點落在片子外面；兩條線各轉 90 度後夾角不變，交點卻移到片子上，所以要畫垂直線。曲度大時可以直接量兩條終板線的夾角。同樣的方法也用在側位片量後凸與前凸。</p>
+  <div id="fig-d2"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 110 640 310" role="img" aria-label="Cobb 角：上端椎上終板線與下端椎下終板線交於凹側，夾角 a；從兩條終板線各畫一條垂直線，兩條垂直線的銳角 b 等於 a">
+      <g class="s-bone">
+        <rect x="-25" y="-11" width="50" height="22" rx="4" transform="translate(299.4 167.0) rotate(-25.00)" class="s-hi"/>
+        <rect x="-25" y="-11" width="50" height="22" rx="4" transform="translate(310.8 196.9) rotate(-16.67)"/>
+        <rect x="-25" y="-11" width="50" height="22" rx="4" transform="translate(317.7 228.1) rotate(-8.33)"/>
+        <rect x="-25" y="-11" width="50" height="22" rx="4" transform="translate(320.0 260.0) rotate(0.00)"/>
+        <rect x="-25" y="-11" width="50" height="22" rx="4" transform="translate(317.7 291.9) rotate(8.33)"/>
+        <rect x="-25" y="-11" width="50" height="22" rx="4" transform="translate(310.8 323.1) rotate(16.67)"/>
+        <rect x="-25" y="-11" width="50" height="22" rx="4" transform="translate(299.4 353.0) rotate(25.00)" class="s-hi"/>
+        </g>
+      <line x1="330" y1="140.6" x2="74.15" y2="260" stroke="#000" stroke-width="1.4"/>
+      <line x1="330" y1="379.4" x2="74.15" y2="260" stroke="#000" stroke-width="1.4"/>
+      <path d="M121.3 238 A52 52 0 0 1 121.3 282" fill="none" stroke="#9b2a1a" stroke-width="2"/>
+      <text x="128" y="265" class="t-c">a</text>
+      <line x1="200" y1="201.3" x2="242.3" y2="291.9" stroke="#1f3a60" stroke-width="1.8"/>
+      <line x1="200" y1="318.7" x2="242.3" y2="228.1" stroke="#1f3a60" stroke-width="1.8"/>
+      <polyline points="207.2,197.9 210.6,205.1 203.4,208.5" fill="none" stroke="#1f3a60" stroke-width="1"/>
+      <polyline points="207.2,322.1 210.6,314.9 203.4,311.5" fill="none" stroke="#1f3a60" stroke-width="1"/>
+      <path d="M216.4 236.4 A26 26 0 0 1 238.4 236.4" fill="none" stroke="#9b2a1a" stroke-width="2"/>
+      <text x="222" y="226" class="t-c">b</text>
+      <text x="350" y="150" class="t-a">上端椎：沿上終板畫線</text>
+      <text x="350" y="388" class="t-a">下端椎：沿下終板畫線</text>
+      <line x1="236" y1="292" x2="200" y2="318" class="s-line" stroke-width=".8"/><text x="20" y="332" class="t-a">從兩條終板線各畫一條垂直線</text>
+      <text x="20" y="300" class="t">終板線交於凹側</text>
+      <text x="20" y="412" class="t-m">角 a 等於角 b：兩條線各轉 90 度，夾角不變。示意曲度 50 度，凸側在右。</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 11</b>　Cobb 角的量法。藍色為上下端椎，小方框代表直角。b 是兩條垂直線所夾的銳角，不是它旁邊的鈍角。</div>
+  </div></div>
+  <div class="clin"><div class="tag">重要補充</div><p>不同測量者之間常相差 3 到 5 度。追蹤時增加不到 5 度，不能認定曲度惡化。</p></div>
+
+  <h3>冠狀面與矢狀面平衡</h3>
+  <p>平衡是指以最少的晃動把重心維持在支撐面之內，頭部在冠狀面與矢狀面都位在薦椎與骨盆的正上方。從 C7 椎體中心往下畫的鉛垂線，代表頭與上半身的重量往下傳的位置；這條線和底座之間的水平距離就是偏離量。冠狀面的底座是薦椎中點，兩者相距 1 cm 以內為平衡。</p>
+  <div id="fig-d3"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 400" role="img" aria-label="冠狀面平衡：左圖 C7 鉛垂線落在薦椎中線 1 cm 以內；右圖側彎病人 C7 鉛垂線偏離薦椎中線 4 cm">
+      <g>
+        <text x="20" y="22" class="t-h">平衡</text>
+        <path d="M150 50 C150 150 150 250 150 320" stroke="#efe2c4" stroke-width="18" fill="none"/>
+        <path d="M150 50 C150 150 150 250 150 320" stroke="#b8924a" stroke-width="2" fill="none"/>
+        <rect x="138" y="44" width="24" height="14" class="s-hi"/>
+        <polygon points="100,320 200,320 175,380 125,380" class="s-bone"/>
+        <line x1="150" y1="300" x2="150" y2="395" stroke="#000" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <line x1="150" y1="51" x2="150" y2="395" class="s-beam2"/>
+        <text x="168" y="56" class="t-a">C7</text>
+        <text x="186" y="360" class="t-m">薦椎中點</text>
+        <text x="40" y="200" class="t-a">C7 鉛垂線</text>
+      </g>
+      <g transform="translate(320 0)">
+        <text x="0" y="22" class="t-h">冠狀面失衡</text>
+        <path d="M190 50 C240 130 90 220 150 320" stroke="#efe2c4" stroke-width="18" fill="none"/>
+        <path d="M190 50 C240 130 90 220 150 320" stroke="#b8924a" stroke-width="2" fill="none"/>
+        <rect x="178" y="44" width="24" height="14" class="s-hi"/>
+        <polygon points="100,320 200,320 175,380 125,380" class="s-bone"/>
+        <line x1="150" y1="40" x2="150" y2="395" stroke="#000" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <line x1="190" y1="51" x2="190" y2="395" class="s-beam2"/>
+        <line x1="150" y1="388" x2="190" y2="388" class="s-beam" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <text x="200" y="392" class="t-c">4 cm</text>
+        <text x="20" y="40" class="t-m">薦椎中線</text>
+      </g>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 12</b>　後前位示意。黑色點線是通過薦椎中點的垂直線，藍線是 C7 鉛垂線。兩者相距 1 cm 以內為冠狀面平衡。</div>
+  </div></div>
+  <p>矢狀面的底座是 S1 的後上角，C7 鉛垂線到這一點的水平距離稱為矢狀垂直軸（sagittal vertical axis，SVA），正常在 2.5 cm 以內。鉛垂線落在 L5-S1 椎間隙後方為負，穿過為中性，落在前方為正。正常年輕人是中性或負值，隨年齡逐漸變正。胸椎後凸、腰椎前凸，所以一條直線會依序經過兩段彎曲的不同側：通過胸椎前方，在胸腰交界的 L1 附近穿過椎體，再通過腰椎後方。</p>
+  <div id="fig-d4"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 470" role="img" aria-label="正常年輕人側面：C7 鉛垂線走在胸椎前方，穿過 L1 椎體中心，走在腰椎後方，通過 S1 後上角；左側標出各段正常角度">
+      <circle cx="318" cy="38" r="26" class="s-bone"/>
+      <path d="M322 64 C306 90 304 110 316 130 C350 190 352 260 316 300 C290 330 290 370 318 400" stroke="#efe2c4" stroke-width="20" fill="none"/>
+      <path d="M322 64 C306 90 304 110 316 130 C350 190 352 260 316 300 C290 330 290 370 318 400" stroke="#b8924a" stroke-width="2" fill="none"/>
+      <polygon points="296,410 316,398 370,452 350,464" class="s-bone"/>
+      <circle cx="316" cy="398" r="4" fill="#9b2a1a"/>
+      <rect x="306" y="124" width="22" height="12" class="s-hi"/>
+      <line x1="316" y1="130" x2="316" y2="465" class="s-beam2"/>
+      <text x="332" y="126" class="t-a">C7</text>
+      <line x1="342" y1="200" x2="420" y2="200" class="s-line" stroke-width=".8"/><text x="426" y="204" class="t">線在胸椎前方</text>
+      <line x1="320" y1="300" x2="420" y2="290" class="s-line" stroke-width=".8"/><text x="426" y="294" class="t">穿過 L1 附近的椎體中心</text>
+      <line x1="300" y1="350" x2="420" y2="350" class="s-line" stroke-width=".8"/><text x="426" y="354" class="t">線在腰椎後方</text>
+      <line x1="320" y1="400" x2="420" y2="410" class="s-line" stroke-width=".8"/><text x="426" y="414" class="t-c">通過 S1 後上角</text>
+      <text x="40" y="100" class="t">頸椎前凸 平均 40 度</text>
+      <text x="40" y="200" class="t">胸椎後凸 20 到 50 度</text>
+      <text x="40" y="218" class="t-m">頂點 T6-T7 椎間盤</text>
+      <text x="40" y="290" class="t">胸腰交界 T12-L1 接近直線</text>
+      <text x="40" y="350" class="t">腰椎前凸 30 到 80 度</text>
+      <text x="40" y="368" class="t-m">平均 60 度，頂點 L3-L4 椎間盤</text>
+      <text x="20" y="24" class="t-m">前</text><text x="610" y="24" class="t-m">後</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 13</b>　正常年輕人的側面曲度與 C7 鉛垂線，前方在左。非比例圖。</div>
+  </div></div>
+  <div id="fig-d5"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 404" role="img" aria-label="三種 SVA：鉛垂線在 L5-S1 椎間隙後方為負，穿過椎間隙為中性，在前方為正">
+      <g>
+        <text x="50" y="22" class="t-h">負</text>
+        <path d="M120 70 C150 140 150 210 120 260 C100 290 100 310 112 330" stroke="#b8924a" stroke-width="3" fill="none"/>
+        <rect x="114" y="64" width="18" height="10" class="s-hi"/>
+        <polygon points="96,336 116,330 140,370 124,378" class="s-bone"/>
+        <line x1="123" y1="70" x2="123" y2="378" class="s-beam2"/>
+        <circle cx="114" cy="331" r="4" fill="#9b2a1a"/>
+        <text x="40" y="398" class="t-m">線在椎間隙後方</text>
+      </g>
+      <g transform="translate(210 0)">
+        <text x="40" y="22" class="t-h">中性</text>
+        <path d="M108 70 C140 140 140 210 112 260 C96 290 98 310 112 330" stroke="#b8924a" stroke-width="3" fill="none"/>
+        <rect x="98" y="64" width="18" height="10" class="s-hi"/>
+        <polygon points="96,336 116,330 140,370 124,378" class="s-bone"/>
+        <line x1="106" y1="70" x2="106" y2="378" class="s-beam2"/>
+        <circle cx="114" cy="331" r="4" fill="#9b2a1a"/>
+        <text x="40" y="398" class="t-m">線穿過椎間隙</text>
+      </g>
+      <g transform="translate(420 0)">
+        <text x="50" y="22" class="t-h">正</text>
+        <path d="M40 76 C80 130 110 200 112 260 C112 290 108 310 112 330" stroke="#b8924a" stroke-width="3" fill="none"/>
+        <rect x="31" y="70" width="18" height="10" class="s-hi"/>
+        <polygon points="96,336 116,330 140,370 124,378" class="s-bone"/>
+        <line x1="40" y1="76" x2="40" y2="378" class="s-beam2"/>
+        <circle cx="114" cy="331" r="4" fill="#9b2a1a"/>
+        <line x1="42" y1="320" x2="112" y2="320" class="s-beam" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <text x="56" y="312" class="t-c">SVA</text>
+        <text x="130" y="200" class="t-m">腰椎變平</text>
+      </g>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 14</b>　SVA 的量法與正負，側面示意，前方在左。紅點是 S1 後上角，藍線是 C7 鉛垂線。</div>
+  </div></div>
+  <div class="clin"><div class="tag">重要補充</div><p>頭越往前，背肌越費力才能撐住軀幹。SVA 越正，疼痛與失能越嚴重，臨床上常以 SVA 超過 4 cm 視為明顯失衡。</p></div>
+
+  <h3>各段的正常曲度</h3>
+  <p>頸椎前凸平均約 40 度，大部分在 C1-C2。胸椎後凸 20 到 50 度，從 T1-T2 開始，頂點在 T6-T7 椎間盤，隨年齡略增。胸腰交界在矢狀面上接近直線，是僵硬的胸椎與活動的腰椎之間的過渡區，力量集中在這裡，所以胸腰椎骨折多在 T11 到 L2。腰椎前凸 30 到 80 度，從 L1-L2 開始往下增加，頂點在 L3-L4，約三分之二集中在 L4 到 S1。薦椎上緣前傾約 40 度，腰椎必須先往後彎，才能把軀幹拉回垂直，所以正常腰椎前凸比胸椎後凸多 20 到 30 度。各家資料的平均前凸在 50 到 60 度之間，一個人應有的前凸要看骨盆入射角。</p>
+
+  <h3>骨盆參數</h3>
+  <p>薦椎與骨盆幾乎不動，可以視為脊椎的最後一節。骨盆入射角（pelvic incidence，PI）是薦椎終板中點的垂直線，與中點到股骨頭軸連線的夾角。骨盆傾斜角（pelvic tilt，PT）是同一條連線與鉛垂線的夾角。薦椎傾斜角（sacral slope，SS）是薦椎終板與水平線的夾角。終板的垂直線與鉛垂線的夾角等於 SS，因為兩組線各轉了 90 度，所以 PI 被鉛垂線分成 SS 與 PT 兩段，PI 等於 PT 加 SS。薦髂關節幾乎不動，所以成人的 PI 固定；骨盆繞股骨頭往後轉時，SS 變小，PT 等量變大。<a href="balance.html">矢狀面平衡模擬</a>可以拖動 PI、腰椎前凸與胸椎後凸，看 PT、SVA 與下肢怎麼跟著改變。</p>
+  <div id="fig-d6"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 420" role="img" aria-label="骨盆參數的幾何：薦椎終板與水平線夾 SS；終板垂直線與垂直線之間也是 SS；垂直線與股骨頭連線之間是 PT；終板垂直線與股骨頭連線之間是 PI">
+      <polygon points="276,195 384,105 470,250 420,340 340,300" class="s-bone"/>
+      <circle cx="285" cy="345" r="30" class="s-bone"/>
+      <circle cx="285" cy="345" r="3" fill="#000"/>
+      <line x1="240" y1="229" x2="430" y2="66" stroke="#1f3a60" stroke-width="3"/>
+      <line x1="180" y1="150" x2="470" y2="150" stroke="#555" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="330" y1="150" x2="330" y2="410" stroke="#555" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="330" y1="150" x2="476" y2="324" stroke="#000" stroke-width="1.6"/>
+      <line x1="330" y1="150" x2="285" y2="345" stroke="#9b2a1a" stroke-width="2"/>
+      <circle cx="330" cy="150" r="4" fill="#000"/>
+      <path d="M270 150 A60 60 0 0 0 284 189" fill="none" stroke="#1f3a60" stroke-width="2"/>
+      <text x="236" y="176" class="t-a">SS</text>
+      <path d="M330 210 A60 60 0 0 0 368.6 196" fill="none" stroke="#1f3a60" stroke-width="2"/>
+      <text x="342" y="232" class="t-a">SS</text>
+      <path d="M330 250 A100 100 0 0 1 307.5 247.4" fill="none" stroke="#9b2a1a" stroke-width="2"/>
+      <text x="296" y="270" class="t-c">PT</text>
+      <path d="M413.6 249.6 A130 130 0 0 1 300.8 276.6" fill="none" stroke="#000" stroke-width="1.6"/>
+      <text x="372" y="300" class="t">PI</text>
+      <text x="440" y="66" class="t-a">薦椎終板</text>
+      <text x="484" y="330" class="t">終板的垂直線</text>
+      <text x="476" y="154" class="t-m">水平線</text>
+      <text x="338" y="404" class="t-m">垂直線</text>
+      <text x="150" y="384" class="t">股骨頭中心</text>
+      <text x="20" y="24" class="t-m">前</text><text x="610" y="24" class="t-m">後</text>
+      <text x="20" y="410" class="t-m">示意值：SS 40 度，PT 13 度，PI 53 度。</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 15</b>　骨盆參數的幾何，前方在左。兩個標 SS 的角相等，所以 PI 被垂直線分成 SS 與 PT 兩段。</div>
+  </div></div>
+
+  <h3>平背症候群與代償</h3>
+  <p>平背症候群（flatback syndrome）是融合後腰椎前凸減少、SVA 明顯變正的矢狀面失衡，典型發生在以直的撐開桿矯正側彎之後。撐開桿拉長後柱，使脊椎往前彎，直桿又把融合段固定成直線；前凸大多集中在 L4 到 S1，所以融合越往下，前凸損失越大。身體依序代償：先讓骨盆後傾（PT 變大），再伸展髖關節，用盡後屈膝並讓踝背屈，頸椎前凸增加以保持視線水平。代償用盡後，病人無法站直，出現背痛與膝痛。</p>
+  <div id="fig-d7"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 420" role="img" aria-label="三個側面人形：正常時 C7 鉛垂線落在髖與踝上方；代償時骨盆後傾，髖伸展，膝彎曲；失代償時軀幹前傾，鉛垂線落在腳的前方">
+      <g stroke-linecap="round" fill="none">
+        <g>
+          <circle cx="104" cy="48" r="20" class="s-bone"/>
+          <path d="M104 72 C96 100 112 150 104 190 C98 210 100 220 104 228" stroke="#b8924a" stroke-width="5"/>
+          <path d="M104 228 L104 305 L104 380 L72 380" stroke="#555" stroke-width="5"/>
+          <line x1="104" y1="90" x2="104" y2="395" class="s-beam2"/>
+        </g>
+        <g transform="translate(210 0)">
+          <circle cx="98" cy="54" r="20" class="s-bone"/>
+          <path d="M98 76 C94 110 104 150 106 190 C108 210 112 222 116 232" stroke="#b8924a" stroke-width="5"/>
+          <path d="M116 232 L84 306 L104 380 L72 380" stroke="#555" stroke-width="5"/>
+          <path d="M100 236 L132 226" stroke="#9b2a1a" stroke-width="4"/>
+          <line x1="100" y1="96" x2="100" y2="395" class="s-beam2"/>
+        </g>
+        <g transform="translate(420 0)">
+          <circle cx="44" cy="84" r="20" class="s-bone"/>
+          <path d="M60 100 C76 130 96 170 108 205 C112 218 116 226 118 234" stroke="#b8924a" stroke-width="5"/>
+          <path d="M118 234 L80 306 L104 380 L72 380" stroke="#555" stroke-width="5"/>
+          <path d="M102 238 L134 228" stroke="#9b2a1a" stroke-width="4"/>
+          <line x1="62" y1="104" x2="62" y2="395" class="s-beam2"/>
+        </g>
+      </g>
+      <text x="60" y="414" class="t-h">正常</text>
+      <text x="270" y="414" class="t-h">代償</text>
+      <text x="470" y="414" class="t-h">失代償</text>
+      <text x="230" y="260" class="t-c">骨盆後傾</text>
+      <text x="222" y="318" class="t">膝彎曲</text>
+      <text x="430" y="56" class="t-m">頸椎前凸增加</text>
+      <text x="520" y="160" class="t">腰椎變平</text>
+      <text x="530" y="362" class="t-c">鉛垂線落在腳前</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 16</b>　側面示意，前方在左。藍線是 C7 鉛垂線，紅色短線代表骨盆的方向。代償時鉛垂線仍在腳的上方，代價是一直彎膝與後傾骨盆；失代償時鉛垂線已落在支撐面之外。</div>
+  </div></div>
+  <div class="clin"><div class="tag">臨床應用</div><p>正在代償的病人 SVA 可能看似正常，所以要同時看 PT、胸椎後凸與膝蓋是否彎曲。重要補充：成人變形手術常用的目標是 SVA 小於 4 cm、PT 小於 20 度、PI 與腰椎前凸相差 10 度以內。</p></div>
+
+  <h3>EOS 與全身參數</h3>
+  <p>EOS 系統用兩組互相垂直的光管與偵測器，沿著病人上下移動，同時拍下從頭到腳的正面與側面影像。水平的細縫光束由上往下掃描，在上下方向沒有錐形光束的放大變形；一次只照一薄層，所以散射少，加上偵測器對光子敏感，劑量明顯較低。正側面是同時同姿勢拍的，所以能重建立體的脊椎，也能一起量骨盆與下肢的代償。</p>
+  <div id="fig-d8"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 330" role="img" aria-label="EOS 原理：由上往下看有兩組互相垂直的光管與偵測器；側面看是一條水平細縫光束上下掃描；對照傳統錐形光束從一點發散">
+      <g>
+        <text x="10" y="22" class="t-h">由上往下看</text>
+        <ellipse cx="105" cy="170" rx="46" ry="30" class="s-bone"/>
+        <text x="88" y="194" class="t">病人</text>
+        <rect x="90" y="52" width="30" height="16" fill="#1f3a60"/><text x="128" y="64" class="t-m">光管 1</text>
+        <rect x="70" y="282" width="70" height="8" fill="#555"/><text x="70" y="306" class="t-m">偵測器 1</text>
+        <line x1="105" y1="68" x2="105" y2="280" class="s-beam2"/>
+        <rect x="6" y="155" width="16" height="30" fill="#1f3a60"/><text x="4" y="146" class="t-m">光管 2</text>
+        <rect x="196" y="135" width="8" height="70" fill="#555"/><text x="166" y="226" class="t-m">偵測器 2</text>
+        <line x1="22" y1="170" x2="194" y2="170" class="s-beam"/>
+        <text x="80" y="40" class="t-m">前方在上</text>
+      </g>
+      <g transform="translate(220 0)">
+        <text x="10" y="22" class="t-h">EOS 側面</text>
+        <circle cx="105" cy="56" r="16" class="s-bone"/>
+        <line x1="105" y1="72" x2="105" y2="220" stroke="#b8924a" stroke-width="6"/>
+        <line x1="105" y1="220" x2="96" y2="310" stroke="#555" stroke-width="5"/><line x1="105" y1="220" x2="114" y2="310" stroke="#555" stroke-width="5"/>
+        <rect x="14" y="136" width="16" height="16" fill="#1f3a60"/>
+        <rect x="186" y="118" width="8" height="52" fill="#555"/>
+        <line x1="30" y1="142" x2="186" y2="142" class="s-beam"/><line x1="30" y1="146" x2="186" y2="146" class="s-beam"/>
+        <line x1="10" y1="170" x2="10" y2="240" class="s-beam2" marker-end="url(#ab)"/>
+        <text x="16" y="260" class="t-a">細縫光束</text><text x="16" y="276" class="t-a">由上往下掃描</text>
+      </g>
+      <g transform="translate(440 0)">
+        <text x="10" y="22" class="t-h">傳統錐形光束</text>
+        <circle cx="105" cy="56" r="16" class="s-bone"/>
+        <line x1="105" y1="72" x2="105" y2="220" stroke="#b8924a" stroke-width="6"/>
+        <line x1="105" y1="220" x2="96" y2="310" stroke="#555" stroke-width="5"/><line x1="105" y1="220" x2="114" y2="310" stroke="#555" stroke-width="5"/>
+        <rect x="6" y="160" width="16" height="16" fill="#1f3a60"/>
+        <rect x="186" y="34" width="8" height="280" fill="#555"/>
+        <path d="M22 168 L186 36 M22 168 L186 312 M22 168 L186 168" class="s-beam" stroke-dasharray="4 3"/>
+        <text x="182" y="330" text-anchor="end" class="t-c">上下兩端斜射放大</text>
+      </g>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 17</b>　EOS 的取像方式。左：兩組光管與偵測器互相垂直，同時拍正面與側面。中：細縫光束在每個高度都水平穿過。右：傳統錐形光束越往上下兩端越斜，構造被放大變形。</div>
+  </div></div>
+  <p>T1 骨盆角（T1 pelvic angle，T1PA）是 T1 中心到股骨頭軸的連線，與股骨頭軸到 S1 終板中點連線的夾角。它等於 T1 脊椎骨盆傾斜角（T1SPi）加 PT。骨盆後傾時 PT 變大，T1SPi 等量變小，所以 T1PA 反映的是脊椎本身的變形，不會被骨盆代償掩蓋，也不受放大率與體型影響。</p>
+  <div id="fig-d9"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 400" role="img" aria-label="T1PA 的幾何：從股骨頭軸出發，往上連到 T1，往後上連到 S1 終板中點；通過股骨頭的垂直線把 T1PA 分成前段 T1SPi 與後段 PT">
+      <path d="M268 40 C300 100 330 160 340 200" stroke="#efe2c4" stroke-width="16" fill="none"/>
+      <path d="M268 40 C300 100 330 160 340 200" stroke="#b8924a" stroke-width="2" fill="none"/>
+      <polygon points="330,206 372,190 400,260 370,290" class="s-bone"/>
+      <circle cx="320" cy="330" r="30" class="s-bone"/>
+      <circle cx="320" cy="330" r="3.5" fill="#000"/>
+      <circle cx="268" cy="35" r="5" fill="#1f3a60"/>
+      <circle cx="351" cy="214" r="5" fill="#9b2a1a"/>
+      <line x1="320" y1="20" x2="320" y2="390" stroke="#555" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="320" y1="330" x2="268" y2="35" stroke="#1f3a60" stroke-width="2"/>
+      <line x1="320" y1="330" x2="351" y2="214" stroke="#9b2a1a" stroke-width="2"/>
+      <path d="M320 260 A70 70 0 0 0 307.8 261.1" fill="none" stroke="#1f3a60" stroke-width="2.5"/>
+      <path d="M320 240 A90 90 0 0 1 343.3 243.1" fill="none" stroke="#9b2a1a" stroke-width="2.5"/>
+      <path d="M300 216.7 A115 115 0 0 1 349.8 218.9" fill="none" stroke="#000" stroke-width="1.6"/>
+      <text x="236" y="262" class="t-a">T1SPi</text>
+      <text x="350" y="252" class="t-c">PT</text>
+      <text x="300" y="200" class="t">T1PA</text>
+      <text x="200" y="36" class="t-a">T1 椎體中心</text>
+      <text x="410" y="210" class="t-c">S1 終板中點</text>
+      <text x="360" y="352" class="t">股骨頭軸</text>
+      <text x="326" y="390" class="t-m">垂直線</text>
+      <text x="20" y="24" class="t-m">前</text><text x="610" y="24" class="t-m">後</text>
+      <text x="20" y="380" class="t-m">T1PA 等於 T1SPi 加 PT。</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 18</b>　T1PA 的幾何，前方在左。骨盆後傾時 PT 變大，T1SPi 等量變小，T1PA 不變。</div>
+  </div></div>
+  <p>下肢參數把代償的順序量成數字：髖伸展時薦股角（SFA）變大，骨盆後移時骨盆位移（PS）變大，屈膝時膝角（KA）變大，小腿前傾時踝角（AA）變大。整體矢狀角（GSA）以 C7、股骨髁與 S1 後上角三點量出，把膝蓋的彎曲也算進整體的前傾。</p>
+  <div id="fig-d10"><div class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 640 690" role="img" aria-label="代償中的人形側面：薦股角是 S1 終板中點到股骨頭軸的連線，與股骨軸線在前方所夾的角；膝屈曲角是股骨與脛骨力學軸的夾角；踝角是垂直線與脛骨軸的夾角；骨盆後移是薦椎後上角垂直線到遠端脛骨前緣的距離">
+      <circle cx="230" cy="72" r="26" class="s-bone"/>
+      <path d="M250 104 C276 160 300 230 314 296" stroke="#efe2c4" stroke-width="16" fill="none"/>
+      <path d="M250 104 C276 160 300 230 314 296" stroke="#b8924a" stroke-width="2" fill="none"/>
+      <polygon points="250,284 300,290 336,304 344,352 304,384 266,376 246,330" fill="#f4eee2" stroke="#b8924a" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <polygon points="296,312 320,298 356,372 330,392" class="s-bone"/>
+      <circle cx="282" cy="350" r="18" class="s-bone"/>
+      <line x1="282" y1="350" x2="236" y2="500" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+      <line x1="236" y1="500" x2="262" y2="640" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+      <line x1="262" y1="640" x2="208" y2="642" stroke="#555" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="282" cy="350" r="3.5" fill="#000"/>
+      <circle cx="308" cy="305" r="4" fill="#1f3a60"/>
+      <circle cx="320" cy="298" r="4" fill="#9b2a1a"/>
+      <line x1="282" y1="350" x2="308" y2="305" stroke="#1f3a60" stroke-width="2"/>
+      <path d="M300 318.8 A36 36 0 1 0 271.5 384.4" fill="none" stroke="#1f3a60" stroke-width="2.5"/>
+      <text x="196" y="346" class="t-a">SFA</text>
+      <line x1="236" y1="500" x2="215" y2="567" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <path d="M224.3 538.2 A40 40 0 0 0 243.3 539.3" fill="none" stroke="#1f3a60" stroke-width="2.5"/>
+      <text x="184" y="566" class="t-a">KA</text>
+      <line x1="262" y1="640" x2="262" y2="556" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <path d="M262 600 A40 40 0 0 0 254.7 600.7" fill="none" stroke="#1f3a60" stroke-width="2.5"/>
+      <text x="270" y="596" class="t-a">AA</text>
+      <line x1="320" y1="298" x2="320" y2="676" stroke="#9b2a1a" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="256" y1="666" x2="318" y2="666" class="s-beam" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <line x1="256" y1="628" x2="256" y2="672" stroke="#9b2a1a" stroke-width="1"/>
+      <text x="330" y="672" class="t-c">PS</text>
+      <line x1="320" y1="296" x2="400" y2="270" class="s-line" stroke-width=".8"/><text x="406" y="274" class="t-c">薦椎後上角（PS 的起點）</text>
+      <line x1="310" y1="306" x2="400" y2="306" class="s-line" stroke-width=".8"/><text x="406" y="310" class="t-a">S1 終板中點（SFA 的一邊）</text>
+      <line x1="296" y1="356" x2="400" y2="380" class="s-line" stroke-width=".8"/><text x="406" y="384" class="t">股骨頭軸</text>
+      <line x1="252" y1="626" x2="150" y2="620" class="s-line" stroke-width=".8"/><text x="40" y="616" class="t">遠端脛骨前緣</text>
+      <text x="246" y="504" class="t">膝（彎曲）</text>
+      <text x="20" y="24" class="t-m">前</text><text x="610" y="24" class="t-m">後</text>
+    </svg>
+    </div>
+    <div class="cap"><b>圖 19</b>　下肢代償的四個參數，前方在左。SFA 從 S1 終板中點量起，角在股骨頭的前方；PS 從薦椎後上角量起。虛線為延伸線或垂直參考線。</div>
+  
+  </div></div>
+</section>
+
+<section id="mrip">
+  <h2>MRI 的原理與序列</h2>
+
+  <h3>影像怎麼產生</h3>
+  <p>MRI 用強磁場與射頻（radiofrequency，RF）脈衝產生立體影像，沒有游離輻射。人體的氫質子在主磁場中排列；RF 脈衝使質子進入高能狀態；脈衝停止後，質子轉回原來的方向並釋放能量，這個過程稱為鬆弛（relaxation），由線圈接收；梯度線圈決定訊號來自哪個位置。不同組織鬆弛的速度不同，所以釋放的訊號強弱不同，這就是影像對比的來源。超導線圈泡在液態氦中，電流不停，磁場一直存在，所以進入掃描室之前就要完成安全篩檢。</p>
+  <div id="fig-m1"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 210" role="img" aria-label="質子在無磁場、主磁場中與 RF 脈衝後的狀態">
+      <g transform="translate(10,0)">
+        <rect x="0" y="22" width="230" height="160" fill="#fff" stroke="#808080"/>
+        <text x="115" y="15" text-anchor="middle" class="t" style="font-weight:bold">一、沒有外加磁場</text>
+        <g stroke="#1f3a60" stroke-width="2">
+          <line x1="40" y1="70" x2="62" y2="52" marker-end="url(#ab)"/><line x1="110" y1="50" x2="96" y2="78" marker-end="url(#ab)"/><line x1="170" y1="60" x2="198" y2="66" marker-end="url(#ab)"/>
+          <line x1="58" y1="120" x2="30" y2="110" marker-end="url(#ab)"/><line x1="112" y1="108" x2="128" y2="134" marker-end="url(#ab)"/><line x1="190" y1="128" x2="170" y2="104" marker-end="url(#ab)"/>
+          <line x1="46" y1="150" x2="70" y2="166" marker-end="url(#ab)"/><line x1="120" y1="168" x2="110" y2="142" marker-end="url(#ab)"/><line x1="176" y1="158" x2="204" y2="150" marker-end="url(#ab)"/>
+        </g>
+        <text x="115" y="200" text-anchor="middle" class="t-m">方向雜亂，總磁場為零</text>
+      </g>
+      <g transform="translate(265,0)">
+        <rect x="0" y="22" width="230" height="160" fill="#fff" stroke="#808080"/>
+        <text x="115" y="15" text-anchor="middle" class="t" style="font-weight:bold">二、進入主磁場</text>
+        <line x1="210" y1="170" x2="210" y2="40" stroke="#9b2a1a" stroke-width="3" marker-end="url(#ar)"/>
+        <text x="196" y="110" text-anchor="end" class="t-c">主磁場</text>
+        <g stroke="#1f3a60" stroke-width="2">
+          <line x1="40" y1="78" x2="40" y2="48" marker-end="url(#ab)"/><line x1="90" y1="78" x2="90" y2="48" marker-end="url(#ab)"/><line x1="140" y1="78" x2="140" y2="48" marker-end="url(#ab)"/>
+          <line x1="40" y1="128" x2="40" y2="98" marker-end="url(#ab)"/><line x1="90" y1="128" x2="90" y2="98" marker-end="url(#ab)"/><line x1="140" y1="128" x2="140" y2="98" marker-end="url(#ab)"/>
+          <line x1="40" y1="174" x2="40" y2="144" marker-end="url(#ab)"/><line x1="90" y1="174" x2="90" y2="144" marker-end="url(#ab)"/><line x1="140" y1="174" x2="140" y2="144" marker-end="url(#ab)"/>
+        </g>
+        <text x="115" y="200" text-anchor="middle" class="t-m">質子沿磁場方向排列</text>
+      </g>
+      <g transform="translate(520,0)">
+        <rect x="0" y="22" width="230" height="160" fill="#fff" stroke="#808080"/>
+        <text x="115" y="15" text-anchor="middle" class="t" style="font-weight:bold">三、RF 脈衝停止後</text>
+        <g stroke="#1f3a60" stroke-width="2">
+          <line x1="40" y1="110" x2="74" y2="110" marker-end="url(#ab)" opacity=".35"/>
+          <line x1="40" y1="110" x2="66" y2="88" marker-end="url(#ab)" opacity=".65"/>
+          <line x1="40" y1="110" x2="46" y2="78" marker-end="url(#ab)"/>
+        </g>
+        <path d="M58 100 q10 -14 20 0" class="s-line" stroke="#9b2a1a" marker-end="url(#ar)"/>
+        <path d="M90 110 q8 -10 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#9b2a1a" stroke-width="2"/>
+        <rect x="160" y="88" width="56" height="44" fill="#dfe6ee" stroke="#1f3a60"/>
+        <text x="188" y="108" text-anchor="middle" class="t" style="font-size:12px">接收</text><text x="188" y="124" text-anchor="middle" class="t" style="font-size:12px">線圈</text>
+        <text x="115" y="160" text-anchor="middle" class="t-c">轉回原方向時釋放能量</text>
+        <text x="115" y="200" text-anchor="middle" class="t-m">這段鬆弛過程就是訊號來源</text>
+      </g>
+    </svg></div>
+    <div class="cap"><b>圖 20</b>　質子的三種狀態。藍色箭頭代表質子的旋轉軸，紅色箭頭代表主磁場與釋放的能量。各組織轉回原方向的速度不同，所以釋放的訊號強弱不同。</div>
+  </div></div>
+
+  <h3>T1、T2 與質子密度加權</h3>
+  <p>重複時間（TR）是兩次 RF 脈衝之間的間隔，回波時間（TE）是 RF 脈衝到收取訊號的時間。TR 短時，只有恢復快的組織來得及再亮起來，脂肪恢復最快，所以 T1 加權像上脂肪亮、水暗。TE 長時，只有訊號消失慢的組織還留著訊號，水最慢，所以 T2 加權像上水亮。TR 長加上 TE 短，兩種差別都被去掉，剩下的對比反映質子的數量，稱為質子密度（proton density，PD）加權。多數病變，例如腫瘤、感染與急性骨折，都是含水增加，所以在 T2 上變亮、在 T1 上變暗。T1 的訊雜比高，適合看解剖；T2 反映含水狀態，適合分辨正常與異常。</p>
+  <div id="fig-m2"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 340" role="img" aria-label="TR 與 TE 的時間軸，以及兩者組合出的三種加權">
+      <line x1="40" y1="60" x2="720" y2="60" class="s-line"/>
+      <rect x="56" y="20" width="8" height="40" fill="#1f3a60"/><text x="60" y="14" text-anchor="middle" class="t-a">RF 脈衝</text>
+      <rect x="556" y="20" width="8" height="40" fill="#1f3a60"/><text x="560" y="14" text-anchor="middle" class="t-a">下一次 RF 脈衝</text>
+      <path d="M176 60 q6 -24 12 0 q6 24 12 0 q6 -30 12 0 q6 22 12 0" fill="none" stroke="#9b2a1a" stroke-width="2"/>
+      <text x="200" y="28" text-anchor="middle" class="t-c">收訊號（回波）</text>
+      <line x1="60" y1="84" x2="200" y2="84" stroke="#9b2a1a" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="130" y="100" text-anchor="middle" class="t-c">TE 回波時間</text>
+      <line x1="60" y1="116" x2="560" y2="116" stroke="#1f3a60" stroke-width="1.5" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="310" y="132" text-anchor="middle" class="t-a">TR 重複時間</text>
+      <line x1="100" y1="300" x2="710" y2="300" class="s-line"/><line x1="100" y1="300" x2="100" y2="150" class="s-line"/>
+      <rect x="100" y="262.5" width="200" height="37.5" fill="#efe2c4" stroke="#b8924a"/><text x="200" y="286" text-anchor="middle" class="t" style="font-weight:bold">T1</text>
+      <rect x="300" y="262.5" width="400" height="37.5" fill="#dfe6ee" stroke="#1f3a60"/><text x="500" y="286" text-anchor="middle" class="t" style="font-weight:bold">PD</text>
+      <rect x="500" y="155" width="200" height="70" fill="#f6e6e0" stroke="#9b2a1a"/><text x="600" y="195" text-anchor="middle" class="t" style="font-weight:bold">T2</text>
+      <text x="300" y="316" text-anchor="middle" class="t-m">1000</text><text x="500" y="316" text-anchor="middle" class="t-m">2000</text><text x="700" y="316" text-anchor="middle" class="t-m">3000</text><text x="400" y="332" text-anchor="middle" class="t-m">TR（ms）</text>
+      <text x="94" y="266" text-anchor="end" class="t-m">30</text><text x="94" y="229" text-anchor="end" class="t-m">60</text><text x="94" y="158" text-anchor="end" class="t-m">TE（ms）</text>
+      <line x1="96" y1="262.5" x2="100" y2="262.5" class="s-line"/><line x1="96" y1="225" x2="100" y2="225" class="s-line"/>
+    </svg></div>
+    <div class="cap"><b>圖 21</b>　上：一個週期內 TR 與 TE 的位置。下：TR 與 TE 的組合所對應的三種加權。TE 短時，TR 短是 T1，TR 長是 PD；TR 與 TE 都長才是 T2。</div>
+  </div></div>
+
+  <h3>各組織的訊號</h3>
+  <p>描述訊號時，要寫出是哪一個序列，以及和哪一種組織比較：比周圍亮稱為高訊號（hyperintense），相同稱為等訊號（isointense），較暗稱為低訊號（hypointense）。骨皮質、肌腱、韌帶與纖維組織幾乎沒有可以移動的氫質子，所以在每一種序列上都是黑的；氣體沒有訊號。因此椎管前壁的後縱韌帶與後壁的黃韌帶，在 T2 上是兩條黑線，夾住中間亮的腦脊髓液。退化而脫水的椎間盤在 T2 上變暗。</p>
+  <div class="tbl"><table>
+    <tr><th>組織</th><th>T1</th><th>T2</th><th>PD</th></tr>
+    <tr><td>腦脊髓液</td><td>低到中</td><td>高</td><td>中</td></tr>
+    <tr><td>骨皮質、肌腱、韌帶</td><td>低</td><td>低</td><td>低</td></tr>
+    <tr><td>肌肉</td><td>中</td><td>中</td><td>中</td></tr>
+    <tr><td>脂肪</td><td>高</td><td>中</td><td>中</td></tr>
+    <tr><td>紅骨髓</td><td>中</td><td>中</td><td>中</td></tr>
+    <tr><td>黃骨髓</td><td>高</td><td>高</td><td>中</td></tr>
+    <tr><td>椎間盤中央（髓核）</td><td>中</td><td>高</td><td>高</td></tr>
+    <tr><td>椎間盤周邊（纖維環）</td><td>低</td><td>中</td><td>中</td></tr>
+  </table></div>
+  <div id="fig-m3"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 320" role="img" aria-label="同一段腰椎矢狀面在 T1、T2、PD、STIR 上的灰階示意">
+<text x="76" y="15" text-anchor="middle" class="t-h" style="font-size:14px">構造編號</text>
+<g transform="translate(5,24) scale(0.8)">
+<rect x="0" y="0" width="177" height="300" fill="#ffffff" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="292" fill="#ffffff" stroke="#999" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="292" fill="#ffffff" stroke="#999" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="292" fill="#ffffff" stroke="#999"/>
+<line x1="96" y1="6" x2="96" y2="294" stroke="#555555" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="294" stroke="#555555" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="294" stroke="#555555" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="50" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="40" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="25" y="83" width="60" height="50" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="119" y="88" width="32" height="40" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="25" y="151" width="60" height="50" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="119" y="156" width="32" height="40" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="25" y="219" width="60" height="50" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="119" y="224" width="32" height="40" fill="#ffffff" stroke="#555555" stroke-width="3"/>
+<rect x="25" y="66.5" width="60" height="15" fill="#ffffff" stroke="#555"/>
+<ellipse cx="55" cy="74.0" rx="18" ry="6.0" fill="#ffffff" stroke="#555"/>
+<line x1="114" y1="59" x2="114" y2="89" stroke="#555555" stroke-width="3.5"/>
+<rect x="25" y="134.5" width="60" height="15" fill="#ffffff" stroke="#555"/>
+<ellipse cx="55" cy="142.0" rx="18" ry="6.0" fill="#ffffff" stroke="#555"/>
+<line x1="114" y1="127" x2="114" y2="157" stroke="#555555" stroke-width="3.5"/>
+<rect x="25" y="202.5" width="60" height="15" fill="#ffffff" stroke="#555"/>
+<ellipse cx="55" cy="210.0" rx="18" ry="6.0" fill="#ffffff" stroke="#555"/>
+<line x1="114" y1="195" x2="114" y2="225" stroke="#555555" stroke-width="3.5"/>
+<rect x="25" y="270.5" width="60" height="15" fill="#ffffff" stroke="#555"/>
+<ellipse cx="55" cy="278.0" rx="18" ry="6.0" fill="#ffffff" stroke="#555"/>
+<line x1="114" y1="263" x2="114" y2="293" stroke="#555555" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="294" stroke="#555555" stroke-width="2.5"/>
+<circle cx="55" cy="108" r="8" fill="#1f3a60"/><text x="55" y="112" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">1</text>
+<circle cx="55" cy="142" r="8" fill="#1f3a60"/><text x="55" y="146" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">2</text>
+<circle cx="34" cy="210" r="8" fill="#1f3a60"/><text x="34" y="214" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">3</text>
+<circle cx="101" cy="40" r="8" fill="#1f3a60"/><text x="101" y="44" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">4</text>
+<circle cx="114" cy="74" r="8" fill="#1f3a60"/><text x="114" y="78" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">5</text>
+<circle cx="135" cy="176" r="8" fill="#1f3a60"/><text x="135" y="180" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">6</text>
+<circle cx="136" cy="142" r="8" fill="#1f3a60"/><text x="136" y="146" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">7</text>
+<circle cx="165" cy="240" r="8" fill="#1f3a60"/><text x="165" y="244" text-anchor="middle" font-size="11" fill="#fff" font-family="Times New Roman">8</text>
+</g>
+<text x="76" y="280" text-anchor="middle" class="t-m"></text>
+<text x="227" y="15" text-anchor="middle" class="t-h" style="font-size:14px">T1</text>
+<g transform="translate(156,24) scale(0.8)">
+<rect x="0" y="0" width="177" height="300" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="292" fill="#808080" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="292" fill="#f2f2f2" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="292" fill="#4d4d4d" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="294" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="294" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="294" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="50" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="40" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="83" width="60" height="50" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="88" width="32" height="40" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="151" width="60" height="50" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="156" width="32" height="40" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="219" width="60" height="50" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="224" width="32" height="40" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="66.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="74.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="59" x2="114" y2="89" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="134.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="142.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="127" x2="114" y2="157" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="202.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="210.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="195" x2="114" y2="225" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="270.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="278.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="263" x2="114" y2="293" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="294" stroke="#1a1a1a" stroke-width="2.5"/>
+</g>
+<text x="227" y="280" text-anchor="middle" class="t-m">短 TR，短 TE</text>
+<text x="378" y="15" text-anchor="middle" class="t-h" style="font-size:14px">T2</text>
+<g transform="translate(307,24) scale(0.8)">
+<rect x="0" y="0" width="177" height="300" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="292" fill="#7a7a7a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="292" fill="#9a9a9a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="292" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="294" stroke="#555555" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="294" stroke="#555555" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="294" stroke="#555555" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="50" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="83" width="60" height="50" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="88" width="32" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="151" width="60" height="50" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="156" width="32" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="219" width="60" height="50" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="224" width="32" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="66.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="74.0" rx="18" ry="6.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="59" x2="114" y2="89" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="134.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="142.0" rx="18" ry="6.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="127" x2="114" y2="157" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="202.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="210.0" rx="18" ry="6.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="195" x2="114" y2="225" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="270.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="278.0" rx="18" ry="6.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="263" x2="114" y2="293" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="294" stroke="#1a1a1a" stroke-width="2.5"/>
+</g>
+<text x="378" y="280" text-anchor="middle" class="t-m">長 TR，長 TE</text>
+<text x="529" y="15" text-anchor="middle" class="t-h" style="font-size:14px">PD（質子密度）</text>
+<g transform="translate(458,24) scale(0.8)">
+<rect x="0" y="0" width="177" height="300" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="292" fill="#808080" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="292" fill="#e8e8e8" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="292" fill="#8a8a8a" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="294" stroke="#6a6a6a" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="294" stroke="#6a6a6a" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="294" stroke="#6a6a6a" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="50" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="40" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="83" width="60" height="50" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="88" width="32" height="40" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="151" width="60" height="50" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="156" width="32" height="40" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="219" width="60" height="50" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="224" width="32" height="40" fill="#9a9a9a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="66.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="74.0" rx="18" ry="6.0" fill="#e8e8e8" stroke="none"/>
+<line x1="114" y1="59" x2="114" y2="89" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="134.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="142.0" rx="18" ry="6.0" fill="#e8e8e8" stroke="none"/>
+<line x1="114" y1="127" x2="114" y2="157" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="202.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="210.0" rx="18" ry="6.0" fill="#e8e8e8" stroke="none"/>
+<line x1="114" y1="195" x2="114" y2="225" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="270.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="278.0" rx="18" ry="6.0" fill="#e8e8e8" stroke="none"/>
+<line x1="114" y1="263" x2="114" y2="293" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="294" stroke="#1a1a1a" stroke-width="2.5"/>
+</g>
+<text x="529" y="280" text-anchor="middle" class="t-m">中 TR，短 TE</text>
+<text x="680" y="15" text-anchor="middle" class="t-h" style="font-size:14px">STIR</text>
+<g transform="translate(609,24) scale(0.8)">
+<rect x="0" y="0" width="177" height="300" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="292" fill="#4a4a4a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="292" fill="#151515" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="292" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="294" stroke="#444444" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="294" stroke="#444444" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="294" stroke="#444444" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="50" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="40" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="83" width="60" height="50" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="88" width="32" height="40" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="151" width="60" height="50" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="156" width="32" height="40" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="219" width="60" height="50" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="224" width="32" height="40" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="66.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="74.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="59" x2="114" y2="89" stroke="#111111" stroke-width="3.5"/>
+<rect x="25" y="134.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="142.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="127" x2="114" y2="157" stroke="#111111" stroke-width="3.5"/>
+<rect x="25" y="202.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="210.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="195" x2="114" y2="225" stroke="#111111" stroke-width="3.5"/>
+<rect x="25" y="270.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="278.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="263" x2="114" y2="293" stroke="#111111" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="294" stroke="#111111" stroke-width="2.5"/>
+</g>
+<text x="680" y="280" text-anchor="middle" class="t-m">脂肪被抑制</text>
+<text x="5" y="305" class="t-m">左側為前方，右側為後方。黑色背景代表沒有訊號的空氣。</text>
+</svg></div>
+    <div class="cap"><b>圖 22</b>　同一段腰椎的正中矢狀切面在四種序列上的灰階示意，前方在左。編號：1 椎體骨髓、2 椎間盤中央（髓核）、3 椎間盤周邊（纖維環）、4 腦脊髓液與馬尾、5 韌帶（前方黑線為後縱韌帶，後方短黑線為黃韌帶）、6 椎板與棘突、7 背肌、8 皮下脂肪。成人椎體是紅骨髓與黃骨髓的混合，所以亮度畫在兩者之間。STIR 一欄依脂肪抑制的原理推演，屬於重要補充。</div>
+  </div></div>
+  <div class="clin"><div class="tag">重要補充</div><p>成人的椎體在 T1 上應該比椎間盤亮。椎體比椎間盤暗時，要想到骨髓被腫瘤或感染取代。</p></div>
+
+  <h3>辨認序列</h3>
+  <p>先看影像角落的 TR 與 TE。沒有數值時看腦脊髓液：亮的是 T2，暗的是 T1，中等的是 PD。再看皮下脂肪：液體亮而脂肪暗，代表用了脂肪抑制。這些準則適用於自旋回波（spin echo），其他序列較複雜。快速自旋回波（fast spin echo）在一次 90 度脈衝之後接多個 180 度脈衝，速度較快，但 T2 上的脂肪也偏亮，所以要先看水。梯度回波（gradient echo）的翻轉角小於 90 度，以梯度取代 180 度脈衝；重要補充：梯度回波的金屬假影較大。</p>
+
+  <h3>脂肪抑制</h3>
+  <p>脂肪抑制用來顯露被脂肪蓋住的病灶、辨認含脂肪的病灶、減少假影，以及評估打顯影劑後的組織。頻率選擇性脂肪飽和只壓掉脂肪，不影響水與顯影劑。短 TI 反轉回復（short tau inversion recovery，STIR）是非選擇性的，壓掉所有 T1 鬆弛快的組織，所以背景暗、水腫特別突出，偵測病變很敏感。</p>
+  <div id="fig-m4"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 285" role="img" aria-label="急性壓迫性骨折在 T1、T2、STIR 上的表現">
+<text x="128" y="15" text-anchor="middle" class="t-h" style="font-size:14px">T1</text>
+<g transform="translate(40,24) scale(1,0.8)"><rect x="0" y="0" width="177" height="240" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="232" fill="#808080" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="232" fill="#f2f2f2" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="232" fill="#4d4d4d" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="55" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="45" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<polygon points="25,106 85,88 85,138 25,138" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<polygon points="28,108 82,92 82,118 28,122" fill="#3a3a3a"/>
+<rect x="119" y="93" width="32" height="40" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="156" width="60" height="55" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="161" width="32" height="45" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="71.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="79.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="64" x2="114" y2="94" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="139.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="147.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="132" x2="114" y2="162" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="212.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="220.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="205" x2="114" y2="235" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="234" stroke="#1a1a1a" stroke-width="2.5"/></g>
+<line x1="18" y1="113.60000000000001" x2="58" y2="113.60000000000001" stroke="#9b2a1a" stroke-width="2" marker-end="url(#ar)"/>
+<text x="128" y="240" text-anchor="middle" class="t">T1：骨折處的水腫變暗</text>
+<text x="368" y="15" text-anchor="middle" class="t-h" style="font-size:14px">T2</text>
+<g transform="translate(280,24) scale(1,0.8)"><rect x="0" y="0" width="177" height="240" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="232" fill="#7a7a7a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="232" fill="#9a9a9a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="232" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="234" stroke="#555555" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="234" stroke="#555555" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="234" stroke="#555555" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="55" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="45" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<polygon points="25,106 85,88 85,138 25,138" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<polygon points="28,108 82,92 82,118 28,122" fill="#c8c8c8"/>
+<rect x="119" y="93" width="32" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="156" width="60" height="55" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="161" width="32" height="45" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="71.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="79.0" rx="18" ry="6.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="64" x2="114" y2="94" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="139.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="147.0" rx="18" ry="6.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="132" x2="114" y2="162" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="212.5" width="60" height="15" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="220.0" rx="18" ry="6.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="205" x2="114" y2="235" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="234" stroke="#1a1a1a" stroke-width="2.5"/></g>
+<line x1="258" y1="113.60000000000001" x2="298" y2="113.60000000000001" stroke="#9b2a1a" stroke-width="2" marker-end="url(#ar)"/>
+<text x="368" y="240" text-anchor="middle" class="t">T2：水腫變亮，但和骨髓差距小</text>
+<text x="608" y="15" text-anchor="middle" class="t-h" style="font-size:14px">STIR</text>
+<g transform="translate(520,24) scale(1,0.8)"><rect x="0" y="0" width="177" height="240" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="232" fill="#4a4a4a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="232" fill="#151515" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="232" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="234" stroke="#444444" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="234" stroke="#444444" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="234" stroke="#444444" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="55" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="45" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<polygon points="25,106 85,88 85,138 25,138" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<polygon points="28,108 82,92 82,118 28,122" fill="#f2f2f2"/>
+<rect x="119" y="93" width="32" height="40" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="156" width="60" height="55" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="161" width="32" height="45" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="71.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="79.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="64" x2="114" y2="94" stroke="#111111" stroke-width="3.5"/>
+<rect x="25" y="139.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="147.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="132" x2="114" y2="162" stroke="#111111" stroke-width="3.5"/>
+<rect x="25" y="212.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="220.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="205" x2="114" y2="235" stroke="#111111" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="234" stroke="#111111" stroke-width="2.5"/></g>
+<line x1="498" y1="113.60000000000001" x2="538" y2="113.60000000000001" stroke="#9b2a1a" stroke-width="2" marker-end="url(#ar)"/>
+<text x="608" y="240" text-anchor="middle" class="t">STIR：亮的水腫襯在變黑的骨髓上</text>
+<text x="40" y="270" class="t-m">中間一節椎體前方變矮（楔形），紅色箭頭指向骨折後的骨髓水腫。</text>
+</svg></div>
+    <div class="cap"><b>圖 23</b>　急性壓迫性骨折在三種序列上的示意，正中矢狀切面，前方在左。骨折處的骨髓水腫在 T1 上變暗、T2 上變亮，但 T2 上周圍骨髓的脂肪也有一定亮度，對比不大。STIR 把骨髓脂肪壓黑，亮的水腫就很明顯。</div>
+  </div></div>
+  <div class="clin"><div class="tag">臨床應用</div><p>X 光上的楔形變形不知道是新是舊時，加做 STIR。急性骨折有骨髓水腫，所以在 STIR 上是亮的；陳舊骨折沒有水腫。</p></div>
+
+  <h3>顯影劑</h3>
+  <p>含釓顯影劑（gadolinium-based contrast agent，GBCA）縮短 T1，使有血管的組織在 T1 上變亮，所以打藥前後各做一組 T1 來比較。脊椎打顯影劑的三個時機是懷疑感染、懷疑硬膜內腫瘤，以及椎板或椎間盤切除術後。打藥後常加頻率選擇性脂肪飽和，因為骨髓脂肪和強化一樣亮，會把強化蓋住。打藥後不能用 STIR，因為強化的組織 T1 也變短，訊號會一起被壓掉。</p>
+  <div id="fig-m5"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 275" role="img" aria-label="椎體病灶在顯影前後與脂肪抑制下的表現">
+<text x="83" y="15" text-anchor="middle" class="t" style="font-weight:bold">一、T1 打顯影前</text>
+<g transform="translate(12,24) scale(0.8)"><rect x="0" y="0" width="177" height="240" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="232" fill="#808080" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="232" fill="#f2f2f2" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="232" fill="#4d4d4d" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="55" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="45" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="88" width="60" height="50" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<ellipse cx="55" cy="113" rx="20" ry="15" fill="#5a5a5a"/>
+<rect x="119" y="93" width="32" height="40" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="156" width="60" height="55" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="161" width="32" height="45" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="71.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="79.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="64" x2="114" y2="94" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="139.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="147.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="132" x2="114" y2="162" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="212.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="220.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="205" x2="114" y2="235" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="234" stroke="#1a1a1a" stroke-width="2.5"/></g>
+<circle cx="56" cy="114.4" r="20.8" fill="none" stroke="#9b2a1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="83" y="232" text-anchor="middle" class="t" style="font-size:12px">病灶比骨髓暗</text>
+<text x="271" y="15" text-anchor="middle" class="t" style="font-weight:bold">二、T1 打顯影後</text>
+<g transform="translate(200,24) scale(0.8)"><rect x="0" y="0" width="177" height="240" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="232" fill="#808080" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="232" fill="#f2f2f2" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="232" fill="#4d4d4d" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="55" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="45" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="88" width="60" height="50" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<ellipse cx="55" cy="113" rx="20" ry="15" fill="#d6d6d6"/>
+<rect x="119" y="93" width="32" height="40" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="156" width="60" height="55" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="161" width="32" height="45" fill="#cfcfcf" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="71.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="79.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="64" x2="114" y2="94" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="139.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="147.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="132" x2="114" y2="162" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="212.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="220.0" rx="18" ry="6.0" fill="#8a8a8a" stroke="none"/>
+<line x1="114" y1="205" x2="114" y2="235" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="234" stroke="#1a1a1a" stroke-width="2.5"/></g>
+<circle cx="244" cy="114.4" r="20.8" fill="none" stroke="#9b2a1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="271" y="232" text-anchor="middle" class="t" style="font-size:12px">病灶變亮，和骨髓脂肪一樣亮</text>
+<text x="459" y="15" text-anchor="middle" class="t" style="font-weight:bold">三、T1 顯影後加脂肪飽和</text>
+<g transform="translate(388,24) scale(0.8)"><rect x="0" y="0" width="177" height="240" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="232" fill="#606060" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="232" fill="#2a2a2a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="232" fill="#3a3a3a" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="234" stroke="#8a8a8a" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="55" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="45" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="88" width="60" height="50" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="3"/>
+<ellipse cx="55" cy="113" rx="20" ry="15" fill="#f2f2f2"/>
+<rect x="119" y="93" width="32" height="40" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="156" width="60" height="55" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="161" width="32" height="45" fill="#3a3a3a" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="71.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="79.0" rx="18" ry="6.0" fill="#6a6a6a" stroke="none"/>
+<line x1="114" y1="64" x2="114" y2="94" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="139.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="147.0" rx="18" ry="6.0" fill="#6a6a6a" stroke="none"/>
+<line x1="114" y1="132" x2="114" y2="162" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="212.5" width="60" height="15" fill="#2a2a2a" stroke="none"/>
+<ellipse cx="55" cy="220.0" rx="18" ry="6.0" fill="#6a6a6a" stroke="none"/>
+<line x1="114" y1="205" x2="114" y2="235" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="234" stroke="#1a1a1a" stroke-width="2.5"/></g>
+<circle cx="432" cy="114.4" r="20.8" fill="none" stroke="#9b2a1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="459" y="232" text-anchor="middle" class="t" style="font-size:12px">骨髓變暗，強化的病灶浮現</text>
+<text x="647" y="15" text-anchor="middle" class="t" style="font-weight:bold">四、顯影後改用 STIR</text>
+<g transform="translate(576,24) scale(0.8)"><rect x="0" y="0" width="177" height="240" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="232" fill="#4a4a4a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="232" fill="#151515" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="232" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="234" stroke="#444444" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="234" stroke="#444444" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="234" stroke="#444444" stroke-width="1.5"/>
+<rect x="25" y="15" width="60" height="55" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="20" width="32" height="45" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="88" width="60" height="50" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<ellipse cx="55" cy="113" rx="20" ry="15" fill="#2a2a2a"/>
+<rect x="119" y="93" width="32" height="40" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="156" width="60" height="55" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="119" y="161" width="32" height="45" fill="#2e2e2e" stroke="#111111" stroke-width="3"/>
+<rect x="25" y="71.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="79.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="64" x2="114" y2="94" stroke="#111111" stroke-width="3.5"/>
+<rect x="25" y="139.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="147.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="132" x2="114" y2="162" stroke="#111111" stroke-width="3.5"/>
+<rect x="25" y="212.5" width="60" height="15" fill="#555555" stroke="none"/>
+<ellipse cx="55" cy="220.0" rx="18" ry="6.0" fill="#e0e0e0" stroke="none"/>
+<line x1="114" y1="205" x2="114" y2="235" stroke="#111111" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="234" stroke="#111111" stroke-width="2.5"/></g>
+<circle cx="620" cy="114.4" r="20.8" fill="none" stroke="#9b2a1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="647" y="232" text-anchor="middle" class="t" style="font-size:12px">強化訊號也被抑制，錯誤用法</text>
+<line x1="586" y1="40" x2="708" y2="200" stroke="#b00000" stroke-width="3"/><line x1="708" y1="40" x2="586" y2="200" stroke="#b00000" stroke-width="3"/>
+<text x="12" y="262" class="t-m">紅色虛線圈出椎體內的病灶（例如感染或腫瘤）。灰階為示意，用來說明對比的變化。</text>
+</svg></div>
+    <div class="cap"><b>圖 24</b>　椎體病灶在顯影前後的示意，正中矢狀切面，前方在左。第二格的病灶強化後和骨髓脂肪一樣亮，反而難以分辨；第三格加上脂肪飽和才清楚。第四格示範錯誤的做法：STIR 把強化訊號一起壓掉。</div>
+  </div></div>
+  <div class="clin"><div class="tag">臨床應用</div><p>顯影劑經腎臟排出。腎功能不全或肝腎症候群的病人有腎因性系統性纖維化（nephrogenic systemic fibrosis，NSF）的風險，所以打藥前要先篩檢腎功能。釓會殘留在腦、骨與皮膚數月到數年，線性製劑比巨環狀製劑殘留得多，腎功能正常者目前未見危害。顯影劑會通過胎盤，所以懷孕時不打。重要補充：術後復發的疼痛，疤痕組織均勻強化，再次突出的椎間盤中央不強化。</p></div>
+
+  <h3>安全與植入物</h3>
+  <p>磁場一直存在，所以禁忌在於體內的金屬與電子裝置。眼內金屬異物可能被吸動而傷害眼睛。主動植入裝置，例如心律調節器、神經刺激器與藥物幫浦，可能被磁場干擾而故障。部分被動植入物，例如動脈瘤夾，可能移動或被 RF 加熱。器材依美國材料試驗協會（ASTM）的標準分成三級：MRI Safe 不導電、非金屬、無磁性，在任何 MRI 環境都沒有危險；MRI Conditional 在特定條件下沒有已知危險，條件包括主磁場強度、梯度場、RF 場與比吸收率（SAR）；MRI Unsafe 在任何 MRI 環境都有危險。遇到植入物時，查出製造商與型號，依原廠的 MRI 安全資訊決定。幽閉恐懼是相對禁忌，可以用鎮靜或開放式 MRI 解決。懷孕不是 MRI 的禁忌，而是顯影劑的禁忌。</p>
+  <div id="fig-m6"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 190" role="img" aria-label="MRI Safe、MRI Conditional、MRI Unsafe 三種標示">
+      <g transform="translate(60,10)">
+        <rect x="45" y="0" width="70" height="70" fill="#2a7a2a"/><text x="80" y="44" text-anchor="middle" font-family="Times New Roman" font-size="26" font-weight="bold" fill="#fff">MR</text>
+        <text x="80" y="98" text-anchor="middle" class="t" style="font-weight:bold">MRI Safe</text>
+        <text x="80" y="118" text-anchor="middle" class="t-m">不導電，非金屬，無磁性</text>
+        <text x="80" y="136" text-anchor="middle" class="t-m">任何 MRI 環境都沒有已知危險</text>
+      </g>
+      <g transform="translate(300,10)">
+        <polygon points="80,0 120,70 40,70" fill="#f2c200" stroke="#000" stroke-width="3"/><text x="80" y="60" text-anchor="middle" font-family="Times New Roman" font-size="20" font-weight="bold" fill="#000">MR</text>
+        <text x="80" y="98" text-anchor="middle" class="t" style="font-weight:bold">MRI Conditional</text>
+        <text x="80" y="118" text-anchor="middle" class="t-m">在特定條件下沒有已知危險</text>
+        <text x="80" y="136" text-anchor="middle" class="t-m">條件：主磁場強度，梯度磁場，</text>
+        <text x="80" y="154" text-anchor="middle" class="t-m">RF 場，比吸收率（SAR）</text>
+      </g>
+      <g transform="translate(540,10)">
+        <circle cx="80" cy="35" r="33" fill="#fff" stroke="#b00000" stroke-width="7"/><text x="80" y="44" text-anchor="middle" font-family="Times New Roman" font-size="22" font-weight="bold" fill="#000">MR</text><line x1="57" y1="12" x2="103" y2="58" stroke="#b00000" stroke-width="7"/>
+        <text x="80" y="98" text-anchor="middle" class="t" style="font-weight:bold">MRI Unsafe</text>
+        <text x="80" y="118" text-anchor="middle" class="t-m">在任何 MRI 環境都有已知危險</text>
+      </g>
+    </svg></div>
+    <div class="cap"><b>圖 25</b>　三種安全分級。綠色方形、黃色三角形與紅色斜線圓形是器材標籤上使用的圖示，屬於重要補充。</div>
+  </div></div>
+  <p>多數被動的脊椎植入物可以掃描，但植入節段的金屬假影可能大到無法判讀，上下的節段仍然可以看。不鏽鋼的假影遠大於鈦與 PEEK。可以掃描和掃出來看得清楚是兩件事，所以不鏽鋼植入節段的問題可能要改做 CT 或 CT 脊髓攝影。</p>
+  <div id="fig-m7"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 330" role="img" aria-label="不鏽鋼、鈦、PEEK 植入物造成的假影大小比較">
+<text x="111" y="15" text-anchor="middle" class="t" style="font-weight:bold">不鏽鋼椎弓根螺絲</text>
+<g transform="translate(40,24) scale(0.82)"><rect x="0" y="0" width="177" height="290" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="282" fill="#7a7a7a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="282" fill="#9a9a9a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="282" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="284" stroke="#555555" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="284" stroke="#555555" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="284" stroke="#555555" stroke-width="1.5"/>
+<rect x="25" y="10" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="15" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="64" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="69" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="118" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="123" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="172" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="177" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="226" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="231" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="51.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="57.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="44" x2="114" y2="70" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="105.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="111.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="98" x2="114" y2="124" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="159.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="165.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="152" x2="114" y2="178" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="213.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="219.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="206" x2="114" y2="232" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="267.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="273.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="260" x2="114" y2="286" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="284" stroke="#1a1a1a" stroke-width="2.5"/>
+<ellipse cx="90" cy="165" rx="84" ry="62" fill="#000"/><ellipse cx="90" cy="165" rx="84" ry="62" fill="none" stroke="#f2f2f2" stroke-width="4"/></g>
+<text x="34" y="52.599999999999994" text-anchor="end" class="t-m">L2</text>
+<text x="34" y="96.88" text-anchor="end" class="t-m">L3</text>
+<text x="34" y="141.16" text-anchor="end" class="t-m">L4</text>
+<text x="34" y="185.44" text-anchor="end" class="t-m">L5</text>
+<text x="34" y="229.72" text-anchor="end" class="t-m">S1</text>
+<text x="356" y="15" text-anchor="middle" class="t" style="font-weight:bold">鈦合金椎弓根螺絲</text>
+<g transform="translate(285,24) scale(0.82)"><rect x="0" y="0" width="177" height="290" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="282" fill="#7a7a7a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="282" fill="#9a9a9a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="282" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="284" stroke="#555555" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="284" stroke="#555555" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="284" stroke="#555555" stroke-width="1.5"/>
+<rect x="25" y="10" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="15" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="64" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="69" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="118" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="123" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="172" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="177" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="226" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="231" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="51.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="57.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="44" x2="114" y2="70" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="105.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="111.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="98" x2="114" y2="124" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="159.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="165.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="152" x2="114" y2="178" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="213.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="219.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="206" x2="114" y2="232" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="267.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="273.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="260" x2="114" y2="286" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="284" stroke="#1a1a1a" stroke-width="2.5"/>
+<ellipse cx="120" cy="138.0" rx="34" ry="14" fill="#000"/><path d="M86 138.0 a34 14 0 0 1 68 0" fill="none" stroke="#f2f2f2" stroke-width="2"/>
+<ellipse cx="120" cy="192.0" rx="34" ry="14" fill="#000"/><path d="M86 192.0 a34 14 0 0 1 68 0" fill="none" stroke="#f2f2f2" stroke-width="2"/></g>
+<text x="279" y="52.599999999999994" text-anchor="end" class="t-m">L2</text>
+<text x="279" y="96.88" text-anchor="end" class="t-m">L3</text>
+<text x="279" y="141.16" text-anchor="end" class="t-m">L4</text>
+<text x="279" y="185.44" text-anchor="end" class="t-m">L5</text>
+<text x="279" y="229.72" text-anchor="end" class="t-m">S1</text>
+<text x="601" y="15" text-anchor="middle" class="t" style="font-weight:bold">PEEK 椎間融合器</text>
+<g transform="translate(530,24) scale(0.82)"><rect x="0" y="0" width="177" height="290" fill="#000000" stroke="#808080"/>
+<rect x="116" y="4" width="41" height="282" fill="#7a7a7a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="157" y="4" width="15" height="282" fill="#9a9a9a" stroke="none" stroke-dasharray="3 3"/>
+<rect x="90" y="4" width="22" height="282" fill="#f2f2f2" stroke="none"/>
+<line x1="96" y1="6" x2="96" y2="284" stroke="#555555" stroke-width="1.5"/>
+<line x1="101" y1="6" x2="101" y2="284" stroke="#555555" stroke-width="1.5"/>
+<line x1="106" y1="6" x2="106" y2="284" stroke="#555555" stroke-width="1.5"/>
+<rect x="25" y="10" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="15" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="64" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="69" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="118" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="123" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="172" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="177" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="226" width="60" height="40" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="119" y="231" width="32" height="30" fill="#a8a8a8" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="25" y="51.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="57.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="44" x2="114" y2="70" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="105.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="111.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="98" x2="114" y2="124" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="159.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="165.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="152" x2="114" y2="178" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="213.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="219.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="206" x2="114" y2="232" stroke="#1a1a1a" stroke-width="3.5"/>
+<rect x="25" y="267.5" width="60" height="11" fill="#808080" stroke="none"/>
+<ellipse cx="55" cy="273.0" rx="18" ry="4.0" fill="#f2f2f2" stroke="none"/>
+<line x1="114" y1="260" x2="114" y2="286" stroke="#1a1a1a" stroke-width="3.5"/>
+<line x1="88" y1="6" x2="88" y2="284" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="34" y="160" width="42" height="10" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="2 2"/><circle cx="38" cy="165" r="2.5" fill="#000"/><circle cx="72" cy="165" r="2.5" fill="#000"/></g>
+<text x="524" y="52.599999999999994" text-anchor="end" class="t-m">L2</text>
+<text x="524" y="96.88" text-anchor="end" class="t-m">L3</text>
+<text x="524" y="141.16" text-anchor="end" class="t-m">L4</text>
+<text x="524" y="185.44" text-anchor="end" class="t-m">L5</text>
+<text x="524" y="229.72" text-anchor="end" class="t-m">S1</text>
+<text x="40" y="282" class="t">不鏽鋼：L4 到 L5 連同椎管全被黑洞蓋住，該處無法判讀；L2 到 L3 仍看得到。</text>
+<text x="40" y="302" class="t">鈦合金：假影侷限在椎弓根附近，椎管大致可見。PEEK：只有兩顆小金屬標記點。</text>
+</svg></div>
+    <div class="cap"><b>圖 26</b>　L4 到 L5 植入物在 T2 正中矢狀切面上的假影示意，前方在左。椎弓根螺絲位在兩側的椎弓根，不在正中切面上，所以圖中不畫螺絲，只畫假影延伸到正中切面的範圍；PEEK 融合器在椎間隙，正中切面看得到。黑洞周圍的亮邊是金屬假影常見的形態。</div>
+  </div></div>
+  <div class="clin"><div class="tag">重要補充</div><p>許多心律調節器與脊髓刺激器已有 MRI Conditional 的型號，所以有植入物不代表一定不能掃。</p></div>
+</section>
+
+<section id="mrin">
+  <h2>腰椎 MRI 的正常構造</h2>
+  <p>矢狀切面以前方在左的方向看。軸切面像是從病人腳底往頭側看，前方在上，病人的右側在影像的左側。T2 上腦脊髓液很亮，把硬膜囊的輪廓與壓在上面的東西都襯出來，效果像脊髓攝影，所以稱為脊髓攝影效果（myelographic effect）。T1 上椎體因為骨髓含脂肪而亮，腦脊髓液和後方纖維環都是暗的，所以椎間盤後緣和硬膜囊的界線看不清；PD 與 T2 上髓核與腦脊髓液變亮，後方纖維環與後縱韌帶就夾成一條清楚的黑線。髓核正中一條水平暗線是成人正常的髓核內裂隙，只在 T2 上看得到。</p>
+  <div id="fig-m8"><div class="fig">
+    <div class="viewer" id="vLS"></div>
+    <div class="cap"><b>圖 27</b>　腰椎正中矢狀切面互動示意，前方在左。切換 T1、PD、T2，看後方纖維環與後縱韌帶這條黑線何時出現，以及髓核內裂隙只在 T2 上看得到。點構造名稱或圖上的構造看位置說明；「考我」會隨機指定一個構造。</div>
+  </div></div>
+  <p>經過椎間孔的旁矢狀 T1 上，每個孔像一個倒過來的水滴，被亮的脂肪填滿。孔的上半部緊貼上一節椎弓根下方的是背根神經節與出口根，下半部的前壁是椎間盤的後外側緣，後壁是小面關節。這和<a href="../lumbar-sacral/">腰薦椎整合筆記</a>中椎間孔的上下分層是同一個構造。孔內脂肪消失，代表孔被擠窄。</p>
+  <div id="fig-m9"><div class="fig">
+    <div class="viewer" id="vLF"></div>
+    <div class="cap"><b>圖 28</b>　經椎間孔的旁矢狀 T1 互動示意，前方在左。每個椎間孔像一個倒過來的水滴，上半部是神經節，下半部前方是椎間盤，後方是小面關節。</div>
+  </div></div>
+  <p>椎間盤層級的軸切 T1 上，硬膜外與椎間孔的脂肪是亮的，所以灰色的神經根、暗的黃韌帶與骨頭都被襯出來。在 L4-L5 椎間盤層級，L5 走行根位在硬膜囊的前外側，準備進入側隱窩；L4 出口根已經離開硬膜囊，位在椎間孔內。這一層切過椎間盤與小面關節，看不到椎弓根。</p>
+  <div id="fig-m10"><div class="fig">
+    <div class="viewer" id="vLA"></div>
+    <div class="cap"><b>圖 29</b>　L4-L5 椎間盤層級的軸切 T1 互動示意。前方在上，病人右側在影像左側。這一層切過椎間盤與椎間孔外口，所以看不到椎弓根；硬膜外與孔外的脂肪是亮的，灰色的神經根因此被襯出來。</div>
+  </div></div>
+  <div class="clin"><div class="tag">臨床應用</div><p>腰椎 MRI 每次都要看過這些構造：椎體骨髓；每一節椎間盤的含水、後緣與後外側緣；硬膜囊與神經根；下段胸髓與圓錐；後方纖維環與後縱韌帶；背根神經節；硬膜外與孔內脂肪；韌帶與骨頭。重要補充：圓錐正常止於 L1 到 L2。</p></div>
+  <p>神經根病變或狹窄這類區域性問題，做區域 MRI 即可。變形若合併神經軸異常，例如脊髓空洞、Arnold-Chiari 畸形、脊髓縱裂、脊髓腫瘤、脊髓栓繫或先天性椎管狹窄，要從枕骨大孔掃到薦椎。因為變形有時是神經軸病變的結果，未處理就矯正，拉長的脊柱會牽扯被卡住的脊髓。轉移、感染與某些外傷可以同時出現在不相鄰的節段，所以也要掃全脊椎。重要補充：脊髓栓繫的圓錐低於 L2，終絲增粗，含脂肪的終絲在 T1 上是一條亮線；病人可有高弓足、大小便功能變差與背部皮膚異常。</p>
+</section>
+
+<section id="mrid">
+  <h2>腰椎 MRI 的常見病灶</h2>
+
+  <h3>椎間盤形態的用詞</h3>
+  <p>纖維環撕裂（annular fissure）是包覆椎間盤的纖維環斷裂，T2 上纖維環內出現小亮點。膨出（bulge）是椎間盤組織瀰漫、環狀地超出椎體邊緣。突出（protrusion）是局部不對稱地超出，和原椎間盤相連的基底比超出的部分寬。脫出（extrusion）是超出的部分比相連處寬，或往上下移位超過椎間隙的高度。游離（sequestration）是碎片和原椎間盤完全分開；游離一定是脫出，脫出不一定是游離。記法是比較脖子與頭：脖子比頭寬是突出，頭比脖子寬是脫出，每個方向都要比。</p>
+  <div id="fig-m11"><div class="fig">
+    <div class="morph" id="morph"></div>
+    <div class="cap"><b>圖 30</b>　椎間盤形態互動示意。左為軸切面（前方在上），右為矢狀切面（前方在左）。虛線是椎體邊緣，灰色實心是椎間盤組織。紅色是相連處的寬度（脖子），藍色是超出部分的寬度或深度（頭）。按「看圖辨認」會隨機出一張沒有名稱的圖，點上方的名稱作答。</div>
+  </div></div>
+  <p>讀一節可疑的椎間盤，依序做五件事。一、確認序列與切面；軸切面要對照定位圖，確定切在椎間盤層級還是椎體層級。二、在矢狀 T2 上找出變暗的一節。三、看纖維環內有沒有亮點，以及輪廓是否一整圈超出；一整圈超出是膨出。四、比較脖子與頭；脖子寬是突出，頭寬或上下超出椎間隙是脫出。五、追蹤連續性；碎片和椎間盤不相連，或在椎體層級出現和椎間盤同訊號的團塊，是游離。</p>
+  <p>突出的位置決定壓到哪一條根，所以報告要寫出分區：中央、關節下（側隱窩）、椎間孔與孔外。這部分屬於重要補充。在 L4-L5，中央與關節下的突出壓到 L5 走行根，椎間孔與孔外的突出壓到 L4 出口根。膨出常見於沒有症狀的人；脫出與游離碎片會移位，要在矢狀切面上追蹤。</p>
+  <div id="fig-m13"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 760 260" role="img" aria-label="椎間盤突出的位置分區">
+      <ellipse cx="380" cy="80" rx="140" ry="62" fill="#e6e6e6" stroke="#555" stroke-width="2"/>
+      <text x="380" y="70" text-anchor="middle" class="t">L4-L5 椎間盤</text>
+      <ellipse cx="380" cy="175" rx="50" ry="32" fill="#dfe6ee" stroke="#1f3a60" stroke-width="1.5"/>
+      <text x="380" y="180" text-anchor="middle" class="t-a">硬膜囊</text>
+      <ellipse cx="300" cy="200" rx="26" ry="30" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><ellipse cx="460" cy="200" rx="26" ry="30" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/>
+      <line x1="314" y1="174" x2="288" y2="226" stroke="#7a5a20" stroke-width="2"/><line x1="446" y1="174" x2="472" y2="226" stroke="#7a5a20" stroke-width="2"/><text x="300" y="248" text-anchor="middle" class="t-m">小面關節</text><text x="460" y="248" text-anchor="middle" class="t-m">小面關節</text>
+      <circle cx="350" cy="160" r="8" fill="#dcefe1" stroke="#2f7d4a" stroke-width="2"/><circle cx="410" cy="160" r="8" fill="#dcefe1" stroke="#2f7d4a" stroke-width="2"/>
+      <text x="336" y="152" text-anchor="end" style="fill:#2f7d4a;font-size:12px">L5</text><text x="424" y="152" style="fill:#2f7d4a;font-size:12px">L5</text>
+      <circle cx="230" cy="128" r="9" fill="#dcefe1" stroke="#2f7d4a" stroke-width="2"/><circle cx="530" cy="128" r="9" fill="#dcefe1" stroke="#2f7d4a" stroke-width="2"/>
+      <text x="230" y="112" text-anchor="middle" style="fill:#2f7d4a;font-size:12px">L4</text><text x="530" y="112" text-anchor="middle" style="fill:#2f7d4a;font-size:12px">L4</text>
+      <g stroke="#9b2a1a" stroke-dasharray="4 3" stroke-width="1.2">
+        <line x1="355" y1="20" x2="355" y2="240"/><line x1="405" y1="20" x2="405" y2="240"/>
+        <line x1="270" y1="20" x2="270" y2="240"/><line x1="490" y1="20" x2="490" y2="240"/>
+        <line x1="200" y1="20" x2="200" y2="240"/><line x1="560" y1="20" x2="560" y2="240"/>
+      </g>
+      <text x="380" y="14" text-anchor="middle" class="t-c">中央</text>
+      <text x="312" y="14" text-anchor="middle" class="t-c">關節下</text><text x="448" y="14" text-anchor="middle" class="t-c">關節下</text>
+      <text x="235" y="14" text-anchor="middle" class="t-c">椎間孔</text><text x="525" y="14" text-anchor="middle" class="t-c">椎間孔</text>
+      <text x="160" y="14" text-anchor="middle" class="t-c">孔外</text><text x="600" y="14" text-anchor="middle" class="t-c">孔外</text>
+      <text x="40" y="40" class="t-m">前方在上</text><text x="40" y="58" class="t-m">影像左側為病人右側</text><text x="40" y="200" class="t">中央，關節下：</text><text x="40" y="218" class="t">壓 L5 走行根</text>
+      <text x="610" y="200" class="t">椎間孔，孔外：</text><text x="610" y="218" class="t">壓 L4 出口根</text>
+    </svg></div>
+    <div class="cap"><b>圖 31</b>　L4-L5 椎間盤層級的分區（重要補充）。軸切面，前方在上，病人右側在影像左側。小面關節中的線是關節線。綠色圓圈是神經根：L5 走行根在硬膜囊前外側往下走，L4 出口根已經離開硬膜囊，位在椎間孔內。</div>
+  </div></div>
+
+  <h3>腰椎狹窄的四種原因</h3>
+  <p>椎管與神經根管的每一面牆長大，都會造成狹窄。黃韌帶是椎管的後壁，也是側隱窩的後外側壁，所以黃韌帶肥厚同時擠窄中央椎管與側隱窩。L5-S1 椎間孔的後壁是 S1 的上關節突，它與黃韌帶一起增厚時，孔的前後徑變窄，夾住孔上半部的 L5 神經節。L4-L5 小面關節的內側緊貼側隱窩，從關節長出的滑膜囊腫會從後外側壓扁硬膜囊，擠到在側隱窩往下走的 L5 根。退化性滑脫時後弓是完整的，所以椎板跟著椎體往前移，和下一節椎體的後上角一前一後把椎管夾成沙漏形。下面的練習先判斷是哪一種原因，再看標註與讀法。</p>
+  <div id="fig-m14"><div class="fig">
+    <div class="coach" id="match"></div>
+    <div class="cap"><b>圖 32</b>　腰椎狹窄判讀練習。上方選影像一到四，先選出造成狹窄的原因，再看標註與讀法。紅色是造成狹窄的構造，青色是被比較或被壓的構造。軸切面前方在上、病人右側在影像左側；矢狀切面前方在左。</div>
+  </div></div>
+
+  <h3>化膿性椎間盤炎</h3>
+  <p>化膿性感染先從椎體終板開始，接著侵犯椎間盤，最後擴散到相鄰的椎體。發炎組織含水增加，所以 T1 上椎間盤與相鄰椎體變暗，T2 上變亮。感染可以延伸到椎旁軟組織，形成硬膜外或椎體前方的膿瘍。打顯影劑後，椎間盤周邊強化，硬膜外的蜂窩組織炎整塊均勻強化。典型病人是糖尿病患者，下背痛數週，休息與止痛藥都沒有效果。</p>
+  <div id="fig-m15"><div class="fig">
+    <div class="viewer" id="vDI"></div>
+    <div class="cap"><b>圖 33</b>　L4-L5 化膿性椎間盤炎的矢狀切面互動示意，前方在左。切換 T1、T2、T1 打釓後，看椎間盤、相鄰椎體與硬膜外團塊的亮度怎麼變。L3 與 S1 是正常的對照。</div>
+  </div></div>
+  <div id="fig-m16"><div class="fig">
+    <div class="scroll"><svg viewBox="0 0 660 200" role="img" aria-label="化膿性感染擴散順序示意">
+      <rect width="660" height="200" fill="#fff"/>
+      <g font-family="PMingLiU,serif" font-size="13" fill="#000">
+      <g transform="translate(20,20)"><rect x="20" y="0" width="140" height="62" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><rect x="20" y="66" width="140" height="22" fill="#dcdcdc" stroke="#888"/><rect x="20" y="92" width="140" height="62" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><rect x="24" y="48" width="132" height="12" fill="#e7b1a6"/><text x="90" y="176" text-anchor="middle">一、終板下方先被侵犯</text></g>
+      <g transform="translate(240,20)"><rect x="20" y="0" width="140" height="62" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><rect x="20" y="66" width="140" height="22" fill="#e7b1a6" stroke="#9b2a1a"/><rect x="20" y="92" width="140" height="62" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><rect x="24" y="48" width="132" height="12" fill="#e7b1a6"/><rect x="24" y="94" width="132" height="12" fill="#e7b1a6"/><text x="90" y="176" text-anchor="middle">二、穿過終板侵犯椎間盤</text></g>
+      <g transform="translate(460,20)"><rect x="20" y="0" width="140" height="62" fill="#e7b1a6" stroke="#9b2a1a" stroke-width="2"/><rect x="20" y="68" width="140" height="18" fill="#e7b1a6" stroke="#9b2a1a"/><rect x="20" y="92" width="140" height="62" fill="#e7b1a6" stroke="#9b2a1a" stroke-width="2"/><path d="M160 54 Q180 76 160 100 Z" fill="#c97a6a"/><text x="90" y="176" text-anchor="middle">三、擴散到上下兩節椎體</text></g>
+      </g>
+    </svg></div>
+    <div class="cap"><b>圖 34</b>　化膿性感染擴散的順序，前方在左。紅色是被感染的部分。第三格椎體後方的突起代表硬膜外團塊。</div>
+  </div></div>
+  <div class="clin"><div class="tag">重要補充</div><p>感染跨過椎間盤侵犯上下兩節，轉移則通常保留椎間盤。因此看到病灶上下兩節夾著一個異常的椎間盤，先想到感染。</p></div>
+
+  <h3>轉移與骨質疏鬆骨折的區分</h3>
+  <p>有癌症病史又有骨質疏鬆的病人發生椎體骨折時，MRI 有五項發現支持轉移：椎體後緣往後凸，呈膨脹的外觀；異常訊號延伸到椎弓根或後方的骨性構造；整個椎體被壓扁，包括後三分之一；出現硬膜外或骨外的軟組織團塊；整個椎體瀰漫地被骨髓取代，沒有保留任何一處脂肪。骨質疏鬆骨折的表現依相反的道理推得，屬於重要補充：後緣平直或往後突出一塊骨片，後三分之一高度保留，骨髓只在靠終板處呈帶狀變暗，其餘仍保留脂肪，椎弓根訊號正常。</p>
+  <div id="fig-m17"><div class="fig">
+    <div class="viewer" id="vMF"></div>
+    <div class="cap"><b>圖 35</b>　T12 骨折的比較示意，左為正中矢狀 T1（前方在左），右為同一節椎體層級的軸切 T1（前方在上，病人右側在影像左側）。上方切換骨質疏鬆骨折與轉移。正中矢狀切面上看不到椎弓根，所以第二項要看右邊的軸切面。骨質疏鬆骨折一側依相反的道理畫出（重要補充）。</div>
+  </div></div>
+  <!-- MRI 後續主題由此加入 -->
+</section>
+
+<section id="int">
+  <h2>整合：腰腿痛病人的影像判讀順序</h2>
+  <p>一、先決定要回答的問題。單一節段的症狀照站立腰椎正側位片；整條脊椎的變形照全脊椎站立片；神經、椎間盤、骨髓與軟組織的問題做區域 MRI；多區域疾病或變形合併神經學異常掃全脊椎 MRI。漏掉這一步，會照了片子卻回答不了問題。</p>
+  <p>二、數節段。X 光從第 12 肋骨往下數沒有肋骨的腰椎，看最下一節的橫突和薦椎的關係；MRI 在矢狀 T1 上數。有移行椎時，再用神經學檢查確認是哪一條根。漏掉這一步會開錯節。</p>
+  <p>三、側位片看排列。沿椎體後緣連線找前後錯開的節段，依靠的是小面關節與峽部擋住剪力的機轉。漏掉這一步會錯過滑脫。</p>
+  <p>四、側位片看椎間盤高度與椎間孔。孔變矮或變窄會壓到出口根。漏掉這一步就無法解釋單一根的症狀。</p>
+  <p>五、前後位片逐節找兩個椎弓根環，再看棘突、側向錯開、小面關節、薦髂關節與腰大肌影。漏掉椎弓根會錯過早期轉移；漏掉棘突與側向錯開會錯過側彎中不穩定的節段。</p>
+  <p>六、依問題加照 X 光：懷疑峽部斷裂照左右斜位片；懷疑不穩定照屈伸片，判讀時記得正常人也會動；L5-S1 看不清或評估融合照 Ferguson 攝影。</p>
+  <p>七、全脊椎片依序量冠狀面 Cobb 角與 C7 鉛垂線、矢狀面各段曲度、PI、SS 與 PT、SVA，最後找代償：PT 變大、胸椎後凸變小、屈膝、頸椎前凸增加。T1PA 用來看脊椎本身的變形。漏掉代償，會把正在代償的病人當成平衡良好。</p>
+  <p>八、MRI 先確認安全與植入物，打顯影劑前確認腎功能與是否懷孕，再認序列與方向。</p>
+  <p>九、矢狀 T1 看節段、排列與骨髓，椎體應比椎間盤亮；矢狀 T2 看腦脊髓液亮帶被擠窄的地方、圓錐位置與椎間盤含水；旁矢狀 T1 看孔內脂肪與神經節。</p>
+  <p>十、軸切面逐節看椎間盤的形態用詞與位置分區、被壓的神經根、硬膜外脂肪、黃韌帶與小面關節。依問題加看 STIR 或打藥後 T1 加脂肪飽和。報告寫出序列與比較對象，最後回到病人的症狀與神經學檢查。</p>
+  <div class="tbl"><table>
+    <tr><th>構造</th><th>X 光上看哪裡</th><th>MRI 上看哪裡</th><th>出問題時壓到或代表什麼</th></tr>
+    <tr><td>椎弓根</td><td>前後位片的環</td><td>軸切面（椎體層級）、旁矢狀切面</td><td>環消失時想到轉移；MRI 上訊號延伸到椎弓根支持轉移</td></tr>
+    <tr><td>峽部</td><td>斜位片的狗脖子</td><td>旁矢狀切面</td><td>斷裂導致解離與滑脫</td></tr>
+    <tr><td>椎間盤</td><td>側位片的高度</td><td>T2 的含水、輪廓與形態</td><td>中央與關節下壓走行根，椎間孔與孔外壓出口根</td></tr>
+    <tr><td>椎間孔</td><td>側位片的鑰匙孔</td><td>旁矢狀 T1 的水滴與脂肪</td><td>出口根與神經節</td></tr>
+    <tr><td>小面關節與上關節突</td><td>前後位片的關節間隙、側位片孔的後壁</td><td>軸切面、旁矢狀切面</td><td>增生擠窄側隱窩與椎間孔；滑膜囊腫</td></tr>
+    <tr><td>黃韌帶</td><td>看不到</td><td>軸切面的後壁黑線</td><td>肥厚擠窄中央椎管與側隱窩</td></tr>
+    <tr><td>骨髓</td><td>只看得到骨量與輪廓</td><td>T1 應比椎間盤亮；STIR 看水腫</td><td>骨髓被取代想到腫瘤或感染；水腫代表新骨折</td></tr>
+    <tr><td>薦椎與骨盆</td><td>全脊椎側位片的 PI、SS、PT</td><td>不用於量測</td><td>決定應有的腰椎前凸與代償能力</td></tr>
+  </table></div>
+</section>
+
+<section id="cards">
+  <h2>圖卡</h2>
+  <div class="cards">
+    <details class="card"><summary>為什麼腰椎要站著照？</summary><div class="a">站立時體重在傾斜的椎間盤上產生往前的剪力，滑脫才會出現；平躺時剪力消失。</div></details>
+    <details class="card"><summary>椎弓根在前後位片上為什麼是一個環？</summary><div class="a">光束沿著椎弓根骨管的長軸穿過，皮質被切線方向看到。</div></details>
+    <details class="card"><summary>眨眼貓頭鷹徵象要先想到什麼？</summary><div class="a">轉移。腫瘤破壞椎弓根皮質，環就消失。</div></details>
+    <details class="card"><summary>為什麼看峽部要照斜位？</summary><div class="a">正面時峽部疊在椎弓根後方，側面時左右峽部重疊；轉 45 度後同側後方元件才展開。</div></details>
+    <details class="card"><summary>Ferguson 攝影為什麼要向頭側傾斜？</summary><div class="a">薦椎上緣前傾約 40 度，光束要與 L5-S1 椎間盤平行，椎間隙才會打開。</div></details>
+    <details class="card"><summary>椎間孔在哪一張看？頂端是什麼？</summary><div class="a">側位片。頂端是上一節的椎弓根，前方是椎間盤，後方是下一節的上關節突。</div></details>
+    <details class="card"><summary>無症狀者屈伸片可以動多少？</summary><div class="a">平移最多 3 mm，角度變化 7 到 14 度。</div></details>
+    <details class="card"><summary>為什麼要畫 Cobb 角的垂直線？</summary><div class="a">曲度小時終板線的交點落在片子外；兩線各轉 90 度後夾角不變，交點移到近處。</div></details>
+    <details class="card"><summary>SVA 怎麼量？正負怎麼定？</summary><div class="a">C7 鉛垂線到 S1 後上角的水平距離。在 L5-S1 椎間隙前方為正，穿過為中性，後方為負。</div></details>
+    <details class="card"><summary>為什麼 PI 等於 PT 加 SS？</summary><div class="a">終板垂直線與垂直線的夾角等於 SS；PI 被垂直線分成 SS 與 PT 兩段。</div></details>
+    <details class="card"><summary>骨盆後傾時 PT 與 SS 怎麼變？</summary><div class="a">PT 變大，SS 等量變小，PI 不變。</div></details>
+    <details class="card"><summary>EOS 為什麼放大變形少？</summary><div class="a">水平細縫光束由上往下掃描，每個高度都水平穿過，上下方向不會因光束發散而放大。</div></details>
+    <details class="card"><summary>T1PA 為什麼不受骨盆後傾影響？</summary><div class="a">T1PA 等於 T1SPi 加 PT；骨盆後傾時 PT 變大，T1SPi 等量變小，總和不變。</div></details>
+    <details class="card"><summary>最快分辨 T1 與 T2 的方法？</summary><div class="a">看腦脊髓液：亮是 T2，暗是 T1，中等是 PD。</div></details>
+    <details class="card"><summary>多數病變在 T1 與 T2 上的樣子？為什麼？</summary><div class="a">T1 低訊號，T2 高訊號，因為腫瘤、感染與急性骨折含水量增加。</div></details>
+    <details class="card"><summary>T1 上哪些東西是亮的？</summary><div class="a">脂肪、出血、含蛋白質的液體；所以打藥後的亮要和打藥前比較。</div></details>
+    <details class="card"><summary>頻率選擇性脂肪飽和與 STIR 的差別？</summary><div class="a">前者只壓脂肪，保留水與顯影劑；後者是非選擇性的，強化也會被壓掉。</div></details>
+    <details class="card"><summary>脊椎 MRI 打顯影劑的三個時機？</summary><div class="a">懷疑感染、懷疑硬膜內腫瘤（如 drop metastases）、椎板或椎間盤切除術後評估。</div></details>
+    <details class="card"><summary>打顯影劑前要確認什麼？</summary><div class="a">腎功能（NSF 風險）與是否懷孕（GBCA 禁用於懷孕）。</div></details>
+    <details class="card"><summary>MRI Conditional 是什麼意思？</summary><div class="a">在特定條件（磁場強度、梯度場、RF 場、SAR）下沒有已知危險；要查型號與原廠標示。</div></details>
+    <details class="card"><summary>哪種植入物假影最大？替代檢查？</summary><div class="a">不鏽鋼，遠大於鈦與 PEEK。必要時改做 CT 或 CT 脊髓攝影。</div></details>
+    <details class="card"><summary>什麼是脊髓攝影效果？</summary><div class="a">T2 上腦脊髓液變亮，像打了顯影劑的脊髓攝影，把脊髓與椎間盤後緣襯出來。</div></details>
+    <details class="card"><summary>為什麼 T1 上看不清椎間盤後緣？</summary><div class="a">纖維環低訊號，腦脊髓液低到中等，兩個暗的東西貼在一起。PD 與 T2 上腦脊髓液變亮才分得開。</div></details>
+    <details class="card"><summary>軸切面的左右怎麼看？</summary><div class="a">從腳往頭看：前方在上，病人右側在影像左側。</div></details>
+    <details class="card"><summary>突出與脫出怎麼分？</summary><div class="a">脖子（相連處）比頭（超出部分）寬是突出；頭比脖子寬，或往上下移位超出椎間隙，是脫出。</div></details>
+    <details class="card"><summary>纖維環撕裂在 T2 上有什麼表現？</summary><div class="a">外形不一定改變，纖維環後緣內出現一個小亮點。</div></details>
+    <details class="card"><summary>椎體層級的軸切面看到椎間盤同訊號的團塊，要想到什麼？</summary><div class="a">跑走的碎片：脫出往上下移位，或完全分開的游離。</div></details>
+    <details class="card"><summary>L4-L5 椎間盤偏向關節下區，壓到哪一條？</summary><div class="a">L5 走行根。椎間孔或孔外的突出壓 L4 出口根（重要補充）。</div></details>
+    <details class="card"><summary>黃韌帶肥厚擠窄哪裡？</summary><div class="a">中央椎管與側隱窩，軸切面最好看。</div></details>
+    <details class="card"><summary>L5-S1 椎間孔的後壁是什麼？長大會壓到誰？</summary><div class="a">S1 上關節突與黃韌帶。增生時從後往前壓窄孔，夾住 L5 神經節。</div></details>
+    <details class="card"><summary>化膿性椎間盤炎的擴散順序？</summary><div class="a">先從椎體終板開始，接著侵犯椎間盤，最後擴散到相鄰椎體。</div></details>
+    <details class="card"><summary>支持轉移而非骨鬆骨折的五項 MRI 發現？</summary><div class="a">後緣往後凸、訊號延伸到椎弓根或後方骨性構造、包括後三分之一的整個椎體被壓扁、硬膜外或骨外軟組織團塊、整個椎體骨髓被取代而沒有保留脂肪。</div></details>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>測驗</h2>
+  <div class="score" id="score"></div>
+  <div class="quiz" id="quizbox"></div>
+</section>
+
+<div class="src">個人學習整理。參考資料：Devlin VJ, ed. <em>Spine Secrets</em>（脊椎影像相關章節）。示意圖為自行繪製，標示為重要補充的內容不在參考資料中。</div>
+
+</div>
+<script>
+const Q=[
+{s:"62 歲女性，乳癌病史，近兩個月夜間背痛。腰椎前後位片上 L2 左側椎弓根環不見，右側正常，椎體高度正常。最合理的解釋是什麼？",o:["L2 左側先天椎弓根缺如","腫瘤破壞了左側椎弓根皮質，光束不再穿過連續的骨壁","骨質疏鬆使整節椎骨變淡","照片時病人旋轉，椎弓根被棘突擋住"],a:1,e:"有癌症病史又有夜間痛，單側椎弓根環消失首先要想到轉移。椎體高度正常不能排除轉移，因為椎弓根常比椎體更早露出破綻。"},
+{s:"16 歲體操選手，後仰時下背痛。腰椎前後位片與側位片都正常。若只能再照 X 光，下一步應該怎麼安排？",o:["左右兩側斜位片","單一側的斜位片","Ferguson 攝影","屈曲伸展側位片"],a:0,e:"反覆後仰的青少年要懷疑峽部斷裂。峽部在正面與側面都被重疊擋住，要斜照；每張斜位片主要顯示一側，所以要左右各一張。"},
+{s:"68 歲女性，久站後雙腿痠麻，坐下就好。站立側位片 L4 相對 L5 往前 6 mm；一週前平躺的 MRI 報告排列正常。哪一個說法正確？",o:["MRI 正確，X 光是投照誤差","站立時體重在傾斜的椎間盤上產生剪力，平躺時剪力消失，所以滑脫只在站立片出現","兩張片子的節段一定數錯了","L4-L5 小面關節偏冠狀面，所以平躺時會鎖住"],a:1,e:"L4-L5 小面關節偏矢狀面，擋不住剪力。滑脫在承重時出現，平躺時縮回去，所以 MRI 看不到。"},
+{s:"55 歲男性，一年前接受 L5-S1 橫突間融合，仍然腰痛。一般前後位片上 L5 下緣與薦椎疊在一起，看不出植骨是否連起來。應該加照什麼？",o:["斜位片","Ferguson 攝影","縮小照野的前後位片","屈曲伸展側位片"],a:1,e:"植骨位於 L5 橫突與薦椎翼之間，與前傾的 L5-S1 椎間盤在同一個斜面。X 光管向頭側傾斜 30 到 35 度，才能把這個平面攤開。"},
+{s:"45 歲男性，背痛但沒有神經學缺損。屈曲伸展側位片上 L4-L5 平移 2 mm，角度變化 10 度。外科醫師問是否要因為不穩定而融合。正確的判讀為何？",o:["已達不穩定，應融合","這個活動量在無症狀者也可能出現，單憑影像不能判定不穩定","代表峽部斷裂","代表 L4-L5 椎間盤突出"],a:1,e:"無症狀者可有最多 3 mm 平移與 7 到 14 度的角度變化，而且影像不穩定沒有公認定義。"},
+{s:"50 歲女性，右側跟腱反射消失，足外側麻，伸拇長肌正常。MRI 報告寫 L5-S1 右側突出，X 光上數到六節不帶肋骨的腰椎。手術前最該做什麼？",o:["照 MRI 的編號直接開 L5-S1","在全脊椎定位片上從 C2 重數，並以 S1 神經學表現對回影像，決定真正的節段","改開 L4-L5","加照 Ferguson 攝影"],a:1,e:"六節腰椎代表 S1 腰椎化，影像編號可能差一節。病人的表現指向 S1 根，要先重數再對回影像。"},
+{s:"60 歲男性，右大腿前側痛，膝反射減弱。側位片上 L3-L4 椎間隙明顯變矮，其他節正常。最可能的機轉是什麼？",o:["中央管狹窄壓到馬尾","椎間盤塌陷使 L3-L4 椎間孔變矮，夾到孔內的出口根 L3","L4-L5 後外側突出壓到 L5","L5 移行椎"],a:1,e:"椎間孔的頂是上一節的椎弓根，前方是椎間盤。椎間盤塌陷時孔變矮，壓到同號的出口根，也就是 L3。大腿前側與膝反射符合 L3 到 L4 的分布。"},
+{s:"72 歲女性，退化性側彎。站立前後位片上 L3 相對 L4 往右錯開，L3 棘突偏離中線，病人左大腿前側痛。下列何者最合理？",o:["L3-L4 側向滑脫合併旋轉，凹側椎間孔變窄，壓到出口根","L5-S1 峽部斷裂","單純肌肉痠痛，與影像無關","L3 椎弓根被轉移破壞"],a:0,e:"椎體往側方錯開是側向滑脫，棘突偏離中線表示旋轉。凹側的椎間孔被擠窄，壓到的是孔內的出口根。"},
+{s:"13 歲女孩追蹤特發性側彎。半年前 Cobb 角 28 度，這次由另一位醫師量得 31 度。家長問是不是變嚴重了。最恰當的回答是什麼？",o:["已確定惡化，需要開刀","差異未達 5 度，可能只是測量誤差，需繼續追蹤","側彎已改善","應改照 MRI 才能判斷"],a:1,e:"不同人量同一張片子常差 3 到 5 度。增加未達 5 度，不能認定曲度真的變大。"},
+{s:"70 歲女性，二十年前接受 Harrington 桿融合 T10 到 L4。現在站不直，站久就背痛與膝痛。全脊椎片：腰椎前凸 15 度，PI 60 度，SVA +9 cm，站立時雙膝彎曲。最合理的判讀是什麼？",o:["冠狀面失衡","平背症候群：前凸遠少於 PI 所需，以屈膝代償仍無法維持 SVA","正常老化","單純膝關節炎造成"],a:1,e:"PI-LL 達 45 度，SVA 明顯為正，又出現屈膝代償。直的撐開桿使融合段失去前凸，是平背症候群的典型。"},
+{s:"一位病人的 PI 為 55 度，站立片上 SS 為 25 度。PT 是多少？代表什麼？",o:["30 度，骨盆明顯後傾，正在代償","80 度，骨盆前傾","30 度，正常","無法計算"],a:0,e:"PT 等於 PI 減 SS，為 30 度。PT 偏大代表骨盆繞股骨頭往後轉，是矢狀面失衡的代償。"},
+{s:"65 歲男性，退化性腰椎變形。站立全脊椎片 SVA +2 cm，但 PT 32 度，胸椎後凸只有 10 度，照片時雙膝微彎。下列敘述何者正確？",o:["SVA 正常，所以沒有矢狀面問題","SVA 在正常範圍是代償的結果；PT 大，胸椎後凸變小與屈膝都顯示他正在代償","只需矯正胸椎後凸","應改照平躺片確認"],a:1,e:"代償中的病人 SVA 可能看似正常。要同時看 PT，胸椎後凸與下肢姿勢，才不會漏掉失衡。"},
+{s:"68 歲女性，退化性腰椎變形。一年前全脊椎片 SVA 6 cm, PT 18 度；今年 SVA 3 cm, PT 31 度，站立時雙膝彎曲。兩次的 T1PA 幾乎相同。家屬認為已經好轉。正確的判讀為何？",o:["確實好轉，因為 SVA 變小","沒有好轉：T1PA 不變代表脊椎變形沒變，SVA 變小是骨盆後傾與屈膝代償的結果","T1PA 不可靠，應以 SVA 為準","PT 變大代表骨盆前傾"],a:1,e:"T1PA 等於 T1SPi 加 PT，不受骨盆後傾掩蓋。PT 增加加上屈膝，代表代償變多，SVA 才被拉回來。"},
+{s:"62 歲男性，有肺癌病史，新出現的胸腰背痛。MRI 上 T12 椎體內有一個病灶，相對於正常骨髓為 T1 低訊號，T2 高訊號。這個訊號組合最直接代表什麼？",o:["病灶含脂肪增加","病灶含水增加，符合腫瘤、感染或急性骨折這一類病變","病灶是鈣化","這是正常的紅骨髓"],a:1,e:"含水增加的病變在 T2 上亮，在 T1 上暗。腫瘤、感染與急性骨折都屬於這一類，需要配合臨床與其他序列進一步判斷。"},
+{s:"住院醫師拿到一組矢狀面影像，角落標示 TR 520 ms，TE 12 ms；椎管內的腦脊髓液是暗的，皮下脂肪很亮。這是哪一種序列？",o:["T2","T1","PD","STIR"],a:1,e:"短 TR（≤1000 ms）加短 TE（≤30 ms），腦脊髓液暗，脂肪亮，符合 T1。"},
+{s:"78 歲女性，跌坐後背痛兩週。X 光顯示 L1 楔形變形，但兩年前的 X 光就已經有輕度變形。要判斷這次是否為新的骨折，MRI 最有幫助的序列是什麼？",o:["T1 打顯影劑後","STIR","PD","只看 T1"],a:1,e:"急性骨折有骨髓水腫，含水增加。STIR 把骨髓脂肪壓暗，亮的水腫就很明顯；陳舊骨折沒有水腫。"},
+{s:"45 歲男性，L5-S1 椎間盤切除術後 8 個月，又出現相同的左腿痛。醫師想分辨疤痕與再次突出的椎間盤，安排打顯影劑的 MRI。下列哪一組序列安排正確？",o:["打藥後做 STIR","打藥前後各做一組 T1，打藥後可加脂肪飽和","只做 T2","打藥後做 PD"],a:1,e:"釓縮短 T1，所以用 T1 看強化，並要有打藥前的 T1 對照。STIR 會把強化訊號一起壓掉，所以打藥後不用。"},
+{s:"58 歲男性，糖尿病合併慢性腎病，eGFR 25，發燒合併背痛，懷疑脊椎感染。打顯影劑前最需要考慮的是什麼？",o:["沒有顧慮，直接打","腎功能不全有 NSF 風險，必須先評估腎功能並權衡打藥的必要性","只要換成 STIR 就等於打了藥","GBCA 會造成游離輻射"],a:1,e:"GBCA 經腎臟排出，腎功能不全的病人有腎因性全身纖維化的風險，所以打藥前要篩檢腎功能。"},
+{s:"30 歲孕婦，懷孕 24 週，急性下背痛合併右腿無力與麻木，臨床懷疑大型椎間盤突出。最適當的影像安排是什麼？",o:["懷孕不能做 MRI，只能等生產","做不打顯影劑的 MRI","做打顯影劑的 MRI 以免漏診","只能照 X 光"],a:1,e:"懷孕不是 MRI 的禁忌，但 GBCA 禁用於懷孕，因為一般認為它會通過胎盤。椎間盤突出本來就不需要打藥。"},
+{s:"70 歲男性，20 年前以不鏽鋼椎弓根螺絲融合 L3 到 L5，現在出現新的神經性跛行，臨床懷疑 L4 層級的狹窄。最實際的影像安排是什麼？",o:["一般腰椎 MRI，一定看得清楚","CT 或 CT 脊髓攝影","打顯影劑的 MRI 就能消除假影","不需要影像"],a:1,e:"不鏽鋼植入物的假影很大，植入節段常無法判讀。症狀就在植入節段時，建議 CT 或 CT 脊髓攝影。"},
+{s:"60 歲女性，因慢性背痛植入脊髓刺激器，現在需要做腰椎 MRI。正確的做法是什麼？",o:["神經刺激器一律禁止 MRI","查出製造商與型號，依原廠標示的 MRI 條件判斷","關掉刺激器就可以任意掃描","只要不打藥就安全"],a:1,e:"應先確認裝置的製造商與型號，閱讀原廠的 MRI 安全資訊。Conditional 的裝置只在特定條件下沒有已知危險。"},
+{s:"14 歲女孩，左胸彎側彎 40 度，一年內進展 15 度，腹壁反射左右不對稱。下一步最合適的影像是什麼？",o:["只照站立全脊椎片追蹤","從枕骨大孔到薦椎的全脊椎 MRI","腰椎區域 MRI","骨掃描"],a:1,e:"不典型的彎型、進展快，加上神經學異常，要篩檢合併的神經軸異常，所以要掃整條脊椎。"},
+{s:"軸切 T2 上，L4-L5 椎間盤後方有一塊局部超出的組織，和椎間盤相連處寬 16 mm，往後超出 5 mm，左右寬度也沒有超過相連處。應該怎麼描述？",o:["膨出","突出","脫出","游離"],a:1,e:"局部、不對稱，而且相連處（脖子）比超出部分（頭）寬，是突出。"},
+{s:"矢狀 T2 上，L5-S1 椎間盤後方有一塊組織往下延伸到 S1 椎體後方，經由一條細的組織和椎間盤相連。應該怎麼描述？",o:["突出","脫出","游離","膨出"],a:1,e:"碎片往下移位超出椎間隙，但仍相連，屬於脫出。若完全分開才是游離。"},
+{s:"住院醫師看腰椎矢狀 T1，覺得椎間盤後緣和硬膜囊的界線看不清楚，無法判斷有沒有突出。應該改看哪一組影像？",o:["同一位置的 PD 或 T2","打顯影劑後的 T1","STIR 加脂肪抑制","不必改看，T1 最準"],a:0,e:"T1 上纖維環與腦脊髓液都暗。PD 與 T2 上髓核與腦脊髓液變亮，纖維環與後縱韌帶複合體被襯成清楚的黑線。"},
+{s:"一張腰椎軸切 T1 上，影像左側椎間孔內的灰色圓點周圍沒有脂肪，影像右側的孔內則有亮的脂肪。病人哪一側的出口根被擠壓？",o:["病人左側","病人右側","兩側都有","無法判斷"],a:1,e:"軸切面是從腳往頭看，影像左側是病人的右側。孔內脂肪消失代表該側椎間孔被擠窄。"},
+{s:"68 歲男性，走路一段距離後雙腿麻，坐下休息就好。軸切 T1 上 L4-L5 硬膜囊後方的亮脂肪不見了，兩側被又厚又暗的組織從後外側往前壓，硬膜囊變小，椎間盤沒有明顯突出。最可能的原因是什麼？",o:["椎間盤脫出","黃韌帶肥厚","小面關節滑膜囊腫","椎間盤炎"],a:1,e:"從後外側壓、填掉後方脂肪的厚組織是黃韌帶。黃韌帶構成椎管後壁與側隱窩後外側壁，肥厚時同時擠窄中央椎管與側隱窩。"},
+{s:"60 歲女性，右小腿外側到足背痛。經椎間孔的旁矢狀 T1 上，L5-S1 椎間孔後壁的骨頭往前上方頂，孔內脂肪消失，上面幾個孔都正常。被壓的最可能是哪一條？",o:["L4 出口根","L5 神經節","S1 走行根","馬尾"],a:1,e:"L5-S1 椎間孔的上半部走的是 L5 出口根與神經節。後壁的 S1 上關節突增生時，從後往前把它夾住。"},
+{s:"55 歲糖尿病男性，下背痛六週，發燒。矢狀 MRI 上 L3-L4 椎間盤在 T2 上變亮，上下兩節椎體在 T1 上變暗、T2 上變亮，椎間盤後方有一塊打釓後均勻強化的團塊壓迫硬膜囊。最合理的判讀是什麼？",o:["L3 椎體轉移","椎間盤炎合併硬膜外蜂窩組織炎","退化性椎間盤","骨質疏鬆骨折"],a:1,e:"椎間盤與上下兩節椎體一起異常，是化膿性感染從終板擴散到椎間盤再到相鄰椎體的型態。均勻強化的硬膜外團塊，代表硬膜外蜂窩組織炎。"},
+{s:"72 歲女性，有肺癌病史與骨質疏鬆，T11 骨折。T1 上整個椎體均勻變暗，後緣往後凸，右側椎弓根也變暗。最支持哪一個診斷？",o:["骨質疏鬆骨折","轉移性腫瘤","椎間盤炎","正常的紅骨髓"],a:1,e:"後緣往後凸、整個椎體骨髓被取代、異常訊號延伸到椎弓根，都是支持轉移的發現。"}
+];
+const box=document.getElementById("quizbox"),sc=document.getElementById("score");let done=0,right=0;sc.textContent=`已作答 0 / ${Q.length}，答對 0`;
+Q.forEach((q,i)=>{const d=document.createElement("div");d.className="qitem";
+ d.innerHTML=`<div class="stem">${i+1}. ${q.s}</div><div class="opts"></div><div class="fb" hidden></div>`;
+ const op=d.querySelector(".opts"),fb=d.querySelector(".fb");
+ q.o.forEach((t,j)=>{const b=document.createElement("button");b.type="button";b.id=`q${i}o${j}`;b.textContent=String.fromCharCode(65+j)+". "+t;
+  b.addEventListener("click",()=>{op.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add("right")});
+   if(j!==q.a)b.classList.add("wrong");else right++;done++;
+   fb.hidden=false;fb.textContent=(j===q.a?"答對。":"答錯。")+q.e;sc.textContent=`已作答 ${done} / ${Q.length}，答對 ${right}`;});
+  op.appendChild(b);});
+ box.appendChild(d);});
+</script>
+
+<script>
+{
+function mkViewer(id,cfg){
+  const root=document.getElementById(id); if(!root) return;
+  const seqs=Object.keys(cfg.seqs); let seq=cfg.def||seqs[0], sel=null, target=null, ok=0, n=0;
+  root.innerHTML=`<div class="vbar">${seqs.length>1?seqs.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join(''):`<span class="vone">${seqs[0]}</span>`}<button type="button" class="qz">考我</button><span class="vsc"></span></div><div class="vgrid"><div class="vimg"></div><div class="vinfo"></div></div><div class="vlist">${cfg.st.map(s=>`<button type="button" data-k="${s.k}">${s.n}</button>`).join('')}</div>`;
+  const img=root.querySelector('.vimg'),info=root.querySelector('.vinfo'),sc=root.querySelector('.vsc');
+  function hl(k){img.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===k));}
+  function render(){
+    img.innerHTML=`<svg viewBox="${cfg.vb}" role="img" aria-label="${cfg.aria}">${cfg.draw(cfg.seqs[seq])}</svg>`;
+    root.querySelectorAll('.vbar button[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===seq)));
+    img.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('click',()=>pick(e.dataset.k)));
+    hl(target||sel); if(!target) show('');
+  }
+  function show(pre){
+    if(!sel){info.innerHTML=`<p class="vhint">點下方的構造名稱，或直接點圖上的構造。</p>`;return;}
+    const s=cfg.st.find(x=>x.k===sel);
+    info.innerHTML=`${pre}<h3>${s.n}</h3><dl><dt>位置說明</dt><dd>${s.w}</dd><dt>${seq} 上</dt><dd>${(s.s&&s.s[seq])||'本序列不特別用來看這個構造。'}</dd></dl>`;
+  }
+  function pick(k){
+    if(target){ n++; const right=k===target; if(right) ok++; sel=target; target=null; sc.textContent=`答對 ${ok} / ${n}`;
+      root.querySelector('.qz').textContent='再考一題';
+      show(`<p class="${right?'vok':'vbad'}">${right?'答對。':'答錯，紅框是這個構造。'}</p>`); hl(sel); mark(sel); return; }
+    sel=k; hl(k); mark(k); show('');
+  }
+  function mark(k){root.querySelectorAll('.vlist button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));}
+  root.querySelectorAll('.vbar button[data-s]').forEach(b=>b.addEventListener('click',()=>{seq=b.dataset.s;render();}));
+  root.querySelectorAll('.vlist button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+  root.querySelector('.qz').addEventListener('click',()=>{
+    const pool=cfg.st.filter(s=>s.k!==sel); target=pool[Math.floor(Math.random()*pool.length)].k; sel=null; mark(null); hl(target);
+    info.innerHTML=`<p class="vq">紅框框住的是什麼構造？點下方的名稱作答。</p><p class="vhint">目前序列：${seq}。可以先切換序列再作答。</p>`;
+  });
+  render();
+}
+const ORI=(w,h,a,b,c,d)=>`<text x="6" y="14" class="ori">${a}</text><text x="${w-6}" y="14" class="ori" text-anchor="end">${b}</text><text x="6" y="${h-6}" class="ori">${c}</text><text x="${w-6}" y="${h-6}" class="ori" text-anchor="end">${d}</text>`;
+
+/* 腰椎正中矢狀 */
+mkViewer('vLS',{vb:'0 0 360 460',aria:'腰椎正中矢狀切面示意',def:'T1',
+ seqs:{T1:{mar:'#cfcfcf',ann:'#2a2a2a',nuc:'#8a8a8a',cleft:'#8a8a8a',pm:'#2a2a2a',csf:'#4d4d4d',cord:'#8a8a8a',root:'#7a7a7a',mus:'#808080',fat:'#f2f2f2',cor:'#151515'},
+       PD:{mar:'#9a9a9a',ann:'#808080',nuc:'#e8e8e8',cleft:'#d0d0d0',pm:'#151515',csf:'#b0b0b0',cord:'#808080',root:'#6a6a6a',mus:'#808080',fat:'#e8e8e8',cor:'#151515'},
+       T2:{mar:'#6e6e6e',ann:'#707070',nuc:'#f2f2f2',cleft:'#3a3a3a',pm:'#151515',csf:'#f2f2f2',cord:'#6a6a6a',root:'#4a4a4a',mus:'#555555',fat:'#7a7a7a',cor:'#151515'}},
+ draw:c=>{let o=`<rect width="360" height="460" fill="#000"/><rect x="212" y="0" width="88" height="460" fill="${c.mus}"/><rect x="300" y="0" width="30" height="460" fill="${c.fat}" data-k="fat"/><rect x="176" y="0" width="32" height="460" fill="${c.csf}" data-k="csf"/>`;
+  o+=`<path d="M183 0 H199 V96 L191 128 L183 96 Z" fill="${c.cord}" data-k="conus"/>`;
+  o+=`<g data-k="cauda"><line x1="187" y1="110" x2="185" y2="452" stroke="${c.root}" stroke-width="1.6"/><line x1="191" y1="128" x2="191" y2="452" stroke="${c.root}" stroke-width="1.6"/><line x1="195" y1="110" x2="198" y2="452" stroke="${c.root}" stroke-width="1.6"/><line x1="200" y1="150" x2="203" y2="452" stroke="${c.root}" stroke-width="1.6"/></g>`;
+  const B=[[20,60],[74,118],[132,176],[190,234],[248,292],[306,350],[364,440]],D=[[60,74],[118,132],[176,190],[234,248],[292,306],[350,364]],L=['T12','L1','L2','L3','L4','L5','S1'];
+  B.forEach(([a,b],i)=>{o+=(i===6?`<path d="M100 ${a+5} L170 ${a-1} V${b} H100 Z" fill="${c.mar}" stroke="${c.cor}" stroke-width="3" data-k="body"/>`:`<rect x="100" y="${a}" width="70" height="${b-a}" fill="${c.mar}" stroke="${c.cor}" stroke-width="3" data-k="body"/>`)+`<rect x="216" y="${a+6}" width="32" height="${b-a-12}" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><text x="94" y="${(a+b)/2+4}" class="lv" text-anchor="end">${L[i]}</text>`;});
+  D.forEach(([a,b],i)=>{const l=i===5,m=(a+b)/2+(l?1:0),tr=l?` transform="rotate(-2 135 ${m})"`:'';o+=(l?`<path d="M100 ${a+1} H170 V${b-3} L100 ${b+3} Z" fill="${c.ann}"/>`:`<rect x="100" y="${a+1}" width="70" height="${b-a-2}" fill="${c.ann}"/>`)+`<ellipse cx="135" cy="${m}" rx="27" ry="${(b-a)/2-2.5}" fill="${c.nuc}" data-k="nuc"${tr}/><line x1="116" y1="${m}" x2="154" y2="${m}" stroke="${c.cleft}" stroke-width="1.8" data-k="cleft"${tr}/><line x1="173" y1="${a-6}" x2="173" y2="${b+6}" stroke="${c.pm}" stroke-width="4" data-k="pm"/>`;});
+  return o+ORI(360,460,'上','','前','後');},
+ st:[{k:'body',n:'椎體骨髓',w:'前方的方塊，T12 到 S1。',s:{T1:'亮，因為海綿骨骨髓含脂肪。',PD:'中等。',T2:'中等偏暗。'}},
+  {k:'nuc',n:'椎間盤（髓核）',w:'椎間盤中央含水多的部分。',s:{T1:'中等。',PD:'亮。',T2:'亮，反映含水狀態；退化脫水會變暗。'}},
+  {k:'cleft',n:'髓核內裂隙',w:'髓核正中央一條水平的細線。',s:{T1:'看不出來。',PD:'不明顯。',T2:'亮的髓核中央一條暗線。'}},
+  {k:'pm',n:'後方纖維環與後縱韌帶複合體',w:'椎間盤後緣，夾在髓核與腦脊髓液之間。',s:{T1:'和暗的腦脊髓液分不清。',PD:'被兩側亮的髓核與腦脊髓液夾成一條清楚黑線。',T2:'黑線，最清楚。'}},
+  {k:'csf',n:'腦脊髓液（硬膜囊）',w:'椎體後方的帶狀空間，裡面是馬尾。',s:{T1:'暗。',PD:'訊號升高。',T2:'亮，產生脊髓攝影效果。'}},
+  {k:'conus',n:'下段胸髓與脊髓圓錐',w:'硬膜囊上段的灰色柱子，往下逐漸變尖，尖端就是圓錐。',s:{T1:'灰色，輪廓清楚。',PD:'灰色。',T2:'灰色，被亮的腦脊髓液襯出來。'}},
+  {k:'cauda',n:'馬尾',w:'圓錐以下，在硬膜囊裡往下走的一束神經根。',s:{T1:'和腦脊髓液對比小。',PD:'細灰線。',T2:'亮的腦脊髓液中的暗線。'}},
+  {k:'fat',n:'皮下脂肪',w:'最後方靠近皮膚的一層，用來判斷有沒有脂肪抑制。',s:{T1:'最亮。',PD:'亮。',T2:'中等；若被壓暗代表用了脂肪抑制。'}}]});
+
+/* 經椎間孔旁矢狀 */
+mkViewer('vLF',{vb:'0 0 360 380',aria:'經椎間孔旁矢狀切面示意',
+ seqs:{T1:{mar:'#cfcfcf',cor:'#151515',disc:'#4a4a4a',fat:'#f2f2f2',drg:'#8a8a8a',mus:'#707070'}},
+ draw:c=>{let o=`<rect width="360" height="380" fill="#000"/><rect x="236" y="0" width="100" height="380" fill="${c.mus}"/>`;
+  const B=[[30,90],[108,168],[186,246],[264,340]],D=[[90,108],[168,186],[246,264]],L=['L3','L4','L5','S1'];
+  for(let i=0;i<3;i++){o+=`<rect x="140" y="${B[i][0]+30}" width="62" height="${B[i+1][0]+4-(B[i][0]+30)}" fill="${c.fat}" data-k="ffat"/>`;}
+  B.forEach(([a,b],i)=>{o+=(i===3?`<path d="M60 ${a+5} L140 ${a-1} V${b} H60 Z" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/>`:`<rect x="60" y="${a}" width="80" height="${b-a}" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/>`)+`<text x="54" y="${(a+b)/2+4}" class="lv" text-anchor="end">${L[i]}</text>`;});
+  D.forEach(([a,b],i)=>{const l=i===2;o+=(l?`<path d="M60 ${a+1} H140 V${b-3} L60 ${b+3} Z" fill="${c.disc}"/>`:`<rect x="60" y="${a+1}" width="80" height="${b-a-2}" fill="${c.disc}"/>`)+`<path d="M139 ${a+1} Q156 ${(a+b)/2-(l?1:0)} 139 ${b-(l?3:1)} Z" fill="${c.disc}" stroke="${c.cor}" stroke-width="2" data-k="pl"/>`;});
+  B.forEach(([a],i)=>{o+=`<rect x="140" y="${a+4}" width="62" height="26" fill="${c.mar}" stroke="${c.cor}" stroke-width="3" data-k="ped"/>`; if(i<3) o+=`<ellipse cx="172" cy="${a+44}" rx="15" ry="11" fill="${c.drg}" data-k="drg"/>`;});
+  D.forEach(([a,b])=>{o+=`<g data-k="facet"><rect x="202" y="${a-22}" width="34" height="56" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><line x1="200" y1="${a+4}" x2="238" y2="${a+12}" stroke="${c.cor}" stroke-width="3"/></g>`;});
+  return o+ORI(360,380,'上','','前','後');},
+ st:[{k:'ped',n:'椎弓根',w:'從椎體往後伸出的骨柱，構成椎間孔的上壁與下壁。',s:{T1:'骨髓亮，皮質黑。'}},
+  {k:'drg',n:'背根神經節',w:'椎間孔上半部，緊貼在上一節椎弓根下方的灰色橢圓。',s:{T1:'中等灰，被亮的脂肪包住。'}},
+  {k:'ffat',n:'椎間孔脂肪',w:'填滿椎間孔，包住神經節與血管的組織。',s:{T1:'亮，是判斷椎間孔是否狹窄的背景；脂肪消失代表孔被擠窄。'}},
+  {k:'pl',n:'椎間盤後外側緣',w:'椎間孔下半部的前壁，椎間盤往後外側凸出的邊緣。',s:{T1:'暗，邊緣清楚。'}},
+  {k:'facet',n:'小面關節',w:'椎間孔下半部的後壁，上一節下關節突和下一節上關節突組成。',s:{T1:'骨髓亮，關節線黑；增生時會從後方擠窄椎間孔。'}}]});
+
+/* 腰椎軸切 */
+mkViewer('vLA',{vb:'0 0 360 300',aria:'腰椎 L4-L5 椎間盤層級軸切面示意',
+ seqs:{T1:{fat:'#f2f2f2',mus:'#707070',mar:'#cfcfcf',cor:'#151515',csf:'#4d4d4d',root:'#9a9a9a',lig:'#151515',disc:'#8a8a8a',ann:'#3a3a3a',gut:'#4a4a4a'}},
+ draw:c=>{let o=`<rect width="360" height="300" fill="#000"/><ellipse cx="180" cy="160" rx="176" ry="136" fill="${c.fat}" data-k="sub"/><ellipse cx="180" cy="160" rx="164" ry="124" fill="${c.gut}"/>`;
+  o+=`<g data-k="psoas"><ellipse cx="92" cy="98" rx="34" ry="28" fill="${c.mus}"/><ellipse cx="268" cy="98" rx="34" ry="28" fill="${c.mus}"/></g>`;
+  o+=`<g data-k="pm"><ellipse cx="140" cy="252" rx="34" ry="28" fill="${c.mus}"/><ellipse cx="220" cy="252" rx="34" ry="28" fill="${c.mus}"/><ellipse cx="88" cy="228" rx="26" ry="34" fill="${c.mus}"/><ellipse cx="272" cy="228" rx="26" ry="34" fill="${c.mus}"/></g>`;
+  o+=`<path d="M130 148 Q138 121 180 121 Q222 121 230 148 Q236 208 180 208 Q124 208 130 148 Z" fill="${c.fat}" data-k="efat"/>`;
+  o+=`<g data-k="disc"><ellipse cx="180" cy="80" rx="64" ry="42" fill="${c.ann}"/><ellipse cx="180" cy="80" rx="48" ry="30" fill="${c.disc}"/></g>`;
+  o+=`<g data-k="ffat" fill="${c.fat}"><ellipse cx="114" cy="134" rx="17" ry="13"/><ellipse cx="246" cy="134" rx="17" ry="13"/></g><g data-k="froot" fill="${c.root}"><circle cx="112" cy="136" r="6.5"/><circle cx="248" cy="136" r="6.5"/></g>`;
+  o+=`<ellipse cx="180" cy="148" rx="31" ry="22" fill="${c.csf}" data-k="sac"/>`;
+  o+=`<g data-k="trav" fill="${c.root}"><circle cx="157" cy="140" r="4.8"/><circle cx="203" cy="140" r="4.8"/></g>`;
+  o+=`<g data-k="cauda" fill="${c.root}"><circle cx="172" cy="160" r="3.2"/><circle cx="180" cy="163" r="3.2"/><circle cx="188" cy="160" r="3.2"/><circle cx="176" cy="154" r="2.8"/><circle cx="184" cy="154" r="2.8"/></g>`;
+  o+=`<g data-k="facet"><ellipse cx="124" cy="186" rx="13" ry="22" transform="rotate(18 124 186)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><ellipse cx="140" cy="198" rx="11" ry="19" transform="rotate(18 140 198)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><ellipse cx="236" cy="186" rx="13" ry="22" transform="rotate(-18 236 186)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><ellipse cx="220" cy="198" rx="11" ry="19" transform="rotate(-18 220 198)" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><line x1="138" y1="172" x2="124" y2="212" stroke="${c.cor}" stroke-width="2.5"/><line x1="222" y1="172" x2="236" y2="212" stroke="${c.cor}" stroke-width="2.5"/></g>`;
+  o+=`<g data-k="lam"><path d="M140 210 L172 232 L188 232 L220 210 L224 222 L188 246 L172 246 L136 222 Z" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/><rect x="173" y="244" width="14" height="30" fill="${c.mar}" stroke="${c.cor}" stroke-width="3"/></g>`;
+  o+=`<path d="M138 176 Q160 196 180 198 Q200 196 222 176" fill="none" stroke="${c.lig}" stroke-width="6" data-k="lf"/>`;
+  return o+`<text x="180" y="16" class="ori" text-anchor="middle">前</text><text x="180" y="294" class="ori" text-anchor="middle">後</text><text x="6" y="160" class="ori">病人右</text><text x="354" y="160" class="ori" text-anchor="end">病人左</text>`;},
+ st:[{k:'disc',n:'L4-L5 椎間盤',w:'影像前方的大圓形。這一張切在椎間盤層級，所以前方是椎間盤，外圈是纖維環。',s:{T1:'中等，外圈纖維環較暗。'}},
+  {k:'sac',n:'硬膜囊',w:'椎管中央的圓形，前方貼著椎間盤後緣，內有腦脊髓液與馬尾。',s:{T1:'暗。'}},
+  {k:'trav',n:'L5 走行根',w:'硬膜囊前外側的一對較大圓點，即將往下進入側隱窩，到下一層的 L5 椎間孔才離開。',s:{T1:'灰點。'}},
+  {k:'cauda',n:'馬尾的其他神經根',w:'硬膜囊後半部的小點，平躺時沉在後方。',s:{T1:'灰點，襯在暗的腦脊髓液中。'}},
+  {k:'efat',n:'硬膜外脂肪',w:'硬膜囊外圍，主要在後方與兩側（側隱窩），前方緊貼椎間盤處很薄。',s:{T1:'亮；被椎間盤或黃韌帶擠掉時會變少或消失。'}},
+  {k:'froot',n:'L4 出口根',w:'椎間盤後外側，椎間孔外口附近的灰色圓點；在 L4-L5 椎間盤層級，L4 神經根已經離開椎間孔。',s:{T1:'灰點，被亮的脂肪包住。'}},
+  {k:'ffat',n:'椎間孔外口的脂肪',w:'椎間盤後外側，包住出口根的脂肪。',s:{T1:'亮；脂肪消失代表孔外被擠窄。'}},
+  {k:'lf',n:'黃韌帶',w:'硬膜囊後方，貼在兩側椎板與小面關節內側的弧形黑帶，構成椎管後壁。',s:{T1:'黑；肥厚時從後方擠壓硬膜囊。'}},
+  {k:'facet',n:'小面關節',w:'椎管後外側一對關節。外前方較大的是下一節（L5）的上關節突，內後方是上一節（L4）的下關節突，關節線由前內側斜向後外側。',s:{T1:'骨髓亮，關節線黑。'}},
+  {k:'lam',n:'椎板與棘突',w:'下關節突往後內側連到中線的骨弓，中線往後突出的是棘突。',s:{T1:'骨髓亮，皮質黑。'}},
+  {k:'psoas',n:'腰大肌',w:'椎間盤兩側前外方的圓形肌肉。',s:{T1:'中等灰。'}},
+  {k:'pm',n:'背肌',w:'棘突兩側，椎板與小面關節後方的肌肉群。',s:{T1:'中等灰。'}},
+  {k:'sub',n:'皮下脂肪',w:'最外圈靠近皮膚的一層。腹腔內容物在前方，不是脂肪。',s:{T1:'亮。'}}]});
+
+/* 椎間盤形態 */
+const MS=[
+ {k:'normal',n:'正常',d:'椎間盤邊緣和椎體邊緣一致，沒有超出椎間隙。'},
+ {k:'tear',n:'纖維環撕裂',d:'包覆椎間盤周邊的纖維環斷裂，外形可以完全正常。重要補充：T2 上常見後方纖維環內一個小亮點，稱為高訊號區（high-intensity zone）。'},
+ {k:'bulge',n:'膨出',d:'椎間盤組織超出椎間隙，形狀瀰漫、環狀、不局限在一處。'},
+ {k:'broad',n:'寬基底突出',d:'超出的部分範圍較寬但仍不是一整圈，基底遠寬於深度。也稱為局部膨出。'},
+ {k:'prot',n:'突出',d:'局部不對稱地超出，和原椎間盤相連；脖子（紅）比頭（藍）寬。軸切面上前後徑小於左右徑。'},
+ {k:'ext',n:'脫出',d:'超出部分（藍）比相連處（紅）寬，軸切面上前後徑大於或等於左右徑。'},
+ {k:'mig',n:'脫出（上下移位）',d:'碎片往上或往下跑到原椎間盤範圍之外，但仍相連。超出椎間隙高度的部分比脖子大，所以仍屬脫出。'},
+ {k:'seq',n:'游離',d:'碎片和原椎間盤完全分開。游離一定是脫出，脫出不一定是游離。'}];
+function morphSvg(k,lab){
+  const G='#d9d9d9',S='#333';
+  let ax=`<ellipse cx="160" cy="110" rx="100" ry="66" fill="${k==='normal'||k==='tear'?G:'none'}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='bulge') ax=`<ellipse cx="160" cy="112" rx="112" ry="78" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(['broad','prot','ext','mig','seq'].includes(k)) ax=`<ellipse cx="160" cy="110" rx="100" ry="66" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='broad') ax+=`<path d="M80 150 Q160 222 240 150 Q160 186 80 150 Z" fill="${G}" stroke="${S}" stroke-width="2"/><line x1="80" y1="154" x2="240" y2="154" stroke="#c00" stroke-width="3"/><line x1="160" y1="176" x2="160" y2="200" stroke="#1f3a60" stroke-width="3"/>`;
+  if(k==='prot'||k==='mig') ax+=`<path d="M116 166 Q160 222 204 166 Z" fill="${G}" stroke="${S}" stroke-width="2"/><line x1="116" y1="170" x2="204" y2="170" stroke="#c00" stroke-width="3"/><line x1="160" y1="176" x2="160" y2="193" stroke="#1f3a60" stroke-width="3"/>`;
+  if(k==='ext') ax+=`<rect x="148" y="168" width="24" height="26" fill="${G}" stroke="${S}" stroke-width="2"/><ellipse cx="160" cy="214" rx="36" ry="26" fill="${G}" stroke="${S}" stroke-width="2"/><rect x="149.5" y="170" width="21" height="28" fill="${G}"/><line x1="148" y1="178" x2="172" y2="178" stroke="#c00" stroke-width="3"/><line x1="124" y1="214" x2="196" y2="214" stroke="#1f3a60" stroke-width="3"/>`;
+  if(k==='seq') ax+=`<ellipse cx="160" cy="220" rx="24" ry="15" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='tear') ax+=`<path d="M150 170 Q160 176 170 170" stroke="#fff" stroke-width="3" fill="none"/><circle cx="160" cy="172" r="4" fill="#fff" stroke="#c00" stroke-width="1.5"/>`;
+  ax+=`<ellipse cx="160" cy="110" rx="100" ry="66" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  let sg=`<rect x="420" y="30" width="110" height="70" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><rect x="420" y="128" width="110" height="70" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/>`;
+  let disc=`<rect x="420" y="100" width="110" height="28" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='bulge') disc=`<path d="M420 100 H530 Q542 114 530 128 H420 Q408 114 420 100 Z" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='broad') disc=`<path d="M420 100 H530 Q542 114 530 128 H420 Z" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='prot') disc+=`<path d="M530 101 Q560 114 530 127 Z" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='ext') disc+=`<path d="M530 108 L540 108 Q545 92 560 96 Q572 114 560 132 Q545 136 540 120 L530 120 Z" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='mig') disc+=`<path d="M530 104 Q552 112 546 150 Q543 172 534 166 Q538 140 530 124 Z" fill="${G}" stroke="${S}" stroke-width="2"/><line x1="530" y1="104" x2="530" y2="124" stroke="#c00" stroke-width="2.5"/><line x1="556" y1="128" x2="556" y2="168" stroke="#1f3a60" stroke-width="2.5"/>`;
+  if(k==='seq') disc+=`<ellipse cx="543" cy="150" rx="9" ry="15" fill="${G}" stroke="${S}" stroke-width="2"/>`;
+  if(k==='tear') disc+=`<circle cx="526" cy="114" r="4" fill="#fff" stroke="#c00" stroke-width="1.5"/>`;
+  sg+=disc+`<line x1="533" y1="26" x2="533" y2="220" stroke="#666" stroke-width="1.2" stroke-dasharray="5 3"/><path d="M590 20 Q600 60 612 70 L640 78 L634 96 L602 88 Q586 70 580 24 Z" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><path d="M590 130 Q600 170 612 180 L640 188 L634 206 L602 198 Q586 180 580 134 Z" fill="#efe2c4" stroke="#b8924a" stroke-width="2"/><line x1="570" y1="26" x2="570" y2="220" stroke="#1f3a60" stroke-width="1.2"/>`;
+  const t=`<text x="160" y="16" text-anchor="middle" class="t-m">軸切面（前方在上）</text><text x="520" y="16" text-anchor="middle" class="t-m">矢狀切面（前方在左）</text><text x="552" y="232" class="t-m">硬膜</text>`+(lab?`<text x="380" y="256" text-anchor="middle" class="t-h">${lab}</text>`:'');
+  return `<svg viewBox="0 0 760 262" role="img" aria-label="椎間盤形態示意">${ax}${sg}${t}</svg>`;
+}
+(()=>{const r=document.getElementById('morph'); if(!r) return; let cur='prot',quiz=null,ok=0,n=0;
+ r.innerHTML=`<div class="vbar">${MS.map(m=>`<button type="button" data-m="${m.k}">${m.n}</button>`).join('')}<button type="button" class="qz">看圖辨認</button><span class="vsc"></span></div><div class="scroll mimg"></div><div class="vinfo minfo"></div>`;
+ const img=r.querySelector('.mimg'),info=r.querySelector('.minfo'),sc=r.querySelector('.vsc');
+ function show(k,pre){cur=k;const m=MS.find(x=>x.k===k);img.innerHTML=morphSvg(k,m.n);info.innerHTML=`${pre||''}<p><b>${m.n}：</b>${m.d}</p>`;r.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===k)));}
+ r.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.m;
+   if(quiz){n++;const same=(a,b)=>a===b||(['ext','mig'].includes(a)&&['ext','mig'].includes(b));const right=same(k,quiz);if(right)ok++;sc.textContent=`答對 ${ok} / ${n}`;const q=quiz;quiz=null;show(q,`<p class="${right?'vok':'vbad'}">${right?'答對。':'答錯，這張是「'+MS.find(x=>x.k===q).n+'」。'}</p>`);return;}
+   show(k);}));
+ r.querySelector('.qz').addEventListener('click',()=>{const pool=MS.filter(m=>m.k!==cur);quiz=pool[Math.floor(Math.random()*pool.length)].k;img.innerHTML=morphSvg(quiz,'');info.innerHTML='<p class="vq">這張是哪一種？點上方的名稱作答。</p>';r.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed','false'));});
+ show('prot');})();
+}
+
+{
+const Y='#ffd34d',RD='#ff4040',CY='#4fd8ff';
+const LBL=(x,y,t,a)=>`<text x="${x}" y="${y}" fill="${Y}" font-size="12" ${a?`text-anchor="${a}"`:''} font-family="PMingLiU,serif">${t}</text>`;
+function sag(o){
+  const B=[[20,75],[93,148],[166,221],[239,300]],D=[[75,93],[148,166],[221,239]],L=['L3','L4','L5','S1'];
+  const mar=o.mar||'#8a8a8a',csf=o.csf||'#f2f2f2';
+  let s=`<rect x="0" y="0" width="300" height="300" fill="#000"/><rect x="194" y="0" width="80" height="300" fill="#5a5a5a"/><rect x="274" y="0" width="26" height="300" fill="${o.fat||'#8a8a8a'}"/><rect x="156" y="0" width="34" height="300" fill="${csf}"/>`;
+  s+=`<g stroke="#4a4a4a" stroke-width="1.5"><line x1="166" y1="0" x2="164" y2="300"/><line x1="172" y1="0" x2="172" y2="300"/><line x1="178" y1="0" x2="180" y2="300"/></g>`;
+  B.forEach(([a,b],i)=>{s+=(i===3?`<path d="M60 ${a+5} L150 ${a-1} V${b} H60 Z" fill="${mar}" stroke="#151515" stroke-width="3"/>`:`<rect x="60" y="${a}" width="90" height="${b-a}" fill="${mar}" stroke="#151515" stroke-width="3"/>`)+`<rect x="198" y="${a+8}" width="34" height="${b-a-16}" fill="${mar}" stroke="#151515" stroke-width="3"/><text x="54" y="${(a+b)/2+4}" fill="#bbb" font-size="11" text-anchor="end">${L[i]}</text>`;});
+  D.forEach(([a,b],i)=>{const v=o.disc[i],m=(a+b)/2;s+=i===2?`<path d="M60 ${a+1} H150 V${b-3} L60 ${b+3} Z" fill="#555"/><ellipse cx="105" cy="${m+1}" rx="34" ry="${(b-a)/2-3}" fill="${v}" transform="rotate(-2 105 ${m+1})"/>`:`<rect x="60" y="${a+1}" width="90" height="${b-a-2}" fill="#555"/><ellipse cx="105" cy="${m}" rx="34" ry="${(b-a)/2-3}" fill="${v}"/>`;});
+  s+=`<line x1="152" y1="0" x2="152" y2="300" stroke="#151515" stroke-width="2"/>`;
+  return s+(o.extra||'')+`<text x="6" y="294" fill="#ccc" font-size="11">前</text><text x="294" y="294" fill="#ccc" font-size="11" text-anchor="end">後</text>`;
+}
+function ax(o){
+  let s=`<rect x="0" y="0" width="300" height="300" fill="#000"/><ellipse cx="150" cy="160" rx="146" ry="136" fill="#d8d8d8"/><ellipse cx="150" cy="160" rx="136" ry="126" fill="#4a4a4a"/><ellipse cx="44" cy="96" rx="28" ry="24" fill="#6a6a6a"/><ellipse cx="256" cy="96" rx="28" ry="24" fill="#6a6a6a"/>`;
+  s+=o.front;
+  s+=`<ellipse cx="150" cy="184" rx="50" ry="34" fill="#e8e8e8"/>`;
+  s+=o.mid||'';
+  s+=`<ellipse cx="${o.sx||150}" cy="186" rx="${o.srx||32}" ry="24" fill="#4d4d4d"/>`;
+  if(o.level==='body') s+=`<path d="M84 218 L142 250 L142 284 Q108 286 76 258 Q66 236 84 218 Z" fill="#6a6a6a"/><path d="M216 218 L158 250 L158 284 Q192 286 224 258 Q234 236 216 218 Z" fill="#6a6a6a"/><path d="M84 110 L104 104 L106 196 L86 204 Z" fill="#9a9a9a" stroke="#151515" stroke-width="3"/><path d="M216 110 L196 104 L194 196 L214 204 Z" fill="#9a9a9a" stroke="#151515" stroke-width="3"/><path d="M86 204 L144 236 L156 236 L214 204 L216 218 L158 250 L142 250 L84 218 Z" fill="#9a9a9a" stroke="#151515" stroke-width="3"/><rect x="143" y="248" width="14" height="30" fill="#9a9a9a" stroke="#151515" stroke-width="3"/>`;
+  else s+=`<path d="M94 222 L144 258 L144 284 Q110 286 76 258 Q66 236 94 222 Z" fill="#6a6a6a"/><path d="M206 222 L156 258 L156 284 Q190 286 224 258 Q234 236 206 222 Z" fill="#6a6a6a"/><path d="M104 200 Q150 236 196 200" fill="none" stroke="#2a2a2a" stroke-width="6"/><path d="M100 208 L150 244 L200 208 L206 220 L156 256 L156 284 L144 284 L144 256 L94 220 Z" fill="#9a9a9a" stroke="#151515" stroke-width="3"/><g stroke="#151515"><ellipse cx="90" cy="200" rx="14" ry="22" transform="rotate(18 90 200)" fill="#9a9a9a" stroke-width="3"/><ellipse cx="210" cy="200" rx="14" ry="22" transform="rotate(-18 210 200)" fill="#9a9a9a" stroke-width="3"/><line x1="102" y1="182" x2="86" y2="222" stroke-width="2.5"/><line x1="198" y1="182" x2="214" y2="222" stroke-width="2.5"/></g>`;
+  return s+(o.extra||'')+`<text x="150" y="14" fill="#ccc" font-size="11" text-anchor="middle">前</text><text x="6" y="160" fill="#ccc" font-size="11">病人右</text><text x="294" y="160" fill="#ccc" font-size="11" text-anchor="end">病人左</text><text x="150" y="296" fill="#ccc" font-size="11" text-anchor="middle">後</text>`;
+}
+const BR='#e8e8e8',DK='#3a3a3a';
+const discNorm=`<ellipse cx="150" cy="92" rx="92" ry="56" fill="#7a7a7a" stroke="#151515" stroke-width="2"/>`;
+/* 腰椎狹窄配對 */
+(()=>{
+const LB=(x,y,t,a)=>`<text x="${x}" y="${y}" fill="#ffd34d" font-size="12" ${a?`text-anchor="${a}"`:''} font-family="PMingLiU,serif">${t}</text>`;
+const BOX=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" opacity=".7"/>`;
+/* 腰椎滑脫的正中矢狀 T2 */
+function sagSlip(){
+  const dx=-18;
+  let s=`<rect width="300" height="300" fill="#000"/><rect x="194" y="0" width="80" height="300" fill="#5a5a5a"/><rect x="274" y="0" width="26" height="300" fill="#8a8a8a"/>`;
+  s+=`<path d="M138 0 H172 V132 Q178 150 168 160 Q170 172 190 180 V300 H156 V176 Q154 168 150 164 Q140 152 138 140 Z" fill="#f2f2f2"/>`;
+  s+=`<g stroke="#4a4a4a" stroke-width="1.5" fill="none"><path d="M148 0 V140 Q156 160 164 300"/><path d="M155 0 V140 Q160 160 170 300"/><path d="M162 0 V140 Q164 160 178 300"/></g>`;
+  const B=[[20,75,dx],[93,148,dx],[166,221,0],[239,300,0]],L=['L3','L4','L5','S1'];
+  B.forEach(([a,b,d],i)=>{s+=(i===3?`<path d="M60 ${a+5} L150 ${a-1} V${b} H60 Z" fill="#8a8a8a" stroke="#151515" stroke-width="3"/>`:`<rect x="${60+d}" y="${a}" width="90" height="${b-a}" fill="#8a8a8a" stroke="#151515" stroke-width="3"/>`)+`<rect x="${198+d}" y="${a+8}" width="34" height="${b-a-16}" fill="#8a8a8a" stroke="#151515" stroke-width="3"/><text x="${54+d}" y="${(a+b)/2+4}" fill="#bbb" font-size="11" text-anchor="end">${L[i]}</text>`;});
+  s+=`<rect x="${60+dx}" y="76" width="90" height="16" fill="#555"/><ellipse cx="${105+dx}" cy="84" rx="34" ry="6" fill="#e8e8e8"/>`;
+  s+=`<path d="M42 149 L132 149 L150 165 L60 165 Z" fill="#3a3a3a"/>`;
+  s+=`<path d="M60 222 H150 V236 L60 242 Z" fill="#555"/><ellipse cx="105" cy="231" rx="34" ry="6" fill="#e8e8e8" transform="rotate(-2 105 231)"/>`;
+  s+=`<path d="M180 134 Q170 150 172 162 Q180 172 196 176 L196 140 Z" fill="#2a2a2a"/>`;
+  return s+`<text x="6" y="294" fill="#ccc" font-size="11">前</text><text x="294" y="294" fill="#ccc" font-size="11" text-anchor="end">後</text>`;
+}
+/* 經椎間孔旁矢狀 T1，L5-S1 孔後壁肥厚 */
+function paraC(){
+  const B=[[20,70],[86,136],[152,202],[218,290]],L=['L3','L4','L5','S1'];
+  let s=`<rect width="300" height="300" fill="#000"/><rect x="190" y="0" width="90" height="300" fill="#707070"/>`;
+  for(let i=0;i<3;i++) s+=`<rect x="110" y="${B[i][0]+26}" width="52" height="${B[i+1][0]+4-(B[i][0]+26)}" fill="#f2f2f2"/>`;
+  B.forEach(([a,b],i)=>{s+=(i===3?`<path d="M40 ${a+5} L110 ${a-1} V${b} H40 Z" fill="#cfcfcf" stroke="#151515" stroke-width="3"/>`:`<rect x="40" y="${a}" width="70" height="${b-a}" fill="#cfcfcf" stroke="#151515" stroke-width="3"/>`)+`<text x="34" y="${(a+b)/2+4}" fill="#bbb" font-size="11" text-anchor="end">${L[i]}</text>`;});
+  for(let i=0;i<3;i++){const a=B[i][1],b=B[i+1][0],l=i===2;s+=(l?`<path d="M40 ${a+1} H110 V${b-3} L40 ${b+3} Z" fill="#4a4a4a"/>`:`<rect x="40" y="${a+1}" width="70" height="${b-a-2}" fill="#4a4a4a"/>`)+`<path d="M109 ${a+1} Q122 ${(a+b)/2-(l?1:0)} 109 ${b-(l?3:1)} Z" fill="#4a4a4a" stroke="#151515" stroke-width="2"/>`;}
+  B.forEach(([a],i)=>{s+=`<rect x="110" y="${a+4}" width="52" height="22" fill="#cfcfcf" stroke="#151515" stroke-width="3"/>`;});
+  [[136,0],[202,1]].forEach(([d,k])=>{s+=`<rect x="162" y="${d-20}" width="28" height="48" fill="#cfcfcf" stroke="#151515" stroke-width="3"/><line x1="160" y1="${d+2}" x2="192" y2="${d+10}" stroke="#151515" stroke-width="3"/>`;});
+  s+=`<rect x="162" y="48" width="28" height="44" fill="#cfcfcf" stroke="#151515" stroke-width="3"/><line x1="160" y1="72" x2="192" y2="78" stroke="#151515" stroke-width="3"/>`;
+  s+=`<ellipse cx="136" cy="${20+36}" rx="12" ry="9" fill="#8a8a8a"/><ellipse cx="136" cy="${86+36}" rx="12" ry="9" fill="#8a8a8a"/>`;
+  /* L5-S1：S1 上關節突肥厚往前上頂，黃韌帶增厚 */
+  s+=`<path d="M164 222 L146 200 L138 186 L146 178 L160 190 L172 204 Z" fill="#cfcfcf" stroke="#151515" stroke-width="3"/>`;
+  s+=`<path d="M146 176 Q150 168 160 168 L166 196 Q156 186 146 176 Z" fill="#2a2a2a"/>`;
+  s+=`<ellipse cx="128" cy="186" rx="7" ry="10" fill="#8a8a8a"/>`;
+  return s+`<text x="6" y="14" fill="#ccc" font-size="11">上</text><text x="6" y="294" fill="#ccc" font-size="11">前</text><text x="294" y="294" fill="#ccc" font-size="11" text-anchor="end">後</text>`;
+}
+const DISC=`<ellipse cx="150" cy="96" rx="92" ry="56" fill="#7a7a7a" stroke="#151515" stroke-width="2"/>`;
+const ROOTS=(l,r)=>`<ellipse cx="${l[0]}" cy="${l[1]}" rx="${l[2]||5}" ry="${l[3]||5}" fill="#9a9a9a" stroke="#151515" stroke-width="1"/><ellipse cx="${r[0]}" cy="${r[1]}" rx="${r[2]||5}" ry="${r[3]||5}" fill="#9a9a9a" stroke="#151515" stroke-width="1"/>`;
+const MC=[
+ {id:'A',ans:2,w:640,
+  base:()=>sag({disc:[BR,DK,BR],extra:`<circle cx="187" cy="152" r="13" fill="#e8e8e8" stroke="#151515" stroke-width="4"/><text x="6" y="14" fill="#ccc" font-size="11">旁正中矢狀 T2</text>`})
+    +`<g transform="translate(340,0)">${ax({front:DISC,sx:142,srx:26,extra:ROOTS([124,176],[163,178,3,6])+`<circle cx="184" cy="200" r="13" fill="#6a6a6a" stroke="#151515" stroke-width="4"/><text x="6" y="294" fill="#ccc" font-size="11">軸切 T1，L4-L5</text>`})}</g>`,
+  ov:`<circle cx="187" cy="152" r="17" fill="none" stroke="#ff4040" stroke-width="2.5"/>`+BOX(0,18,300,40)+LB(8,34,'硬膜囊後方一顆圓形囊腫')+LB(8,50,'在 L4-L5 小面關節的高度')
+    +`<g transform="translate(340,0)"><circle cx="184" cy="200" r="17" fill="none" stroke="#ff4040" stroke-width="2.5"/><circle cx="163" cy="178" r="9" fill="none" stroke="#4fd8ff" stroke-width="2"/>${BOX(150,224,150,52)}${LB(296,240,'囊腫貼著左側小面關節','end')}${LB(296,256,'硬膜囊左側被壓扁','end')}${LB(296,272,'左 L5 根（青）被擠','end')}</g>`,
+  read:['左圖是旁正中矢狀 T2，腦脊髓液亮。右圖是 L4-L5 的軸切面，腦脊髓液暗、硬膜外脂肪亮，是 T1。',
+        '左圖上硬膜囊後方有一顆邊緣清楚的圓形構造，位在 L4-L5 小面關節的高度，往前壓進硬膜囊。椎間盤在硬膜囊前方，所以從後方壓進來的東西不是椎間盤。',
+        '右圖上這顆囊腫緊貼影像右側的小面關節內側。影像右側是病人左側，所以是左側 L4-L5 小面關節長出的滑膜囊腫。',
+        '囊腫從後外側壓扁硬膜囊左側，並擠到在左側隱窩往下走的 L5 神經根（見圖 31）。']},
+ {id:'B',ans:3,w:300,
+  base:()=>sagSlip()+`<text x="6" y="14" fill="#ccc" font-size="11">正中矢狀 T2</text>`,
+  ov:`<line x1="132" y1="140" x2="132" y2="156" stroke="#4fd8ff" stroke-width="2"/><line x1="150" y1="158" x2="150" y2="174" stroke="#4fd8ff" stroke-width="2"/><line x1="132" y1="150" x2="150" y2="166" stroke="#ffd34d" stroke-width="1.5" stroke-dasharray="3 2"/><ellipse cx="162" cy="160" rx="16" ry="12" fill="none" stroke="#ff4040" stroke-width="2.5"/>`+BOX(0,18,300,40)+LB(8,34,'L4 椎體後緣（青）比 L5 前移')+LB(8,50,'L4-L5 硬膜囊被前後夾成沙漏'),
+  read:['正中矢狀 T2，腦脊髓液亮。',
+        '先沿著椎體後緣畫一條線。L4 的後緣比 L5 的後緣更靠前，代表 L4 往前滑，也就是滑脫。',
+        '滑脫的這一節後弓是完整的，所以 L4 的椎板與下關節突跟著往前移，和 L5 椎體的後上角一前一後把椎管夾窄。加上增厚的黃韌帶，硬膜囊在 L4-L5 變成沙漏形。',
+        '這是退化性滑脫合併 L4-L5 中央椎管狹窄。']},
+ {id:'C',ans:1,w:300,
+  base:()=>paraC()+`<text x="22" y="14" fill="#ccc" font-size="11">經椎間孔旁矢狀 T1</text>`,
+  ov:`<ellipse cx="136" cy="56" rx="16" ry="13" fill="none" stroke="#4fd8ff" stroke-width="2"/><ellipse cx="128" cy="186" rx="12" ry="14" fill="none" stroke="#ff4040" stroke-width="2.5"/><path d="M150 186 L170 210" stroke="#ffd34d" stroke-width="2" fill="none"/>`+BOX(124,232,176,56)+LB(296,248,'上面幾個孔：脂肪包住神經節','end')+LB(296,264,'L5-S1：上關節突與黃韌帶','end')+LB(296,280,'從後往前頂，L5 神經節被夾','end'),
+  read:['切面經過椎間孔，脂肪亮，是 T1 的旁矢狀切面（見圖 28）。',
+        '逐孔比較。上面幾個孔都像倒過來的水滴，上半部的灰色神經節被亮的脂肪包住。',
+        'L5-S1 的孔前後徑變窄，後壁的 S1 上關節突長大往前上方頂，黃韌帶也增厚，孔裡的脂肪幾乎不見。',
+        '這個孔的上半部走的是 L5 出口根，所以被夾住的是 L5 神經節。']},
+ {id:'D',ans:0,w:300,
+  base:()=>ax({front:DISC,srx:20,extra:`<path d="M100 192 Q114 224 148 236 L148 214 Q124 206 114 182 Z" fill="#2a2a2a"/><path d="M200 192 Q186 224 152 236 L152 214 Q176 206 186 182 Z" fill="#2a2a2a"/>`+ROOTS([138,172,4,4],[162,172,4,4])+`<text x="6" y="294" fill="#ccc" font-size="11">軸切 T1，L4-L5</text>`}),
+  ov:`<path d="M100 192 Q114 224 148 236 L148 214 Q124 206 114 182 Z" fill="none" stroke="#ff4040" stroke-width="2.5"/><path d="M200 192 Q186 224 152 236 L152 214 Q176 206 186 182 Z" fill="none" stroke="#ff4040" stroke-width="2.5"/><ellipse cx="150" cy="186" rx="24" ry="27" fill="none" stroke="#4fd8ff" stroke-width="2"/>`+BOX(0,18,300,40)+LB(8,34,'兩側黃韌帶（紅）變厚往前凸')+LB(8,50,'硬膜囊（青）變小，側隱窩被填滿'),
+  read:['軸切面，腦脊髓液暗、硬膜外脂肪亮，是 T1，切在 L4-L5 椎間盤層級。',
+        '和圖 29 的正常軸切面比較。正常時硬膜囊後方有一圈亮的脂肪，黃韌帶只是一條薄薄的黑線。',
+        '這裡兩側黃韌帶變成又厚又暗的一大塊，從後外側往前凸，把亮的脂肪擠掉，硬膜囊變小，兩側側隱窩也被填滿。',
+        '狹窄同時在中央椎管與側隱窩，原因是黃韌帶肥厚。']}
+];
+const MO=['黃韌帶肥厚','上關節突肥厚','滑膜囊腫','退化性滑脫'];
+[MC[0],MC[2]]=[MC[2],MC[0]];
+const r=document.getElementById('match'); if(!r) return; let cur=0, ans={}, show={};
+r.innerHTML=`<div class="vbar ctabs">${MC.map((c,i)=>`<button type="button" data-c="${i}">影像${"一二三四"[i]}</button>`).join('')}</div><div class="cq"></div><div class="scroll cimg"></div><div class="vbar"><button type="button" class="mov">顯示標註與讀法</button></div><div class="vinfo cinfo"></div>`;
+const q=r.querySelector('.cq'),img=r.querySelector('.cimg'),info=r.querySelector('.cinfo'),btn=r.querySelector('.mov');
+function draw(){const c=MC[cur],on=show[cur];
+  img.innerHTML=`<svg viewBox="0 0 ${c.w} 300" role="img" aria-label="腰椎狹窄判讀練習示意" style="max-width:${c.w>300?'100%':'360px'}">${c.base()}${on?c.ov:''}</svg>`;
+  btn.setAttribute('aria-pressed',String(!!on));
+  info.innerHTML=on?c.read.map((t,i)=>`<p><b>${['一','二','三','四'][i]}、</b>${t}</p>`).join(''):'<p class="vhint">先作答，再按「顯示標註與讀法」。</p>';
+  const a=ans[cur];
+  q.innerHTML=`<span class="cqt">造成狹窄的是哪一種原因？</span>${MO.map((n,k)=>`<button type="button" data-o="${k}" ${a!==undefined?'disabled':''} class="${a!==undefined?(k===c.ans?'right':(k===a?'wrong':'')):''}">${n}</button>`).join('')}<span class="cres">${a!==undefined?(a===c.ans?'答對。':'答錯。'):''}</span>`;
+  q.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{ans[cur]=+b.dataset.o;show[cur]=true;draw();}));
+  r.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===cur)));}
+r.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.c;draw();}));
+btn.addEventListener('click',()=>{show[cur]=!show[cur];draw();});
+draw();
+})();
+
+/* 椎間盤炎 */
+mkViewer('vDI',{vb:'0 0 360 380',aria:'化膿性椎間盤炎矢狀切面示意',
+ seqs:{T1:{nm:'#cfcfcf',inf:'#4a4a4a',disc:'#3a3a3a',rim:'#3a3a3a',nd:'#5a5a5a',epi:'#6a6a6a',csf:'#4d4d4d',para:'#5a5a5a',mus:'#707070',fat:'#f2f2f2',pst:'#cfcfcf',cor:'#151515'},
+       T2:{nm:'#6e6e6e',inf:'#b4b4b4',disc:'#ececec',rim:'#ececec',nd:'#e8e8e8',epi:'#9a9a9a',csf:'#f2f2f2',para:'#a8a8a8',mus:'#555555',fat:'#7a7a7a',pst:'#6e6e6e',cor:'#151515'},
+       'T1 打釓後':{nm:'#cfcfcf',inf:'#8a8a8a',disc:'#3a3a3a',rim:'#f2f2f2',nd:'#5a5a5a',epi:'#ececec',csf:'#4d4d4d',para:'#9a9a9a',mus:'#707070',fat:'#f2f2f2',pst:'#cfcfcf',cor:'#151515'}},
+ draw:c=>{let o=`<rect width="360" height="380" fill="#000"/><rect x="214" y="0" width="98" height="380" fill="${c.mus}"/><rect x="312" y="0" width="26" height="380" fill="${c.fat}"/>`;
+  o+=`<path d="M176 0 H210 V148 Q204 170 210 196 V380 H176 V196 Q190 172 176 148 Z" fill="${c.csf}" data-k="sac"/>`;
+  const B=[[20,80,'nm','L3'],[100,160,'inf','L4'],[180,240,'inf','L5'],[260,330,'nm','S1']];
+  B.forEach(([a,b,t,l])=>{o+=(l==='S1'?`<path d="M70 ${a+5} L170 ${a-1} V${b} H70 Z" fill="${c[t]}" stroke="${c.cor}" stroke-width="3" data-k="nl"/>`:`<rect x="70" y="${a}" width="100" height="${b-a}" fill="${c[t]}" stroke="${c.cor}" stroke-width="3" ${t==='inf'?'data-k="vb"':'data-k="nl"'}/>`)+`<rect x="218" y="${a+8}" width="34" height="${b-a-16}" fill="${c.pst}" stroke="${c.cor}" stroke-width="3"/><text x="64" y="${(a+b)/2+4}" class="lv" text-anchor="end">${l}</text>`;});
+  [[80,100],[240,260]].forEach(([a,b])=>{const l=a===240,m=(a+b)/2+(l?1:0);o+=(l?`<path d="M70 ${a+1} H170 V${b-3} L70 ${b+3} Z" fill="#555"/>`:`<rect x="70" y="${a+1}" width="100" height="${b-a-2}" fill="#555"/>`)+`<ellipse cx="120" cy="${m}" rx="38" ry="${(b-a)/2-3}" fill="${c.nd}"${l?` transform="rotate(-2 120 ${m})"`:''}/>`;});
+  o+=`<g data-k="disc"><rect x="70" y="162" width="100" height="16" fill="${c.disc}"/><rect x="72" y="163" width="96" height="14" fill="${c.disc}" stroke="${c.rim}" stroke-width="4"/></g>`;
+  o+=`<path d="M70 160 L84 166 L96 158 L110 167 L124 159 L138 166 L152 158 L170 164" fill="none" stroke="${c.cor}" stroke-width="3" data-k="ep"/><path d="M70 180 L82 175 L98 183 L112 174 L126 182 L140 175 L156 183 L170 177" fill="none" stroke="${c.cor}" stroke-width="3" data-k="ep"/>`;
+  o+=`<path d="M170 140 Q196 150 200 170 Q196 192 170 200 Z" fill="${c.epi}" stroke="${c.cor}" stroke-width="1.5" data-k="epi"/>`;
+  o+=`<path d="M70 136 Q46 150 44 170 Q46 192 70 206 Z" fill="${c.para}" data-k="para"/>`;
+  return o+`<text x="6" y="14" class="ori">上</text><text x="6" y="374" class="ori">前</text><text x="354" y="374" class="ori" text-anchor="end">後</text>`;},
+ st:[{k:'disc',n:'L4-L5 椎間盤',w:'兩節受侵犯椎體之間，高度變矮。',s:{T1:'低訊號（星號）。','T2':'高訊號，和正常椎間盤一樣亮甚至更亮，但高度變矮、邊緣不整。','T1 打釓後':'周邊強化（直箭頭），中央不強化。'}},
+  {k:'ep',n:'終板',w:'椎體與椎間盤交界的骨板。感染最早從這裡開始。',s:{T1:'黑色的終板線變得模糊、不連續。','T2':'不連續，和兩側的高訊號混在一起。','T1 打釓後':'界線不清。'}},
+  {k:'vb',n:'受侵犯的椎體（L4、L5）',w:'椎間盤上下兩節，緊鄰終板的骨髓先被侵犯。',s:{T1:'低訊號，比椎間盤還暗，因為骨髓脂肪被發炎組織取代。','T2':'混合的高訊號與等訊號。','T1 打釓後':'未列出椎體的強化表現。'}},
+  {k:'epi',n:'硬膜外團塊（phlegmon）',w:'椎間盤後方、硬膜囊前方的軟組織團塊。',s:{T1:'中等訊號，往後壓迫硬膜囊（箭頭）。','T2':'中等偏亮。','T1 打釓後':'整塊均勻強化（彎箭頭），代表硬膜外蜂窩組織炎。'}},
+  {k:'sac',n:'硬膜囊',w:'椎管內的腦脊髓液與馬尾，在 L4-L5 被前方的團塊壓窄。',s:{T1:'暗。','T2':'亮，被壓窄處最容易看出來。','T1 打釓後':'暗。'}},
+  {k:'para',n:'椎體前方的椎旁軟組織',w:'椎體前方的軟組織。這裡可以出現發炎變化或膿瘍。',s:{T1:'中等偏暗。','T2':'偏亮，代表發炎水腫。','T1 打釓後':'強化。'}},
+  {k:'nl',n:'正常椎體（L3、S1）',w:'沒有被侵犯的上下兩節，作為比較的基準。',s:{T1:'亮，因為骨髓含脂肪。','T2':'中等。','T1 打釓後':'亮，和打藥前一樣。'}}]});
+
+/* 轉移與骨質疏鬆骨折 */
+mkViewer('vMF',{vb:'0 0 640 320',aria:'轉移與骨質疏鬆骨折比較示意',
+ seqs:{'骨質疏鬆骨折':{k:'op'},'轉移':{k:'met'}},
+ draw:c=>{const met=c.k==='met',nm='#cfcfcf',cor='#151515',ms=met?'#555555':nm;
+  let o=`<rect width="640" height="320" fill="#000"/><rect x="204" y="0" width="70" height="300" fill="#707070"/><rect x="274" y="0" width="26" height="300" fill="#f2f2f2"/>`;
+  o+=`<rect x="160" y="0" width="38" height="300" fill="#4d4d4d"/>`;
+  o+=`<path d="M170 0 H186 V${met?122:150} ${met?'Q198 150 186 180':''} V236 L178 262 L170 236 V${met?180:176} ${met?'Q184 152 170 122':''} Z" fill="#8a8a8a" data-k="cord"/>`;
+  [[20,90,'T11'],[192,262,'L1']].forEach(([a,b,l])=>{o+=`<rect x="60" y="${a}" width="92" height="${b-a}" fill="${nm}" stroke="${cor}" stroke-width="3"/><rect x="208" y="${a+8}" width="32" height="${b-a-16}" fill="${nm}" stroke="${cor}" stroke-width="3"/><text x="54" y="${(a+b)/2+4}" class="lv" text-anchor="end">${l}</text>`;});
+  [[90,106],[176,192]].forEach(([a,b])=>{o+=`<rect x="60" y="${a+1}" width="92" height="${b-a-2}" fill="#555"/><ellipse cx="106" cy="${(a+b)/2}" rx="32" ry="${(b-a)/2-3}" fill="#7a7a7a"/>`;});
+  o+=`<text x="54" y="150" class="lv" text-anchor="end">T12</text>`;
+  if(!met){
+    o+=`<path d="M60 136 L152 110 L152 176 L60 176 Z" fill="${nm}" stroke="${cor}" stroke-width="3" data-k="fat"/>`;
+    o+=`<path d="M62 138 L150 113 L150 130 L62 152 Z" fill="#5a5a5a" data-k="mar"/>`;
+    o+=`<line x1="152" y1="110" x2="152" y2="176" stroke="${cor}" stroke-width="4" data-k="post"/>`;
+    o+=`<rect x="128" y="112" width="22" height="62" fill="none" stroke="none" data-k="h"/>`;
+    o+=`<rect x="153" y="112" width="6" height="62" fill="#000" data-k="mass"/>`;
+    o+=`<rect x="208" y="114" width="32" height="54" fill="${nm}" stroke="${cor}" stroke-width="3" data-k="ped"/>`;
+  } else {
+    o+=`<path d="M60 128 L152 128 Q166 152 152 176 L60 176 Z" fill="${ms}" stroke="${cor}" stroke-width="3" data-k="mar"/>`;
+    o+=`<path d="M152 128 Q166 152 152 176" fill="none" stroke="${cor}" stroke-width="4" data-k="post"/>`;
+    o+=`<rect x="128" y="128" width="22" height="48" fill="none" stroke="none" data-k="h"/>`;
+    o+=`<path d="M160 132 Q178 140 180 152 Q178 166 160 172 Q166 152 160 132 Z" fill="#7a7a7a" stroke="${cor}" stroke-width="1.5" data-k="mass"/>`;
+    o+=`<rect x="208" y="114" width="32" height="54" fill="${ms}" stroke="${cor}" stroke-width="3" data-k="ped"/>`;
+  }
+  o+=`<text x="6" y="14" class="ori">矢狀 T1，正中切面</text><text x="6" y="314" class="ori">前</text><text x="294" y="314" class="ori" text-anchor="end">後</text>`;
+  /* 軸切：T12 椎體層級 */
+  let a=`<rect x="0" y="0" width="300" height="320" fill="#000"/><ellipse cx="150" cy="160" rx="146" ry="146" fill="#e8e8e8"/><ellipse cx="150" cy="160" rx="136" ry="136" fill="#4a4a4a"/>`;
+  a+=`<ellipse cx="108" cy="252" rx="38" ry="26" fill="#707070"/><ellipse cx="192" cy="252" rx="38" ry="26" fill="#707070"/>`;
+  a+=`<ellipse cx="150" cy="96" rx="70" ry="54" fill="${ms}" stroke="${cor}" stroke-width="3" data-k="mar"/>`;
+  a+=`<path d="M92 120 L110 116 L116 170 L98 176 Z" fill="${ms}" stroke="${cor}" stroke-width="3" data-k="ped"/><path d="M208 120 L190 116 L184 170 L202 176 Z" fill="${nm}" stroke="${cor}" stroke-width="3"/>`;
+  a+=`<path d="M98 176 L142 212 L158 212 L202 176 L206 190 L160 226 L140 226 L94 190 Z" fill="${nm}" stroke="${cor}" stroke-width="3"/>`+(met?`<path d="M98 176 L142 212 L150 212 L150 226 L140 226 L94 190 Z" fill="${ms}" stroke="${cor}" stroke-width="3" data-k="ped"/>`:'')+`<rect x="143" y="224" width="14" height="44" fill="${met?ms:nm}" stroke="${cor}" stroke-width="3" data-k="ped"/>`;
+  a+=`<ellipse cx="150" cy="174" rx="40" ry="34" fill="#f2f2f2"/><ellipse cx="150" cy="172" rx="${met?28:30}" ry="26" fill="#4d4d4d"/><ellipse cx="${met?158:150}" cy="${met?176:170}" rx="${met?13:16}" ry="${met?10:13}" fill="#8a8a8a" data-k="cord"/>`;
+  if(met) a+=`<path d="M118 150 Q126 148 140 152 Q138 170 122 176 Q114 164 118 150 Z" fill="#7a7a7a" stroke="${cor}" stroke-width="1.5" data-k="mass"/><path d="M84 84 Q60 96 62 130 Q74 140 92 120 Z" fill="#7a7a7a" stroke="${cor}" stroke-width="1.5" data-k="mass"/>`;
+  a+=`<text x="150" y="16" class="ori" text-anchor="middle">前</text><text x="6" y="164" class="ori">病人右</text><text x="294" y="164" class="ori" text-anchor="end">病人左</text><text x="294" y="314" class="ori" text-anchor="end">軸切 T1，T12 椎體層級</text>`;
+  return o+`<g transform="translate(340,0)">${a}</g>`;},
+ st:[{k:'post',n:'椎體後緣',w:'椎體和椎管之間的皮質，矢狀切面上看最清楚。',s:{'骨質疏鬆骨折':'平直，沒有往後凸。','轉移':'平滑、瀰漫地往後凸，椎體看起來被撐大。'}},
+  {k:'h',n:'椎體後三分之一',w:'椎體靠近椎管的後段。',s:{'骨質疏鬆骨折':'高度保留，前方塌陷較多，形成楔形。重要補充：這一側依轉移特徵的相反道理畫出。','轉移':'整個椎體被壓扁，包括後三分之一。'}},
+  {k:'mar',n:'骨髓訊號',w:'椎體內的骨髓。T1 上正常骨髓含脂肪，所以是亮的。',s:{'骨質疏鬆骨折':'只有靠終板的一條帶狀變暗，其餘仍保留亮的脂肪。','轉移':'整個椎體瀰漫變暗，沒有任何一處保留脂肪。'}},
+  {k:'fat',n:'保留的脂肪',w:'骨折椎體中仍然是亮的骨髓。',s:{'骨質疏鬆骨折':'大部分椎體仍是亮的。','轉移':'不存在，整個椎體都被取代。'}},
+  {k:'ped',n:'椎弓根與後方骨性構造',w:'正中矢狀切面上看不到椎弓根，所以要看右邊的軸切面；矢狀切面上看得到的是棘突。',s:{'骨質疏鬆骨折':'亮，和正常骨髓一樣。','轉移':'異常的暗訊號從椎體延伸到病人右側的椎弓根、椎板與棘突。'}},
+  {k:'mass',n:'硬膜外或骨外軟組織團塊',w:'椎體外面的軟組織。',s:{'骨質疏鬆骨折':'沒有團塊，椎體後緣和硬膜囊之間沒有軟組織。','轉移':'腫瘤穿出皮質，在硬膜外長成團塊壓迫脊髓，也可以長到椎體旁邊。'}},
+  {k:'cord',n:'脊髓',w:'T12 附近是脊髓下端，往下逐漸變成圓錐。',s:{'骨質疏鬆骨折':'形狀正常。','轉移':'被後凸的椎體與硬膜外團塊往後推、壓扁。'}}]});
+
+}
+</script>
+<style>
+body{font-size:14px;line-height:1.6;padding-block:12px 24px}
+.wrap{max-width:900px;background:var(--paper);border:1px solid #808080;gap:22px;padding-bottom:0}
+.wrap>section,.wrap>.src{padding-left:18px;padding-right:18px}
+header{background:#1f3a60;color:#fff;border-bottom:3px solid #b8860b;padding:12px 18px 0;gap:6px}
+.eyebrow{color:#cfd8e3;letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:12px}
+h1{font-size:26px;color:#fff;font-weight:bold;font-family:var(--f-display)}
+h1 span{color:#e8d7a8;font-size:18px}
+.lede{color:#dfe6ee;font-size:13px;max-width:none}
+nav{background:#ece9d8;margin:6px -18px 0;padding:4px 18px;border-top:1px solid #808080;gap:2px 0}
+nav a{font-family:var(--f-body);font-size:13px;color:#0033cc!important;text-decoration:underline;border:none!important;border-right:1px solid #999!important;border-radius:0;background:none;padding:0 8px}
+nav a:hover{color:#cc0000!important}
+h2{font-family:var(--f-display);font-size:20px;border-bottom:2px solid #1f3a60;padding-bottom:3px;color:#1f3a60}
+h2 .q{font-family:var(--f-body);font-size:12px;color:#fff;background:#1f3a60;border:none;border-radius:0;padding:0 6px}
+h3{font-size:15px;color:#1f3a60;font-family:var(--f-display)}
+p,ul{max-width:none}
+.fig,.panel{border:2px groove #d0d0d0;border-radius:0}
+.cap{font-size:12px;color:#444}
+.cap b{font-family:var(--f-body);font-weight:bold}
+.clin{background:#fffbe6;border:1px solid #c9b46a;border-left-width:1px;padding:8px 12px}
+.clin .tag{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:bold;color:#7a5a00;font-size:13px}
+table{font-size:13px}
+th{background:#e8e8e8;color:#000;font-family:var(--f-body);font-size:13px;letter-spacing:0;font-weight:normal}
+th,td{border-color:#b0b0b0}
+details.card{border-radius:0;border:1px solid #b0b0b0;background:#fafafa}
+details.card summary::before{border-radius:0;font-family:var(--f-body);background:#1f3a60;color:#fff;border:none}
+details.card[open]{border-color:#1f3a60}
+.qitem{border-radius:0;border:1px solid #b0b0b0}
+.opts button,.scen button{border-radius:2px;background:#f0f0f0;border:1px solid #999;font-family:var(--f-body);font-size:13px;color:#000}
+.opts button.right{border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.scen button[aria-pressed="true"]{border-style:inset;font-weight:bold;color:#900;background:#f0f0f0}
+.score{font-family:var(--f-body);font-size:13px}
+.panel .grp{font-family:var(--f-body)}
+.src{border-top:1px solid #808080;font-size:12px;background:#f0f0f0;padding-top:8px;padding-bottom:8px}
+.term{color:#1f3a60}
+</style>
+</body>
+</html>
