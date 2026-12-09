@@ -82,11 +82,11 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .score{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style><style id="cjk-wrap">.eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}p,li,.cap,.d,td{text-wrap:pretty}.upd,header nav a,nav a,#bar a{white-space:nowrap}</style><script id="cjk-wbr">(function(){var S=".eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd",H=/\p{Script=Han}/u,seg;try{seg=new Intl.Segmenter("zh-Hant",{granularity:"word"})}catch(e){return}function fix(el){if(el.__w===el.textContent)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())if(H.test(n.data)&&!n.parentNode.closest("svg,script,style"))ns.push(n);ns.forEach(function(t){var d=t.data.replace(/(^|[^A-Za-z0-9.\-])([A-Za-z0-9]{1,3}) (?=\p{Script=Han})/gu,"$1$2\u00a0").replace(/(\p{Script=Han}) (?=[A-Za-z0-9]{1,3}(?![A-Za-z0-9]))/gu,"$1\u00a0");if(d!==t.data)t.data=d});var all=[];ns.forEach(function(t){Array.from(seg.segment(t.data)).forEach(function(x){all.push({t:t,s:x.segment})})});var lh=-1;all.forEach(function(x,i){if(H.test(x.s))lh=i});ns.forEach(function(t){var f=document.createDocumentFragment(),prev="";all.forEach(function(x,i){if(x.t!==t)return;if(prev&&H.test(x.s)&&H.test(prev.slice(-1))&&!(i===lh&&x.s.length<2))f.appendChild(document.createElement("wbr"));f.appendChild(document.createTextNode(x.s));prev=x.s});t.parentNode.replaceChild(f,t)});el.__w=el.textContent}function run(){document.querySelectorAll(S).forEach(fix)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></head><body>
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">骨科學習筆記 / 脊椎影像 / 矢狀面平衡模擬<!--upd--><span class="upd" style="white-space:nowrap">　｜　最後更新 2026-12-09 22:20（台灣時間）</span><!--/upd--></div>
+  <div class="eyebrow">骨科學習筆記 / 脊椎影像 / 矢狀面平衡模擬<!--upd--><span class="upd" style="display:block;white-space:nowrap">最後更新 2026-12-09 22:39（台灣時間）</span><!--/upd--></div>
   <h1>矢狀面平衡模擬 <span>Sagittal Alignment Simulator</span></h1>
   <nav>
     <a href="../">章節目錄</a><a href="./">脊椎影像</a><a href="#sim">模擬</a><a href="#exp">五個實驗</a><a href="#model">模型的假設</a>
