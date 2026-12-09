@@ -1,5 +1,5 @@
 // 骨科講義手機版：解密並離線提供私人講義
-const VERSION='924bc9d56fc5';
+const VERSION='268a99dee156';
 const FILES=["img01-xray.html", "img02-balance.html", "img02-deform.html", "img03-mri.html", "index.html", "ls01-3d.html", "ls01.html", "neuro01.html", "sim01-plan.html", "sim01.html"];
 const CACHE='ortho-m-'+VERSION;
 const SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','d/meta.json','p/lib/three.min.js','p/lib/OrbitControls.js'];
