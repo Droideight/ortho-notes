@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>骨科講義</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="骨科講義">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f3a60">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{--bg:#e4e4e4;--paper:#fff;--ink:#000;--muted:#555;--line:#a8a8a8;--accent:#1f3a60;--bad:#b00000;--f-display:"Times New Roman","PMingLiU","新細明體",serif;--f-body:"PMingLiU","新細明體","MingLiU","細明體","Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;padding:calc(12px + env(safe-area-inset-top)) 12px 24px}
+.wrap{max-width:520px;margin:0 auto;background:var(--paper);border:1px solid #808080}
+header{background:#1f3a60;color:#fff;border-bottom:3px solid #b8860b;padding:12px 18px}
+.eyebrow{color:#cfd8e3;font-size:12px}
+h1{font-family:var(--f-display);font-size:26px;margin:2px 0 0;font-weight:bold}
+h1 span{color:#e8d7a8;font-size:18px}
+section{padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--f-display);font-size:18px;color:#1f3a60;border-bottom:2px solid #1f3a60;padding-bottom:3px;margin:0}
+p{margin:0}
+input{font:inherit;font-size:17px;padding:8px 10px;border:1px solid #808080;border-radius:2px;width:100%;font-family:"Courier New",monospace}
+button{font:inherit;font-size:15px;background:#f0f0f0;border:1px solid #999;border-radius:2px;padding:8px 12px;color:#000}
+.err{color:var(--bad)}
+.note{background:#fffbe6;border:1px solid #c9b46a;padding:8px 12px}
+ol{margin:0;padding-left:1.4em}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="wrap">
+<header><div class="eyebrow">私人講義／手機離線版</div><h1>骨科講義 <span>Orthopaedic Notes</span></h1></header>
+<section id="install" hidden>
+<h2>安裝到主畫面</h2>
+<ol><li>在 Safari 下方按分享鍵（方框加向上箭頭）。</li><li>選「加入主畫面」，再按「加入」。</li><li>從主畫面開啟「骨科講義」。</li></ol>
+</section>
+<section id="ready" hidden>
+<h2>連結有效</h2>
+<p>這支手機的 Safari 已可閱讀。完成上方的「加入主畫面」後，從主畫面開啟即可免登入、離線閱讀。</p>
+<button type="button" id="open">先在 Safari 閱讀</button>
+</section>
+<section id="unlock">
+<h2>開啟講義</h2>
+<p>請用專用連結開啟本頁。若從主畫面開啟時仍看到本頁，請貼上專用連結或輸入密碼，只需一次。解鎖後，之後開啟不必再輸入，沒有網路時也能閱讀。</p>
+<form id="f"><input id="pw" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="專用連結或密碼"><div style="height:8px"></div><button type="submit" id="go">解鎖</button></form>
+<p id="msg" class="err" hidden></p>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!standalone)$('install').hidden=false;
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open('ortho-m',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function getK(){const d=await db();return new Promise(res=>{const t=d.transaction('kv','readonly').objectStore('kv').get('key');t.onsuccess=()=>res(t.result||null);t.onerror=()=>res(null);});}
+async function putK(v){const d=await db();return new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,'key');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+const reg=('serviceWorker' in navigator)?navigator.serviceWorker.register('sw.js',{scope:'./'}):Promise.reject(new Error('此瀏覽器不支援離線功能。'));
+function show(t){$('msg').textContent=t;$('msg').hidden=false;}
+function hex(h){return new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));}
+function b64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+async function enter(){await reg;await navigator.serviceWorker.ready;location.replace('p/index.html');}
+async function tryKey(bits){
+  const meta=await (await fetch('d/meta.json',{cache:'no-cache'})).json();
+  const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+  const c=b64(meta.check);
+  try{await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},key,c.slice(12));return true;}catch(e){return false;}
+}
+async function fromLink(s){const m=String(s).match(/k=([0-9a-f]{64})/i);if(!m)return false;const bits=hex(m[1].toLowerCase());if(!(await tryKey(bits)))return false;await putK(bits.buffer);return true;}
+(async()=>{
+  if(new URLSearchParams(location.search).has('bad')){show('解密失敗，請重新開啟專用連結。');return;}
+  try{
+    const ok=await fromLink(location.hash);
+    if(ok&&ios&&!standalone){$('unlock').hidden=true;$('ready').hidden=false;return;}
+    if(await getK())enter();
+    else if(location.hash)show('連結不完整，請重新複製專用連結。');
+  }catch(e){show('無法開啟：'+(e&&e.message||e));}
+})();
+$('open').addEventListener('click',enter);
+$('f').addEventListener('submit',async ev=>{
+  ev.preventDefault();$('msg').hidden=true;$('go').disabled=true;$('go').textContent='解鎖中…';
+  try{
+    if(await fromLink($('pw').value)){await enter();return;}
+    const meta=await (await fetch('d/meta.json',{cache:'no-cache'})).json();
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);
+    const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex(meta.salt),iterations:meta.iter},base,256));
+    const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+    const c=b64(meta.check);
+    try{await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},key,c.slice(12));}
+    catch(e){show('密碼不正確。');return;}
+    await putK(bits.buffer);
+    await enter();
+  }catch(e){show('無法解鎖：'+(e&&e.message||e));}
+  finally{$('go').disabled=false;$('go').textContent='解鎖';}
+});
+</script>
+</body></html>
