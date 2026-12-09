@@ -86,7 +86,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">骨科學習筆記 / 脊椎影像 / 矢狀面平衡模擬</div>
+  <div class="eyebrow">骨科學習筆記 / 脊椎影像 / 矢狀面平衡模擬<!--upd--><span class="upd" style="white-space:nowrap">　｜　最後更新 2026-12-09 22:20（台灣時間）</span><!--/upd--></div>
   <h1>矢狀面平衡模擬 <span>Sagittal Alignment Simulator</span></h1>
   <nav>
     <a href="../">章節目錄</a><a href="./">脊椎影像</a><a href="#sim">模擬</a><a href="#exp">五個實驗</a><a href="#model">模型的假設</a>
@@ -173,11 +173,11 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <li>頸椎前凸不能手動調整，由模型自動算出讓視線維持水平所需的量。它只計 C2-C7，不含 C1-C2，所以數值會比枕骨到 C7 的平均 40 度小。</li>
     <li>腳踝角度（AA，脛骨往前傾的角度）在按下情境時，先放在讓 C7 鉛垂線落在腳踝後方約 3 cm 的位置，之後固定，可以手動拖動。勾選「腳踝自動」時，鉛垂線落到腳跟後方，腳踝才背屈，剛好把它帶回腳跟上方；不允許蹠屈，所以鉛垂線往腳尖移時，腳踝不會幫忙。腳踝不自動是為了讓單一參數的效果看得出來：若腳踝一直自動，只拖 PT 時，腳踝會把骨盆後傾的效果抵消掉。</li>
     <li>自動代償會打開腳踝自動，因為站著屈膝時，脛骨必須跟著往前傾，腳掌才能平貼地面。</li>
-    <li>自動代償依一般描述的順序：先骨盆後傾，髖關節伸展到極限（SFA 比起始值多 15 度）後再屈膝，膝屈曲上限 30 度。這些極限是為了示範而設定的值。</li>
+    <li>自動代償依一般描述的順序：先骨盆後傾，髖關節伸展到極限（SFA 比起始值多 15 度）後再屈膝，膝屈曲上限 30 度。這些極限為示範設定。</li>
   </ul>
 </section>
 
-<div class="src">個人學習整理。參考資料：Devlin VJ, ed. <em>Spine Secrets</em>（脊椎影像相關章節）。所有長度與極限值都是示範用的設定，不是測量資料。</div>
+<div class="src">個人學習整理。參考資料：Devlin VJ, ed. <em>Spine Secrets</em>（脊椎影像相關章節）。</div>
 </div>
 
 <script>
