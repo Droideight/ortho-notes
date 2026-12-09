@@ -8,7 +8,7 @@ on:
     inputs:
       mode:
         description: 'draft (preview page) or live (real page)'
-        default: draft
+        default: live
 
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Rewrite the WordPress page
         env:
-          MODE: ${{ github.event.inputs.mode || vars.WP_MODE || 'draft' }}
+          MODE: ${{ github.event.inputs.mode || vars.WP_MODE || 'live' }}
           WPCOM_CLIENT_ID: ${{ secrets.WPCOM_CLIENT_ID }}
           WPCOM_CLIENT_SECRET: ${{ secrets.WPCOM_CLIENT_SECRET }}
           WPCOM_USERNAME: ${{ secrets.WPCOM_USERNAME }}

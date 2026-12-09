@@ -68,9 +68,13 @@ new = head.rstrip() + '\n\n' + AUTO + '\n'
 if MODE == 'live':
     if new.strip() == raw.strip():
         print('Live page already up to date.')
-        sys.exit(0)
-    r = call('POST', f"{base}/{T['page']}", {'content': new}, token=tok)
-    print('Updated live page:', r.get('link'))
+    else:
+        r = call('POST', f"{base}/{T['page']}", {'content': new}, token=tok)
+        print('Updated live page:', r.get('link'))
+    # The preview draft is no longer needed once live updates run (moved to trash).
+    for d in call('GET', f"{base}?slug={PREVIEW_SLUG}&status=draft,private&context=edit", token=tok):
+        call('DELETE', f"{base}/{d['id']}", token=tok)
+        print('Moved preview draft to trash:', d['id'])
 else:
     found = call('GET', f"{base}?slug={PREVIEW_SLUG}&status=draft,private&context=edit", token=tok)
     payload = {'title': live['title']['raw'] + '（預覽）', 'content': new, 'status': 'draft',
