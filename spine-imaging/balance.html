@@ -116,7 +116,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   <div class="simgrid">
     <div class="fig">
       <svg id="sv" viewBox="0 0 470 690" role="img" aria-label="可調整的側面人形，顯示脊椎，骨盆與下肢的排列及各參數"></svg>
-      <div class="cap"><b>圖</b> 側面，前方在左。藍色虛線是 C7 鉛垂線，紅點是 S1 後上角，綠色地面段是腳掌（支撐面）。腳踝角度由模型自動調整，讓鉛垂線盡量留在腳上方。</div>
+      <div class="cap"><b>圖</b> 側面，前方在左。藍色虛線是 C7 鉛垂線，紅點是 S1 後上角，綠色地面段是腳掌（支撐面）。腳踝角度預設固定，可以手動拖動；勾選「腳踝自動」時，鉛垂線一旦落到腳跟後方，腳踝就背屈，把鉛垂線帶回腳跟上方。</div>
     </div>
     <div class="panel" style="display:flex;flex-direction:column;gap:12px">
       <div class="ctl">
@@ -125,6 +125,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         <label for="TK">胸椎後凸 TK</label><input type="range" id="TK" min="10" max="70" step="1"><output id="TKo"></output>
         <label for="PT">骨盆傾斜 PT</label><input type="range" id="PT" min="-5" max="50" step="0.5"><output id="PTo"></output>
         <label for="KA">膝屈曲 KA</label><input type="range" id="KA" min="0" max="30" step="0.5"><output id="KAo"></output>
+        <label for="AA">踝背屈 AA</label><input type="range" id="AA" min="0" max="30" step="0.5"><output id="AAo"></output>
       </div>
       <div class="btns">
         <button type="button" data-pre="normal">正常年輕人</button>
@@ -138,6 +139,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         <label><input type="checkbox" id="oT1" checked> T1PA</label>
         <label><input type="checkbox" id="oPel"> 骨盆參數</label>
         <label><input type="checkbox" id="oLeg"> 下肢參數</label>
+        <label><input type="checkbox" id="aAuto"> 腳踝自動</label>
       </div>
       <div class="tbl"><table class="ro" style="min-width:0">
         <thead><tr><th>參數</th><th>數值</th><th>判讀</th></tr></thead>
@@ -151,13 +153,13 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <section id="exp">
   <h2>五個實驗</h2>
   <h3>一、PI 固定，PT 與 SS 互換</h3>
-  <p>按「正常年輕人」，打開骨盆參數，然後只拖 PT。骨盆繞股骨頭轉動，PT 每增加 1 度，SS 就減少 1 度，PI 始終不變。因為薦椎終板與髖臼都在同一塊骨盆上，股骨頭軸的位置由髖臼決定，薦髂關節又幾乎不動（見<a href="./#whole">脊椎影像的骨盆參數</a>）。</p>
+  <p>按「正常年輕人」，打開骨盆參數，然後只拖 PT。骨盆繞股骨頭轉動，PT 每增加 1 度，SS 就減少 1 度，PI 始終不變。因為薦椎終板與髖臼都在同一塊骨盆上，股骨頭軸的位置由髖臼決定，薦髂關節又幾乎不動（見<a href="./#whole">脊椎影像的骨盆參數</a>）。再打開下肢參數，PS 隨 PT 變大，因為骨盆往後轉時，薦椎移到腳跟的後方。但這個人原本沒有前傾，骨盆後傾就把整個軀幹往後帶，所以 SVA 變成負值，鉛垂線落到腳跟後方，判讀欄顯示會往後倒。因此骨盆後傾只有在軀幹前傾時才是代償（Q31）。若勾選「腳踝自動」，腳踝背屈，把整個人往前帶回腳的上方，骨盆也跟著往前，所以 PS 反而變小。這不是模型錯誤：脊椎本身沒有變形時，軀幹往後，骨盆就必須往前，人才站得穩。骨盆往後移（PS 變大）要和軀幹前傾一起出現，才是代償，見實驗四。</p>
   <h3>二、失去前凸會發生什麼</h3>
   <p>從正常開始，把 LL 由 58 度拉到 30 度。腰椎的底座前傾，前凸又不夠把軀幹拉回來，所以整個上半身往前倒：SVA 變大，T1PA 變大，鉛垂線往腳尖移。頸椎前凸自動增加，因為模型讓視線維持水平，這就是平背病人頸椎前凸增加的原因。</p>
   <h3>三、骨盆後傾掩蓋了什麼</h3>
   <p>接著把 PT 拉到 35 度左右。骨盆往後轉，把整條脊椎一起往後帶，SVA 回到接近正常。但 T1PA 幾乎不動，因為 T1SPi 減少的量正好等於 PT 增加的量。SVA 看起來好了，脊椎本身的變形卻一點也沒變。</p>
   <h3>四、下肢接手</h3>
-  <p>按「前凸流失，未代償」，再按「自動代償」。模型先讓骨盆後傾；髖關節伸展到極限（SFA 不能再大）時，膝蓋開始彎，股骨往後倒，把髖關節伸展的空間還回來，骨盆才能再後傾。觀察 PS 與 KA 一路變大：骨盆被送到腳的後方。若前凸流失太多，骨盆與膝蓋都用盡仍然不夠，狀態列會顯示失代償。</p>
+  <p>按「前凸流失，未代償」，再按「自動代償」，模型會同時打開腳踝自動。模型先讓骨盆後傾；髖關節伸展到極限（SFA 不能再大）時，膝蓋開始彎，股骨往後倒，把髖關節伸展的空間還回來，骨盆才能再後傾。觀察 PS 先隨骨盆後傾變大；開始屈膝後，腳踝要背屈才能讓腳掌平貼地面，把身體往前帶一些，所以 PS 會稍微變小，但仍比起始值大。KA 一路變大：骨盆被送到腳的後方。若前凸流失太多，骨盆與膝蓋都用盡仍然不夠，狀態列會顯示失代償。</p>
   <h3>五、同樣的前凸，不同的骨盆</h3>
   <p>按「高 PI，前凸正常值」。這個人的 PI 是 72 度，腰椎前凸卻只有接近族群平均（約 60 度）的 58 度。因為 SS 隨 PI 變大，腰椎的底座更前傾，58 度的前凸不夠把軀幹拉回來，SVA 變正，PI-LL 超過 10 度。所以一個人該有多少前凸，要看他的 PI，而不是看平均值。</p>
 </section>
@@ -169,7 +171,8 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <li>腰椎前凸依正常的分布放在各節：越下面的椎間盤分到越多；最下面兩節約佔六成是示範設定（文獻約三分之二）。胸椎後凸以 T6-T7 為頂點，胸腰交界設為直線。</li>
     <li>骨盆是一塊剛體，繞股骨頭軸轉動。薦椎終板中點到股骨頭軸的距離固定為 12 cm，股骨 43 cm，脛骨 38 cm。</li>
     <li>頸椎前凸不能手動調整，由模型自動算出讓視線維持水平所需的量。它只計 C2-C7，不含 C1-C2，所以數值會比枕骨到 C7 的平均 40 度小。</li>
-    <li>腳踝角度由模型自動決定，讓 C7 鉛垂線落在腳踝後方約 3 cm；不允許蹠屈。需要的角度超過範圍時，鉛垂線就會往腳尖移。</li>
+    <li>腳踝角度（AA，脛骨往前傾的角度）在按下情境時，先放在讓 C7 鉛垂線落在腳踝後方約 3 cm 的位置，之後固定，可以手動拖動。勾選「腳踝自動」時，鉛垂線落到腳跟後方，腳踝才背屈，剛好把它帶回腳跟上方；不允許蹠屈，所以鉛垂線往腳尖移時，腳踝不會幫忙。腳踝不自動是為了讓單一參數的效果看得出來：若腳踝一直自動，只拖 PT 時，腳踝會把骨盆後傾的效果抵消掉。</li>
+    <li>自動代償會打開腳踝自動，因為站著屈膝時，脛骨必須跟著往前傾，腳掌才能平貼地面。</li>
     <li>自動代償依一般描述的順序：先骨盆後傾，髖關節伸展到極限（SFA 比起始值多 15 度）後再屈膝，膝屈曲上限 30 度。這些極限是為了示範而設定的值。</li>
   </ul>
 </section>
@@ -221,8 +224,15 @@ function solve(p,target=3){
   for(let i=0;i<40;i++){const m=(lo+hi)/2; if(f(m)>0) lo=m; else hi=m;}
   const a=(lo+hi)/2; return {...build({...p,AA:a}),AAv:a};
 }
-const ids=['PI','LL','TK','PT','KA'];
-const st={PI:52,LL:58,TK:38,PT:13,KA:0};
+const ids=['PI','LL','TK','PT','KA','AA'];
+const st={PI:52,LL:58,TK:38,PT:13,KA:0,AA:0};
+/* 起始姿勢：腳踝放在讓鉛垂線落在腳踝後方約 3 cm 的角度，之後固定，除非勾選腳踝自動 */
+const stand=()=>{st.AA=+solve(st).AAv.toFixed(1);};
+const aAuto=()=>document.getElementById('aAuto').checked;
+/* 腳踝自動：鉛垂線落到腳跟（腳踝後 6 cm）後方時才背屈，剛好把它帶回腳跟上方；不蹠屈 */
+const heel=6;
+const clampA=p=>{const b0=build(p);if(b0.plumb<=heel)return {...b0,AAv:p.AA};let lo=p.AA,hi=40;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(build({...p,AA:m}).plumb>heel)lo=m;else hi=m;}return {...build({...p,AA:hi}),AAv:hi};};
+const pose=()=>{if(aAuto()){const r=clampA(st);st.AA=+r.AAv.toFixed(1);return r;}return {...build(st),AAv:st.AA};};
 const pre={normal:{PI:52,LL:58,TK:38,PT:13,KA:0},loss:{PI:52,LL:30,TK:38,PT:13,KA:0},hipi:{PI:72,LL:58,TK:38,PT:18,KA:0}};
 const S=3.6, X=x=>250+S*x, Y=y=>662-S*y, f1=n=>n.toFixed(1);
 const sv=document.getElementById('sv');
@@ -252,7 +262,8 @@ function arcAt(c,r,a1,a2,col){ // a1,a2 in degrees from vertical, + posterior; d
   return `<path d="M${X(s.x)} ${Y(s.y)} A${S*r} ${S*r} 0 0 ${sweep} ${X(e.x)} ${Y(e.y)}" fill="none" stroke="${col}" stroke-width="2"/>`;
 }
 function draw(){
-  const r=solve(st);
+  const r=pose();
+  document.getElementById('AA').disabled=aAuto();
   let g='';
   g+=`<line x1="10" y1="${Y(0)}" x2="460" y2="${Y(0)}" stroke="#808080"/>`;
   g+=`<line x1="${X(-20)}" y1="${Y(0)+2}" x2="${X(6)}" y2="${Y(0)+2}" stroke="#2a6a2a" stroke-width="5"/>`;
@@ -294,16 +305,16 @@ function draw(){
   g+=tx(20,24,'前','#555',12)+tx(440,24,'後','#555',12);
   sv.innerHTML=g;
   rows(r);
-  ids.forEach(k=>{document.getElementById(k).value=st[k];document.getElementById(k+'o').textContent=(+st[k]).toFixed(k==='PT'||k==='KA'?1:0);});
+  ids.forEach(k=>{document.getElementById(k).value=st[k];document.getElementById(k+'o').textContent=(+st[k]).toFixed(k==='PT'||k==='KA'||k==='AA'?1:0);});
 }
 function rows(r){
   const pil=st.PI-st.LL, foot=r.plumb;
   const S=(c,t)=>`<td class="st ${c}">${c==='ok'?'OK':c==='warn'?'WARN':'FAIL'}: ${t}</td>`;
-  const sva=Math.abs(r.SVA)<=2.5?S('ok','正常'):r.SVA<=4?S('warn','超出正常範圍'):r.SVA<=9.5?S('warn','中度前傾'):S('fail','明顯前傾');
-  const ptS=r.PT<=20?S('ok','正常範圍'):S('warn','骨盆後傾代償');
+  const sva=Math.abs(r.SVA)<=2.5?S('ok','正常'):r.SVA<0?S('warn','負值，C7 在 S1 後方'):r.SVA<=4?S('warn','超出正常範圍'):r.SVA<=9.5?S('warn','中度前傾'):S('fail','明顯前傾');
+  const ptS=r.PT<=20?S('ok','正常範圍'):S('warn','偏大，骨盆後傾');
   const pilS=Math.abs(pil)<=10?S('ok','匹配'):S('warn','前凸與骨盆不匹配');
   const kaS=st.KA<=5?S('ok','膝伸直'):S('warn','屈膝代償');
-  const ft=foot>=-12?S('ok','在腳上方'):foot>=-20?S('warn','靠近腳尖'):S('fail','落在腳尖前，失代償');
+  const ft=foot>6?S('fail','落在腳跟後方，會往後倒'):foot>=-12?S('ok','在腳上方'):foot>=-20?S('warn','靠近腳尖'):S('fail','落在腳尖前，失代償');
   const v=(n,u)=>`<td class="v">${f1(n)}${u||''}</td>`, nt='<td class="st"></td>';
   document.getElementById('ro').innerHTML=
    `<tr class="grp"><td colspan="3">脊椎與骨盆</td></tr>`+
@@ -316,28 +327,28 @@ function rows(r){
    `<tr class="grp"><td colspan="3">曲度</td></tr>`+
    `<tr><td>頸椎前凸（自動）</td>${v(r.CL)}${nt}</tr><tr><td>胸椎後凸</td>${v(st.TK)}${nt}</tr><tr><td>腰椎前凸</td>${v(st.LL)}${nt}</tr>`+
    `<tr class="grp"><td colspan="3">下肢與整體</td></tr>`+
-   `<tr><td>SFA</td>${v(r.SFA)}${nt}</tr><tr><td>KA</td>${v(st.KA)}${kaS}</tr><tr><td>AA（自動）</td>${v(r.AAv)}${nt}</tr>`+
+   `<tr><td>SFA</td>${v(r.SFA)}${nt}</tr><tr><td>KA</td>${v(st.KA)}${kaS}</tr><tr><td>AA</td>${v(r.AAv)}${nt}</tr>`+
    `<tr><td>PS</td>${v(r.PS,' cm')}${nt}</tr><tr><td>GSA</td>${v(r.GSA)}${nt}</tr>`+
    `<tr><td>鉛垂線與腳</td>${v(foot,' cm')}${ft}</tr>`;
 }
 ids.forEach(k=>document.getElementById(k).addEventListener('input',e=>{st[k]=+e.target.value;stop();msg('');draw();}));
-['oSVA','oT1','oPel','oLeg'].forEach(k=>document.getElementById(k).addEventListener('change',draw));
+['oSVA','oT1','oPel','oLeg','aAuto'].forEach(k=>document.getElementById(k).addEventListener('change',draw));
 const logEl=document.getElementById('log'), msg=t=>logEl.textContent=t;
-document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{stop();Object.assign(st,pre[b.dataset.pre]);msg('');draw();}));
+document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{stop();Object.assign(st,pre[b.dataset.pre]);stand();msg('');draw();}));
 let timer=null; const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
 document.getElementById('auto').addEventListener('click',()=>{
-  stop(); const lim=solve({...st}).SFA+15;
+  stop(); document.getElementById('aAuto').checked=true; const lim=pose().SFA+15;
   document.getElementById('oLeg').checked=true;
   timer=setInterval(()=>{
-    const r=solve(st);
+    const r=pose();
     if(r.SVA<=2.5){stop();msg('代償完成：SVA 回到 2.5 cm 以內。注意 T1PA 沒有改變。');draw();return;}
     if(r.SFA<lim && st.PI-st.PT>3){st.PT=+(st.PT+0.5).toFixed(1);msg('第一步：骨盆後傾，PT 變大，髖關節伸展，SFA 變大。');}
-    else if(st.KA<30){st.KA=+(st.KA+0.5).toFixed(1);msg('第二步：髖關節伸展已到極限，膝蓋開始彎曲，股骨往後倒，骨盆得以再後傾。');}
+    else if(st.KA<30){st.KA=+(st.KA+0.5).toFixed(1);msg('第二步：髖關節伸展已到極限，膝蓋開始彎曲，股骨往後倒，骨盆得以再後傾；腳踝同時背屈，讓腳掌仍然平貼地面。');}
     else {stop();msg('失代償：骨盆與膝蓋都已用盡，SVA 仍然偏正。');}
     draw();
   },60);
 });
-draw();
+stand();draw();
 </script>
 
 
