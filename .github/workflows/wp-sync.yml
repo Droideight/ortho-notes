@@ -1,0 +1,30 @@
+name: Update droideight.com/orthopaedics
+
+on:
+  push:
+    branches: [main]
+    paths: ['wp/**', '.github/scripts/wp_sync.py']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'draft (preview page) or live (real page)'
+        default: draft
+
+permissions:
+  contents: read
+
+concurrency: wp-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite the WordPress page
+        env:
+          MODE: ${{ github.event.inputs.mode || vars.WP_MODE || 'draft' }}
+          WPCOM_CLIENT_ID: ${{ secrets.WPCOM_CLIENT_ID }}
+          WPCOM_CLIENT_SECRET: ${{ secrets.WPCOM_CLIENT_SECRET }}
+          WPCOM_USERNAME: ${{ secrets.WPCOM_USERNAME }}
+          WPCOM_PASSWORD: ${{ secrets.WPCOM_PASSWORD }}
+        run: python3 .github/scripts/wp_sync.py
