@@ -70,7 +70,7 @@ button:disabled{color:#888;cursor:default}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
 @media(max-width:600px){.fig svg{min-width:0}}
 </style>
-<style id="cjk-wrap">.eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}.upd,header nav a,nav a,#bar a{white-space:nowrap}</style><script id="cjk-wbr">(function(){var S=".eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd",H=/\p{Script=Han}/u,seg;try{seg=new Intl.Segmenter("zh-Hant",{granularity:"word"})}catch(e){return}function fix(el){if(el.__w===el.textContent)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())if(H.test(n.data)&&!n.parentNode.closest("svg,script,style"))ns.push(n);ns.forEach(function(t){var d=t.data.replace(/(^|[^A-Za-z0-9.\-])([A-Za-z0-9]{1,3}) (?=\p{Script=Han})/gu,"$1$2\u00a0").replace(/(\p{Script=Han}) (?=[A-Za-z0-9]{1,3}(?![A-Za-z0-9]))/gu,"$1\u00a0");if(d!==t.data)t.data=d});var all=[];ns.forEach(function(t){Array.from(seg.segment(t.data)).forEach(function(x){all.push({t:t,s:x.segment})})});var lh=-1;all.forEach(function(x,i){if(H.test(x.s))lh=i});ns.forEach(function(t){var f=document.createDocumentFragment(),prev="";all.forEach(function(x,i){if(x.t!==t)return;if(prev&&H.test(x.s)&&H.test(prev.slice(-1))&&!(i===lh&&x.s.length<2))f.appendChild(document.createElement("wbr"));f.appendChild(document.createTextNode(x.s));prev=x.s});t.parentNode.replaceChild(f,t)});el.__w=el.textContent}function run(){document.querySelectorAll(S).forEach(fix)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script><style>
+<style>
 body{font-size:14px;line-height:1.6;padding-block:12px 24px}
 .wrap{max-width:900px;background:var(--paper);border:1px solid #808080;gap:22px;padding-bottom:0}
 .wrap>section,.wrap>.src{padding-left:18px;padding-right:18px}
@@ -106,10 +106,48 @@ details.card[open]{border-color:#1f3a60}
 .panel .grp{font-family:var(--f-body)}
 .src{border-top:1px solid #808080;font-size:12px;background:#f0f0f0;padding-top:8px;padding-bottom:8px}
 .term{color:#1f3a60}
-</style><style id="frame">html,body{background:#e4e4e4}body{margin:0!important;padding:12px 8px 24px!important}body>.wrap,body>#page{box-sizing:border-box;max-width:980px!important;width:auto!important;margin:0 auto!important;border:1px solid #808080}body>#page:has(.stage){max-width:1180px!important}.wrap>header,#banner{padding:12px 18px 0!important;margin:0!important}.wrap>header nav{margin:6px -18px 0!important;padding:4px 10px!important}#bar{padding:4px 10px!important}.wrap>*:not(header){padding-left:18px!important;padding-right:18px!important}#main{padding:14px 18px 18px!important}#footer{padding:6px 18px!important}.wrap>header h1,#banner h1{font-size:26px!important;line-height:1.2!important;margin:2px 0 8px!important}.eyebrow{font-size:12px!important}@media (max-width:600px){.wrap>header,#banner{padding:10px 12px 0!important}.wrap>header nav{margin:6px -12px 0!important;padding:4px 4px!important}#bar{padding:4px 4px!important}.wrap>*:not(header){padding-left:12px!important;padding-right:12px!important}#main{padding:12px!important}#footer{padding:6px 12px!important}.wrap>header h1,#banner h1{font-size:24px!important}}</style></head><body>
+</style>
+<style id="sim-ui">
+.steps2{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #808080;background:#f0f0f0}
+.steps2>div{display:flex;gap:6px;align-items:center;padding:5px 8px;border-right:1px solid #b0b0b0;font-size:13px;line-height:1.25;color:#333;min-width:0}
+.steps2>div:last-child{border-right:0}
+.steps2 .n{flex:none;width:22px;height:22px;line-height:20px;text-align:center;border:1px solid #808080;background:#fff;font-weight:bold}
+.steps2 .t{display:flex;flex-direction:column;min-width:0}
+.steps2 i{font-style:normal;font-size:11px;color:#666;font-family:"Times New Roman",serif}
+.steps2>div.on{background:#1f3a60;color:#fff}.steps2>div.on .n{background:#b8860b;border-color:#e8d7a8;color:#fff}.steps2>div.on i{color:#cfd8e3}
+.steps2>div.past{color:#555}.steps2>div.past .n{background:#dfe6ee}
+.casebar{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;font-size:13px;color:#333;border-bottom:1px solid #b0b0b0;padding:4px 0 6px}
+.casebar .pts{margin-left:auto}.casebar .pts b{font-size:17px;color:#1f3a60}
+.patient{display:grid;grid-template-columns:1fr;gap:12px;border:2px groove #d0d0d0;background:#fbfaf6;padding:10px 12px}
+.patient.hasfig{grid-template-columns:minmax(150px,230px) 1fr}
+.patient .pfig svg{width:100%;height:auto;display:block}
+.ptag{font-weight:bold;color:#1f3a60;border-bottom:1px solid #c9b46a;margin-bottom:6px;font-family:var(--f-display)}
+.ptag i,.exgh i,h3 .en{font-style:normal;font-family:"Times New Roman",serif;font-weight:normal;color:#666;font-size:12px;margin-left:8px}
+.patient .hist{font-size:15px;line-height:1.75}
+.exgrp{display:flex;flex-direction:column;gap:6px}
+.exgh{font-weight:bold;color:#1f3a60;font-family:var(--f-display);border-bottom:2px solid #1f3a60;padding-bottom:2px;font-size:14px}
+.excards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.excard{position:relative;display:flex;flex-direction:column;gap:2px;border:1px solid #b0b0b0;background:#fff;padding:7px 9px 7px 30px;cursor:pointer;min-width:0;word-break:normal}
+.excard input{position:absolute;left:9px;top:10px;margin:0}
+.excard:hover{border-color:#1f3a60}
+.excard:has(input:checked:not(:disabled)){background:#eef2f7;border-color:#1f3a60;box-shadow:inset 0 0 0 1px #1f3a60}
+.exname b{font-size:14px}.exname i{display:block;font-style:normal;font-family:"Times New Roman",serif;font-size:12px;color:#555}
+.exhow{font-size:12px;color:#666;line-height:1.4}
+.exfig svg{display:block;width:100%;height:auto;margin:2px 0 4px}
+.excard.done{cursor:default;background:#f6f6f6}
+.exres{margin-top:4px;padding-top:4px;border-top:1px dashed #b0b0b0;font-size:13px;color:#2a5a2a}
+.excard.abn{border-color:#9b2a1a;background:#fbf1ee}.excard.abn .exres{color:#9b2a1a;font-weight:bold}
+.excard.abn .exres::before{content:"● ";font-weight:normal}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button.pri{background:#1f3a60;color:#fff;border:2px outset #4a6a94;padding:4px 16px;font-weight:bold}
+button.pri:active{border-style:inset}
+button.pri:disabled{background:#c8ccd2;color:#f4f4f4;border-color:#d8d8d8}
+@media(max-width:600px){.steps2{grid-template-columns:repeat(5,1fr)}.steps2>div{flex-direction:column;padding:4px 2px;text-align:center}.steps2 i{display:none}.patient.hasfig{grid-template-columns:1fr}.patient .pfig{max-width:260px;margin:0 auto}.excards{grid-template-columns:1fr 1fr}}
+.excard.good{border-color:#2a6a2a;background:#eef6ee}.excard.miss{border-style:dashed;border-color:#9b2a1a}
+</style><style id="cjk-wrap">.eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}.upd,header nav a,nav a,#bar a{white-space:nowrap}</style><script id="cjk-wbr">(function(){var S=".eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd",H=/\p{Script=Han}/u,seg;try{seg=new Intl.Segmenter("zh-Hant",{granularity:"word"})}catch(e){return}function fix(el){if(el.__w===el.textContent)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())if(H.test(n.data)&&!n.parentNode.closest("svg,script,style"))ns.push(n);ns.forEach(function(t){var d=t.data.replace(/(^|[^A-Za-z0-9.\-])([A-Za-z0-9]{1,3}) (?=\p{Script=Han})/gu,"$1$2\u00a0").replace(/(\p{Script=Han}) (?=[A-Za-z0-9]{1,3}(?![A-Za-z0-9]))/gu,"$1\u00a0");if(d!==t.data)t.data=d});var all=[];ns.forEach(function(t){Array.from(seg.segment(t.data)).forEach(function(x){all.push({t:t,s:x.segment})})});var lh=-1;all.forEach(function(x,i){if(H.test(x.s))lh=i});ns.forEach(function(t){var f=document.createDocumentFragment(),prev="";all.forEach(function(x,i){if(x.t!==t)return;if(prev&&H.test(x.s)&&H.test(prev.slice(-1))&&!(i===lh&&x.s.length<2))f.appendChild(document.createElement("wbr"));f.appendChild(document.createTextNode(x.s));prev=x.s});t.parentNode.replaceChild(f,t)});el.__w=el.textContent}function run(){document.querySelectorAll(S).forEach(fix)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script><style id="frame">html,body{background:#e4e4e4}body{margin:0!important;padding:12px 8px 24px!important}body>.wrap,body>#page{box-sizing:border-box;max-width:980px!important;width:auto!important;margin:0 auto!important;border:1px solid #808080}body>#page:has(.stage){max-width:1180px!important}.wrap>header,#banner{padding:12px 18px 0!important;margin:0!important}.wrap>header nav{margin:6px -18px 0!important;padding:4px 10px!important}#bar{padding:4px 10px!important}.wrap>*:not(header){padding-left:18px!important;padding-right:18px!important}#main{padding:14px 18px 18px!important}#footer{padding:6px 18px!important}.wrap>header h1,#banner h1{font-size:26px!important;line-height:1.2!important;margin:2px 0 8px!important}.eyebrow{font-size:12px!important}@media (max-width:600px){.wrap>header,#banner{padding:10px 12px 0!important}.wrap>header nav{margin:6px -12px 0!important;padding:4px 4px!important}#bar{padding:4px 4px!important}.wrap>*:not(header){padding-left:12px!important;padding-right:12px!important}#main{padding:12px!important}#footer{padding:6px 12px!important}.wrap>header h1,#banner h1{font-size:24px!important}}</style></head><body>
 <div class="wrap">
 <header>
-<div class="eyebrow">骨科學習筆記 / 臨床讀片模擬器<!--upd--><span class="upd" style="display:block;white-space:nowrap">最後更新 2026-12-11 15:28（台灣時間）</span><!--/upd--></div>
+<div class="eyebrow">骨科學習筆記 / 臨床讀片模擬器<!--upd--><span class="upd" style="display:block;white-space:nowrap">最後更新 2026-12-11 15:43（台灣時間）</span><!--/upd--></div>
 <h1>臨床讀片模擬器 <span>Clinical Imaging Reading Simulator</span></h1>
 <nav><a href="../">章節目錄</a><a href="../neuro-lower/">下肢神經機能階層</a><a href="../spine-imaging/">脊椎影像</a><a href="#how">使用說明</a><a href="#menu-s">病例選單</a><a href="#sim">模擬區</a><a href="#stat-s">成績與錯題</a><a href="#order">讀片順序</a></nav>
 </header>
@@ -224,14 +262,68 @@ function apSVG(o){o=o||{};const d=XR.ap[o.owl?'owl':o.trans?'trans':'n'];
 /* ===== 連結與出處（公開版只需替換 LINKS 與 SRC 名稱） ===== */
 const LINKS={neuro:'../neuro-lower/',ls:'../lumbar-sacral/',xr:'../spine-imaging/#xr',def:'../spine-imaging/#choose',mri:'../spine-imaging/#mrid'};
 const SRCN={neuro:'下肢神經機能階層',ls:'腰薦椎整合筆記',xr:'脊椎影像：腰椎 X 光',def:'脊椎影像：從臨床問題選擇影像',mri:'脊椎影像：MRI 常見病灶'};
-/* ===== 檢查項目 ===== */
+/* ===== 檢查項目：[分組, 代號, 中文, English, 做法] ===== */
 const EXAMS=[
- ['肌力','hip','髂腰肌（坐姿抬大腿）'],['肌力','quad','股四頭肌（伸膝）'],['肌力','add','內收肌群'],['肌力','ta','脛骨前肌（腳跟走路、背屈內翻）'],['肌力','ehl','伸拇長肌（大拇趾上翹）'],['肌力','gmed','臀中肌（側臥外展）'],['肌力','per','腓骨長短肌（外翻）'],['肌力','gs','腓腸肌與比目魚肌（單腳墊腳尖跳）'],['肌力','gmax','臀大肌（俯臥抬大腿）'],
- ['感覺','sAnt','大腿前側'],['感覺','sMed','小腿與足部內側'],['感覺','sLat','小腿外側與足背'],['感覺','sLft','足外側'],['感覺','sSad','肛門周圍'],
- ['反射','knee','髕腱反射'],['反射','ankle','跟腱反射'],['反射','anal','肛門反射'],
- ['其他','slr','直腿抬高'],['其他','ham','膕旁肌觸診'],['其他','blad','排尿情形'],['其他','temp','體溫'],['其他','lab','抽血（白血球、發炎指數）']];
+ ['肌力','hip','髂腰肌','Iliopsoas','坐姿抬大腿（hip flexion）'],['肌力','quad','股四頭肌','Quadriceps','伸膝（knee extension）'],['肌力','add','內收肌群','Hip adductors','併攏大腿（hip adduction）'],
+ ['肌力','ta','脛骨前肌','Tibialis anterior','腳跟走路、背屈內翻（heel walking, dorsiflexion and inversion）'],['肌力','ehl','伸拇長肌','Extensor hallucis longus','大拇趾上翹（great toe extension）'],
+ ['肌力','gmed','臀中肌','Gluteus medius','側臥外展（side-lying hip abduction）'],['肌力','per','腓骨長短肌','Peroneus longus and brevis','外翻（eversion）'],
+ ['肌力','gs','腓腸肌與比目魚肌','Gastrocnemius and soleus','單腳墊腳尖跳（single-leg toe hop）'],['肌力','gmax','臀大肌','Gluteus maximus','俯臥抬大腿（prone hip extension）'],
+ ['感覺','sAnt','大腿前側','Anterior thigh','輕觸與針刺（light touch and pinprick）'],['感覺','sMed','小腿與足部內側','Medial leg and foot','輕觸與針刺（light touch and pinprick）'],
+ ['感覺','sLat','小腿外側與足背','Lateral leg and dorsum of foot','輕觸與針刺（light touch and pinprick）'],['感覺','sLft','足外側','Lateral foot','輕觸與針刺（light touch and pinprick）'],
+ ['感覺','sSad','肛門周圍','Perianal region','由外往內三圈（three concentric rings）'],
+ ['反射','knee','髕腱反射','Patellar tendon reflex','敲髕骨下方的髕腱（tap the patellar tendon）'],['反射','ankle','跟腱反射','Achilles tendon reflex','敲跟腱（tap the Achilles tendon）'],['反射','anal','肛門反射','Anal reflex','刺激肛門周圍皮膚（anal wink）'],
+ ['其他','slr','直腿抬高','Straight leg raise','平躺抬起伸直的腿（supine, knee straight）'],['其他','ham','膕旁肌觸診','Hamstring palpation','摸大腿後側的緊繃度（posterior thigh tone）'],
+ ['其他','blad','排尿情形','Bladder function','問診與觸診下腹部（history, suprapubic palpation）'],['其他','temp','體溫','Body temperature',''],['其他','lab','抽血','Blood tests','白血球與發炎指數（white blood cells, inflammatory markers）']];
+const EXG={'肌力':'Motor strength','感覺':'Sensation','反射':'Reflexes','其他':'Other tests'};
+const ABN=t=>!!t&&/遲鈍|減弱|消失|減退|陽性|緊繃|解不出|上升|只能|受限|°C|4\+? 分/.test(t)&&!/^無明顯/.test(t);
+const STEPEN=['History and examination','Localization','Imaging choice','Image reading','Debrief'];
+/* ===== 中英對照：每個畫面第一次出現的名詞後面加英文 ===== */
+const BIDICT={
+'髂腰肌':'iliopsoas','股四頭肌':'quadriceps','內收肌群':'hip adductors','內收肌':'hip adductors','脛骨前肌':'tibialis anterior','脛骨前肌腱':'tibialis anterior tendon',
+'伸拇長肌':'extensor hallucis longus, EHL','伸趾長短肌':'extensor digitorum longus and brevis','伸趾長肌':'extensor digitorum longus','臀中肌':'gluteus medius',
+'腓骨長短肌':'peroneus longus and brevis','腓腸肌':'gastrocnemius','比目魚肌':'soleus','臀大肌':'gluteus maximus','膕旁肌':'hamstrings','足內在肌':'intrinsic foot muscles',
+'腰大肌':'psoas major','背側肌群':'paraspinal muscles',
+'髕腱反射':'patellar tendon reflex','跟腱反射':'Achilles tendon reflex','肛門反射':'anal reflex','直腿抬高':'straight leg raise, SLR','單腳墊腳尖跳':'single-leg toe hop','腳跟走路':'heel walking',
+'皮節':'dermatome','感覺遲鈍':'hypoesthesia','馬鞍區':'saddle area','會陰部':'perineum','會陰':'perineum','肛門周圍':'perianal region','神經性跛行':'neurogenic claudication',
+'根痛':'radicular pain','垂足':'foot drop','股神經':'femoral nerve','閉孔神經':'obturator nerve','肌電圖':'electromyography, EMG','神經學檢查':'neurologic examination','神經機能階層':'neurologic level','危險徵象':'red flags',
+'背屈':'dorsiflexion','內翻':'inversion','外翻':'eversion','外展':'abduction','伸膝':'knee extension','屈髖':'hip flexion',
+'神經根':'nerve root','走行根':'traversing root','出口根':'exiting root','馬尾症候群':'cauda equina syndrome','馬尾':'cauda equina','脊髓圓錐':'conus medullaris',
+'硬膜囊':'thecal sac','腦脊髓液':'cerebrospinal fluid, CSF','硬膜外脂肪':'epidural fat','椎間孔脂肪':'foraminal fat','皮下脂肪':'subcutaneous fat','腹腔內容物':'abdominal contents',
+'椎間孔':'intervertebral foramen','側隱窩':'lateral recess','中央管狹窄':'central canal stenosis','中央管':'central canal','椎管':'spinal canal','狹窄':'stenosis',
+'硬膜外團塊':'epidural mass','軟組織團塊':'soft-tissue mass',
+'椎弓根影':'pedicle shadow','椎弓根環':'pedicle ring','椎弓根':'pedicle','峽部解離':'spondylolysis','解離':'spondylolysis','峽部':'pars interarticularis','退化性滑脫':'degenerative spondylolisthesis','滑脫':'spondylolisthesis',
+'上關節突':'superior articular process, SAP','下關節突':'inferior articular process, IAP','小面關節':'facet joint','黃韌帶':'ligamentum flavum','椎板':'lamina','棘突':'spinous process','橫突':'transverse process',
+'椎體':'vertebral body','上終板':'superior endplate','終板':'endplate','椎間盤':'intervertebral disc','髓核':'nucleus pulposus','後方元件':'posterior elements','後下角':'posteroinferior corner','骨髓':'bone marrow',
+'腰薦移行椎':'lumbosacral transitional vertebra','移行椎':'transitional vertebra','薦椎翼':'sacral ala','薦椎':'sacrum','髂骨':'ilium','髂嵴':'iliac crest','第 12 肋骨':'12th rib','肋骨':'rib','非根性':'non-radicular','椎間隙':'disc space','排尿情形':'bladder function','膕旁肌觸診':'hamstring palpation','大腿前側':'anterior thigh','小腿外側與足背':'lateral leg and dorsum of foot','小腿與足部內側':'medial leg and foot','足外側':'lateral foot','多根':'multiple roots','髕腱':'patellar tendon','脫水':'desiccation','退化':'degeneration','感染':'infection','腫瘤':'tumor','硬膜內':'intradural','理學檢查':'physical examination','無力':'weakness','腰薦椎':'lumbosacral spine',
+'椎間盤突出':'disc herniation','後外側突出':'posterolateral disc herniation','極外側突出':'far lateral disc herniation','中央大型脫出':'large central extrusion','中央大型突出':'large central protrusion','中央脫出':'central extrusion','脫出物':'extruded fragment',
+'膨出':'bulge','突出':'protrusion','脫出':'extrusion','游離':'sequestration','後外側':'posterolateral','極外側':'far lateral','孔外':'extraforaminal','孔內':'foraminal','關節下':'subarticular',
+'正中矢狀切面':'midsagittal plane','矢狀切面':'sagittal plane','矢狀':'sagittal','軸切面':'axial plane','軸切':'axial',
+'站立腰椎正側位片':'standing lumbar AP and lateral radiographs','站立正側位片':'standing AP and lateral radiographs','正側位片':'AP and lateral radiographs','站立側位片':'standing lateral radiograph','站立前後位':'standing AP view','站立側位':'standing lateral view',
+'前後位片':'AP radiograph','前後位':'anteroposterior view, AP','斜位片':'oblique radiograph','斜位':'oblique view','屈曲伸展片':'flexion-extension radiographs','全脊椎站立片':'standing full-spine radiograph','全脊椎篩檢':'whole-spine screening','全脊椎片':'full-spine radiograph',
+'顯影劑':'contrast agent','顯影後 T1':'post-contrast T1','脂肪飽和':'fat saturation','環狀強化':'rim enhancement','強化':'enhancement','高訊號':'high signal','等訊號':'isointense signal',
+'蘇格蘭犬':'Scottie dog','項圈':'collar','眨眼貓頭鷹徵象':'winking owl sign',
+'椎間隙感染':'disc space infection','椎間盤炎':'discitis','硬膜外膿瘍':'epidural abscess','膿瘍':'abscess','硬膜外蜂窩組織炎':'epidural phlegmon','化膿性感染':'pyogenic infection',
+'骨質疏鬆骨折':'osteoporotic fracture','骨質疏鬆':'osteoporosis','壓迫性骨折':'compression fracture','轉移':'metastasis','組織球增生症':'histiocytosis','先天缺如':'congenital absence','原發腫瘤':'primary tumor',
+'融合':'fusion','減壓手術':'decompression surgery','保守治療':'conservative treatment','發炎指數':'inflammatory markers','白血球':'white blood cells','乳癌':'breast cancer','糖尿病':'diabetes mellitus','不穩定':'instability'
+};
+const BIRE=new RegExp(Object.keys(BIDICT).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+/* root 底下所有文字節點（不含 SVG、按鈕標籤卡、已有英文者），每個名詞第一次出現時加（English） */
+function BI(root,seen){seen=seen||new Set();if(!root)return seen;
+  root.querySelectorAll('.nobi').forEach(e=>{(e.textContent.match(BIRE)||[]).forEach(k=>{seen.add(k);seen.add('@'+BIDICT[k]);});});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('svg,script,style,.nobi,a')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[];let n;while(n=w.nextNode())ns.push(n);
+  ns.forEach(t=>{const s=t.data;let out='',last=0,m;BIRE.lastIndex=0;
+    while((m=BIRE.exec(s))){const k=m[0],end=m.index+k.length;out+=s.slice(last,end);last=end;
+      const rest=s.slice(end);const nxt=(t.nextSibling&&t.nextSibling.textContent)||'';
+      if(seen.has(k)||seen.has('@'+BIDICT[k]))continue;seen.add(k);seen.add('@'+BIDICT[k]);
+      if(/^\s*（\s*[A-Za-z]/.test(rest)||(!rest&&/^\s*（\s*[A-Za-z]/.test(nxt)))continue;
+      const before=s.slice(0,m.index);const depth=(before.match(/（/g)||[]).length-(before.match(/）/g)||[]).length;
+      if(depth>0){out+=' '+BIDICT[k];continue;}
+      if(rest[0]==='（'){out+='（'+BIDICT[k]+'，';last=end+1;BIRE.lastIndex=end+1;}else out+='（'+BIDICT[k]+'）';}
+    out+=s.slice(last);if(out!==s)t.data=out;});
+  return seen;}
 const N='兩側正常。';
-const ROOTS=['L2','L3','L4','L5','S1','S2 到 S4（馬尾）','多根','非根性'];
+const ROOTS=['L2','L3','L4','L5','S1','S2 到 S4 馬尾','多根','非根性'];
 const SITES=['L3-4 後外側','L4-5 後外側','L4-5 極外側','L5-S1 後外側','L5-S1 極外側','L4-5 中央大型脫出','L4-5 中央與側隱窩狹窄','後方元件（峽部）','椎間盤與相鄰椎體','椎體'];
 const IMGS=[['xr','站立前後位與側位 X 光'],['obl','斜位 X 光'],['flex','屈曲伸展片'],['full','全脊椎站立片'],['mri','腰椎 MRI，不加顯影劑'],['gd','腰椎 MRI，加顯影劑'],['wmri','全脊椎 MRI 篩檢']];
 const TERMS=['膨出','突出','脫出','游離'];
@@ -274,7 +366,7 @@ const CASES=[
  res:{hip:N,quad:N,add:N,ta:N,ehl:'兩側 4 分。',gmed:'兩側 4+ 分。',per:'兩側 4 分。',gs:'兩側單腳墊腳尖跳各只能 2 次。',gmax:'兩側 4+ 分。',sAnt:N,sMed:N,sLat:'兩側感覺遲鈍。',sLft:'兩側感覺遲鈍。',sSad:'肛門周圍三圈的感覺都減退。',knee:'兩側對稱，正常。',ankle:'兩側減弱。',anal:'消失。',slr:'兩側陽性。',ham:'無明顯緊繃。',blad:'解不出小便，下腹部膀胱脹。'},
  key:['sSad','anal','blad'],
  keyWhy:'懷疑馬尾受壓時，一定要查肛門周圍感覺與肛門反射，並問排尿情形。S2 到 S4 是膀胱運動的主要來源。',
- loc:{root:'S2 到 S4（馬尾）',site:'L4-5 中央大型脫出',rootOk:['多根']},
+ loc:{root:'S2 到 S4 馬尾',site:'L4-5 中央大型脫出',rootOk:['多根']},
  locWhy:'兩側 L5 與 S1 都受影響，再加上 S2 到 S4 的感覺、肛門反射與膀胱，代表多條神經根同時受壓。S2 到 S4 位在馬尾內；中央大型突出或中央狹窄會一次壓到多根，因此出現馬鞍區麻木、肛門反射消失與膀胱異常。',
  locSrc:[['neuro','']],
  img:{need:['mri'],bad:['obl','flex','full','gd','wmri'],neu:['xr']},
@@ -439,28 +531,33 @@ function menu(){const d=load();
 function start(i,qList){const c=CASES[i];S={c,i,step:0,done:new Set(),sc:{ex:0,loc:0,img:0,read:0},tries:{},rec:{},queue:qList||null,readSub:0};
   $('#mode').disabled=true;render();location.hash='sim';$('#sim').scrollIntoView();}
 
-function bar(){return `<div class="steps">${STEPS.map((t,k)=>`<div class="${k===S.step?'on':k<S.step?'past':''}">${t}</div>`).join('')}</div><p class="score">病例：${S.c.title}　模式：${mode==='learn'?'學習':'測驗'}　目前得分：${tot()} 分</p>`;}
+function bar(){return `<div class="steps2">${STEPS.map((t,k)=>`<div class="${k===S.step?'on':k<S.step?'past':''}"><span class="n">${'一二三四五'[k]}</span><span class="t">${t.replace(/^.、/,'')}<i class="nobi">${STEPEN[k]}</i></span></div>`).join('')}</div><div class="casebar"><span>病例 ${S.i+1}：${S.c.title}</span><span>${mode==='learn'?'學習模式':'測驗模式'}</span><span class="pts">得分 <b>${tot()}</b> / 10</span></div>`;}
 const tot=()=>Math.round((S.sc.ex+S.sc.loc+S.sc.img+S.sc.read)*10)/10;
 const fbShow=()=>mode==='learn';
 
 function render(){const st=S.step,el=$('#simbody');let h=bar();
   if(st===0)h+=stepExam();if(st===1)h+=stepLoc();if(st===2)h+=stepImg();if(st===3)h+=stepRead();if(st===4)h+=stepExpl();
-  el.innerHTML=h;bind();}
+  el.innerHTML=h;BI(el);bind();}
 
 /* 一、病史與檢查 */
-function stepExam(){const c=S.c;const groups=[...new Set(EXAMS.map(e=>e[0]))];
-  let h=`<h3>病史</h3><p>${c.hist}</p><h3>選擇要做的檢查</h3><p class="cap">勾選後按「做檢查」，只會顯示已做檢查的結果。可以分次加做。</p><div class="exg">`;
-  groups.forEach(g=>{h+=`<fieldset><legend>${g}</legend>${EXAMS.filter(e=>e[0]===g).map(e=>`<label><input type="checkbox" value="${e[1]}" ${S.done.has(e[1])?'checked disabled':''}> ${e[2]}</label>`).join('')}</fieldset>`;});
-  h+=`</div><p><button id="doEx">做檢查</button></p>`;
-  if(S.done.size){h+=`<div class="tbl"><table><tr><th>檢查</th><th>結果</th></tr>${EXAMS.filter(e=>S.done.has(e[1])).map(e=>`<tr><td>${e[2]}</td><td>${c.res[e[1]]||'正常。'}</td></tr>`).join('')}</table></div>`;}
+function stepExam(){const c=S.c;const groups=[...new Set(EXAMS.map(e=>e[0]))];const pf=(typeof PATFIG!=='undefined')&&PATFIG[c.id];
+  let h=`<div class="patient${pf?' hasfig':''}">${pf?`<div class="pfig">${pf.svg}<div class="cap">${pf.cap}</div></div>`:''}<div class="ptxt"><div class="ptag">病史 <i class="nobi">History</i></div><p class="hist">${c.hist}</p></div></div>`;
+  h+=`<h3>選擇要做的檢查 <i class="en nobi">Physical examination</i></h3><p class="cap">點選檢查卡後按「做檢查」，只會顯示做了的檢查結果，可以分次加做。異常結果以紅字標出。</p>`;
+  groups.forEach(g=>{h+=`<div class="exgrp"><div class="exgh">${g}<i class="nobi">${EXG[g]}</i></div><div class="excards">${EXAMS.filter(e=>e[0]===g).map(e=>{const done=S.done.has(e[1]);const r=c.res[e[1]]||'正常。';const ef=(typeof EXFIG!=='undefined')&&EXFIG[e[1]];
+    return `<label class="excard${done?' done':''}${done&&ABN(c.res[e[1]])?' abn':''}"><input type="checkbox" value="${e[1]}" ${done?'checked disabled':''}>${ef?`<span class="exfig">${ef}</span>`:''}<span class="exname nobi"><b>${e[2]}</b><i>${e[3]}</i></span>${e[4]?`<span class="exhow nobi">${e[4]}</span>`:''}${done?`<span class="exres">${r}</span>`:''}</label>`}).join('')}</div></div>`;});
+  h+=`<p class="actions"><button id="doEx" class="pri">做檢查</button></p>`;
+  if(S.done.size){const ab=EXAMS.filter(e=>S.done.has(e[1])&&ABN(c.res[e[1]]));
+    h+=`<div class="fbx"><p><b>已做 ${S.done.size} 項，異常 ${ab.length} 項。</b>${ab.length?ab.map(e=>`${e[2]}：${c.res[e[1]]}`).join(''):'目前做過的檢查都正常。'}</p></div>`;}
   h+=`<details class="card"><summary>定位查表</summary><div class="a">${LOOKUP}</div></details>`;
-  h+=`<p><button id="next0" ${S.done.size?'':'disabled'}>完成檢查，進入定位</button></p>`;return h;}
+  h+=`<p class="actions"><button id="next0" class="pri" ${S.done.size?'':'disabled'}>完成檢查，進入定位</button></p>`;return h;}
 
 /* 二、定位 */
 function stepLoc(){return mcq('root','受影響的是哪一條神經根或哪個部位？',ROOTS)+(S.rec.root!==undefined?mcq('site','推測的病灶位置是？',SITES):'')+(S.rec.site!==undefined?`<p><button id="next">進入選影像</button></p>`:'');}
 /* 三、選影像 */
-function stepImg(){let h=`<h3>要安排哪些影像？（可複選）</h3><div class="exg"><fieldset>${IMGS.map(([k,t])=>`<label><input type="checkbox" value="${k}" ${S.rec.img?'disabled':''} ${S.rec.img&&S.rec.img.includes(k)?'checked':''}> ${t}</label>`).join('')}</fieldset></div>`;
-  if(!S.rec.img)h+=`<p><button id="doImg">送出</button></p>`;else{if(fbShow())h+=imgFb();h+=`<p><button id="next">進入讀片</button></p>`;}return h;}
+const IMGEN={xr:'Standing AP and lateral radiographs',obl:'Oblique radiographs',flex:'Flexion-extension radiographs',full:'Standing full-spine radiograph',mri:'Lumbar MRI without contrast',gd:'Lumbar MRI with gadolinium contrast',wmri:'Whole-spine MRI screening'};
+function stepImg(){let h=`<h3>要安排哪些影像？（可複選）<i class="en nobi">Imaging choice</i></h3><div class="excards">${IMGS.map(([k,t])=>{const on=S.rec.img&&S.rec.img.includes(k);const c=S.c.img;const cls=S.rec.img&&fbShow()?(c.need.includes(k)?(on?' good':' miss'):c.bad.includes(k)&&on?' abn':''):'';
+   return `<label class="excard${S.rec.img?' done':''}${cls}"><input type="checkbox" value="${k}" ${S.rec.img?'disabled':''} ${on?'checked':''}><span class="exname nobi"><b>${t}</b><i>${IMGEN[k]}</i></span></label>`}).join('')}</div>`;
+  if(!S.rec.img)h+=`<p class="actions"><button id="doImg" class="pri">送出</button></p>`;else{if(fbShow())h+=imgFb();h+=`<p class="actions"><button id="next" class="pri">進入讀片</button></p>`;}return h;}
 function imgFb(){const c=S.c,sel=S.rec.img;const miss=c.img.need.filter(k=>!sel.includes(k)),bad=sel.filter(k=>c.img.bad.includes(k));const nm=k=>IMGS.find(x=>x[0]===k)[1];
   return `<div class="fbx"><p>本題得 ${S.sc.img} 分（滿分 2 分）。${miss.length?'漏掉：'+miss.map(nm).join('、')+'。':''}${bad.length?'不必要：'+bad.map(nm).join('、')+'。':''}</p><p>${c.imgWhy}</p>${srcHTML(c.imgSrc)}</div>`;}
 
@@ -539,9 +636,9 @@ function clickAt(k,ev){if(S.rec[k]!==undefined)return;const els=document.element
 function bind(){const st=S.step;
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>answer(b.dataset.q,b.dataset.o));
   const ne=$('#next');if(ne)ne.onclick=()=>{S.step++;render();$('#sim').scrollIntoView();};
-  if(st===0){$('#doEx').onclick=()=>{document.querySelectorAll('.exg input:checked').forEach(i=>S.done.add(i.value));render();};
+  if(st===0){$('#doEx').onclick=()=>{document.querySelectorAll('.excards input:checked').forEach(i=>S.done.add(i.value));render();};
     $('#next0').onclick=()=>{S.sc.ex=S.c.key.every(k=>S.done.has(k))?1:0;S.step=1;render();};}
-  if(st===2&&$('#doImg'))$('#doImg').onclick=()=>{const sel=[...document.querySelectorAll('.exg input:checked')].map(i=>i.value);const c=S.c;
+  if(st===2&&$('#doImg'))$('#doImg').onclick=()=>{const sel=[...document.querySelectorAll('.excards input:checked')].map(i=>i.value);const c=S.c;
     let p=c.img.need.filter(k=>sel.includes(k)).length*(2/c.img.need.length)-sel.filter(k=>c.img.bad.includes(k)).length;S.sc.img=Math.max(0,Math.round(p*10)/10);S.rec.img=sel;render();};
   document.querySelectorAll('[data-seq]').forEach(b=>b.onclick=()=>{S.seqView=b.dataset.seq;render();});
   document.querySelectorAll('.cw').forEach(w=>w.querySelector('svg').addEventListener('click',e=>clickAt(w.dataset.ck,e)));
@@ -556,7 +653,7 @@ function stats(){const d=load();if(!d.hist.length){$('#stats').innerHTML='<p>還
   $('#clr').onclick=()=>{if($('#clr').dataset.ok){save({hist:[]});stats();menu();}else{$('#clr').dataset.ok=1;$('#clr').textContent='再按一次確認清除';}};}
 $('#mode').onchange=e=>{mode=e.target.value;};
 $('#testAll').onclick=()=>{mode='test';$('#mode').value='test';const q=CASES.map((c,i)=>i).sort(()=>Math.random()-0.5);start(q.shift(),q);};
-menu();stats();window.SIM={stepsOf,revealOf,FIG};
+['#how','#order'].forEach(q=>BI(document.querySelector(q)));menu();stats();window.SIM={stepsOf,revealOf,FIG};
 }
 
 </script>
