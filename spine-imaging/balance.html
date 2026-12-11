@@ -82,18 +82,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .score{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><style id="cjk-wrap">.eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}.upd,header nav a,nav a,#bar a{white-space:nowrap}</style><script id="cjk-wbr">(function(){var S=".eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd",H=/\p{Script=Han}/u,seg;try{seg=new Intl.Segmenter("zh-Hant",{granularity:"word"})}catch(e){return}function fix(el){if(el.__w===el.textContent)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())if(H.test(n.data)&&!n.parentNode.closest("svg,script,style"))ns.push(n);ns.forEach(function(t){var d=t.data.replace(/(^|[^A-Za-z0-9.\-])([A-Za-z0-9]{1,3}) (?=\p{Script=Han})/gu,"$1$2\u00a0").replace(/(\p{Script=Han}) (?=[A-Za-z0-9]{1,3}(?![A-Za-z0-9]))/gu,"$1\u00a0");if(d!==t.data)t.data=d});var all=[];ns.forEach(function(t){Array.from(seg.segment(t.data)).forEach(function(x){all.push({t:t,s:x.segment})})});var lh=-1;all.forEach(function(x,i){if(H.test(x.s))lh=i});ns.forEach(function(t){var f=document.createDocumentFragment(),prev="";all.forEach(function(x,i){if(x.t!==t)return;if(prev&&H.test(x.s)&&H.test(prev.slice(-1))&&!(i===lh&&x.s.length<2))f.appendChild(document.createElement("wbr"));f.appendChild(document.createTextNode(x.s));prev=x.s});t.parentNode.replaceChild(f,t)});el.__w=el.textContent}function run(){document.querySelectorAll(S).forEach(fix)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script></head><body>
-
-<div class="wrap">
-<header>
-  <div class="eyebrow">骨科學習筆記 / 脊椎影像 / 矢狀面平衡模擬<!--upd--><span class="upd" style="display:block;white-space:nowrap">最後更新 2026-12-10 08:37（台灣時間）</span><!--/upd--></div>
-  <h1>矢狀面平衡模擬 <span>Sagittal Alignment Simulator</span></h1>
-  <nav>
-    <a href="../">章節目錄</a><a href="./">脊椎影像</a><a href="#sim">模擬</a><a href="#exp">五個實驗</a><a href="#model">模型的假設</a>
-  </nav>
-</header>
-
-<style>
+</style><style id="cjk-wrap">.eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}.upd,header nav a,nav a,#bar a{white-space:nowrap}</style><script id="cjk-wbr">(function(){var S=".eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd",H=/\p{Script=Han}/u,seg;try{seg=new Intl.Segmenter("zh-Hant",{granularity:"word"})}catch(e){return}function fix(el){if(el.__w===el.textContent)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())if(H.test(n.data)&&!n.parentNode.closest("svg,script,style"))ns.push(n);ns.forEach(function(t){var d=t.data.replace(/(^|[^A-Za-z0-9.\-])([A-Za-z0-9]{1,3}) (?=\p{Script=Han})/gu,"$1$2\u00a0").replace(/(\p{Script=Han}) (?=[A-Za-z0-9]{1,3}(?![A-Za-z0-9]))/gu,"$1\u00a0");if(d!==t.data)t.data=d});var all=[];ns.forEach(function(t){Array.from(seg.segment(t.data)).forEach(function(x){all.push({t:t,s:x.segment})})});var lh=-1;all.forEach(function(x,i){if(H.test(x.s))lh=i});ns.forEach(function(t){var f=document.createDocumentFragment(),prev="";all.forEach(function(x,i){if(x.t!==t)return;if(prev&&H.test(x.s)&&H.test(prev.slice(-1))&&!(i===lh&&x.s.length<2))f.appendChild(document.createElement("wbr"));f.appendChild(document.createTextNode(x.s));prev=x.s});t.parentNode.replaceChild(f,t)});el.__w=el.textContent}function run(){document.querySelectorAll(S).forEach(fix)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script><style>
 .simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:820px){.simgrid{grid-template-columns:1fr}}
 .simgrid .fig svg{min-width:0}
@@ -109,7 +98,54 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .st.ok{color:#2a6a2a}.st.warn{color:#8a5a00}.st.fail{color:#b00000}
 .ro tr.grp td{background:#f3f3f3;font-weight:bold;color:#1f3a60}
 #log{font-size:13px;min-height:2.6em;color:#333}
-</style>
+</style><style>
+body{font-size:14px;line-height:1.6;padding-block:12px 24px}
+.wrap{max-width:900px;background:var(--paper);border:1px solid #808080;gap:22px;padding-bottom:0}
+.wrap>section,.wrap>.src{padding-left:18px;padding-right:18px}
+header{background:#1f3a60;color:#fff;border-bottom:3px solid #b8860b;padding:12px 18px 0;gap:6px}
+.eyebrow{color:#cfd8e3;letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:12px}
+h1{font-size:26px;color:#fff;font-weight:bold;font-family:var(--f-display)}
+h1 span{color:#e8d7a8;font-size:18px}
+.lede{color:#dfe6ee;font-size:13px;max-width:none}
+nav{background:#ece9d8;margin:6px -18px 0;padding:4px 18px;border-top:1px solid #808080;gap:2px 0}
+nav a{font-family:var(--f-body);font-size:13px;color:#0033cc!important;text-decoration:underline;border:none!important;border-right:1px solid #999!important;border-radius:0;background:none;padding:0 8px}
+nav a:hover{color:#cc0000!important}
+h2{font-family:var(--f-display);font-size:20px;border-bottom:2px solid #1f3a60;padding-bottom:3px;color:#1f3a60}
+h2 .q{font-family:var(--f-body);font-size:12px;color:#fff;background:#1f3a60;border:none;border-radius:0;padding:0 6px}
+h3{font-size:15px;color:#1f3a60;font-family:var(--f-display)}
+p,ul,ol{max-width:none}
+.fig,.panel{border:2px groove #d0d0d0;border-radius:0}
+.cap{font-size:12px;color:#444}
+.cap b{font-family:var(--f-body);font-weight:bold}
+.clin{background:#fffbe6;border:1px solid #c9b46a;border-left-width:1px;padding:8px 12px}
+.clin .tag{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:bold;color:#7a5a00;font-size:13px}
+table{font-size:13px}
+th{background:#e8e8e8;color:#000;font-family:var(--f-body);font-size:13px;letter-spacing:0;font-weight:normal}
+th,td{border-color:#b0b0b0}
+details.card{border-radius:0;border:1px solid #b0b0b0;background:#fafafa}
+details.card summary::before{border-radius:0;font-family:var(--f-body);background:#1f3a60;color:#fff;border:none}
+details.card[open]{border-color:#1f3a60}
+.qitem{border-radius:0;border:1px solid #b0b0b0}
+.opts button,.scen button{border-radius:2px;background:#f0f0f0;border:1px solid #999;font-family:var(--f-body);font-size:13px;color:#000}
+.opts button.right{border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.scen button[aria-pressed="true"]{border-style:inset;font-weight:bold;color:#900;background:#f0f0f0}
+.score{font-family:var(--f-body);font-size:13px}
+.panel .grp{font-family:var(--f-body)}
+.src{border-top:1px solid #808080;font-size:12px;background:#f0f0f0;padding-top:8px;padding-bottom:8px}
+.term{color:#1f3a60}
+</style><style id="frame">html,body{background:#e4e4e4}body{margin:0!important;padding:12px 8px 24px!important}body>.wrap,body>#page{box-sizing:border-box;max-width:980px!important;width:auto!important;margin:0 auto!important;border:1px solid #808080}body>#page:has(.stage){max-width:1180px!important}.wrap>header,#banner{padding:12px 18px 0!important;margin:0!important}.wrap>header nav{margin:6px -18px 0!important;padding:4px 10px!important}#bar{padding:4px 10px!important}.wrap>*:not(header){padding-left:18px!important;padding-right:18px!important}#main{padding:14px 18px 18px!important}#footer{padding:6px 18px!important}.wrap>header h1,#banner h1{font-size:26px!important;line-height:1.2!important;margin:2px 0 8px!important}.eyebrow{font-size:12px!important}@media (max-width:600px){.wrap>header,#banner{padding:10px 12px 0!important}.wrap>header nav{margin:6px -12px 0!important;padding:4px 4px!important}#bar{padding:4px 4px!important}.wrap>*:not(header){padding-left:12px!important;padding-right:12px!important}#main{padding:12px!important}#footer{padding:6px 12px!important}.wrap>header h1,#banner h1{font-size:24px!important}}</style></head><body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">骨科學習筆記 / 脊椎影像 / 矢狀面平衡模擬<!--upd--><span class="upd" style="display:block;white-space:nowrap">最後更新 2026-12-10 08:37（台灣時間）</span><!--/upd--></div>
+  <h1>矢狀面平衡模擬 <span>Sagittal Alignment Simulator</span></h1>
+  <nav>
+    <a href="../">章節目錄</a><a href="./">脊椎影像</a><a href="#sim">模擬</a><a href="#exp">五個實驗</a><a href="#model">模型的假設</a>
+  </nav>
+</header>
+
+
 
 <section id="sim">
   <h2>模擬</h2>
@@ -353,42 +389,6 @@ stand();draw();
 
 
 
-<style>
-body{font-size:14px;line-height:1.6;padding-block:12px 24px}
-.wrap{max-width:900px;background:var(--paper);border:1px solid #808080;gap:22px;padding-bottom:0}
-.wrap>section,.wrap>.src{padding-left:18px;padding-right:18px}
-header{background:#1f3a60;color:#fff;border-bottom:3px solid #b8860b;padding:12px 18px 0;gap:6px}
-.eyebrow{color:#cfd8e3;letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:12px}
-h1{font-size:26px;color:#fff;font-weight:bold;font-family:var(--f-display)}
-h1 span{color:#e8d7a8;font-size:18px}
-.lede{color:#dfe6ee;font-size:13px;max-width:none}
-nav{background:#ece9d8;margin:6px -18px 0;padding:4px 18px;border-top:1px solid #808080;gap:2px 0}
-nav a{font-family:var(--f-body);font-size:13px;color:#0033cc!important;text-decoration:underline;border:none!important;border-right:1px solid #999!important;border-radius:0;background:none;padding:0 8px}
-nav a:hover{color:#cc0000!important}
-h2{font-family:var(--f-display);font-size:20px;border-bottom:2px solid #1f3a60;padding-bottom:3px;color:#1f3a60}
-h2 .q{font-family:var(--f-body);font-size:12px;color:#fff;background:#1f3a60;border:none;border-radius:0;padding:0 6px}
-h3{font-size:15px;color:#1f3a60;font-family:var(--f-display)}
-p,ul,ol{max-width:none}
-.fig,.panel{border:2px groove #d0d0d0;border-radius:0}
-.cap{font-size:12px;color:#444}
-.cap b{font-family:var(--f-body);font-weight:bold}
-.clin{background:#fffbe6;border:1px solid #c9b46a;border-left-width:1px;padding:8px 12px}
-.clin .tag{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:bold;color:#7a5a00;font-size:13px}
-table{font-size:13px}
-th{background:#e8e8e8;color:#000;font-family:var(--f-body);font-size:13px;letter-spacing:0;font-weight:normal}
-th,td{border-color:#b0b0b0}
-details.card{border-radius:0;border:1px solid #b0b0b0;background:#fafafa}
-details.card summary::before{border-radius:0;font-family:var(--f-body);background:#1f3a60;color:#fff;border:none}
-details.card[open]{border-color:#1f3a60}
-.qitem{border-radius:0;border:1px solid #b0b0b0}
-.opts button,.scen button{border-radius:2px;background:#f0f0f0;border:1px solid #999;font-family:var(--f-body);font-size:13px;color:#000}
-.opts button.right{border-color:var(--ok);color:var(--ok)}
-.opts button.wrong{border-color:var(--bad);color:var(--bad)}
-.scen button[aria-pressed="true"]{border-style:inset;font-weight:bold;color:#900;background:#f0f0f0}
-.score{font-family:var(--f-body);font-size:13px}
-.panel .grp{font-family:var(--f-body)}
-.src{border-top:1px solid #808080;font-size:12px;background:#f0f0f0;padding-top:8px;padding-bottom:8px}
-.term{color:#1f3a60}
-</style>
 
-<style id="frame">html,body{background:#e4e4e4}body{margin:0!important;padding:12px 8px 24px!important}body>.wrap,body>#page{box-sizing:border-box;max-width:980px!important;width:auto!important;margin:0 auto!important;border:1px solid #808080}body>#page:has(.stage){max-width:1180px!important}.wrap>header,#banner{padding:12px 18px 0!important;margin:0!important}.wrap>header nav{margin:6px -18px 0!important;padding:4px 10px!important}#bar{padding:4px 10px!important}.wrap>*:not(header){padding-left:18px!important;padding-right:18px!important}#main{padding:14px 18px 18px!important}#footer{padding:6px 18px!important}.wrap>header h1,#banner h1{font-size:26px!important;line-height:1.2!important;margin:2px 0 8px!important}.eyebrow{font-size:12px!important}@media (max-width:600px){.wrap>header,#banner{padding:10px 12px 0!important}.wrap>header nav{margin:6px -12px 0!important;padding:4px 4px!important}#bar{padding:4px 4px!important}.wrap>*:not(header){padding-left:12px!important;padding-right:12px!important}#main{padding:12px!important}#footer{padding:6px 12px!important}.wrap>header h1,#banner h1{font-size:24px!important}}</style></body></html>
+
+</body></html>
