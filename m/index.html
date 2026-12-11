@@ -60,7 +60,13 @@ const reg=('serviceWorker' in navigator)?navigator.serviceWorker.register('sw.js
 function show(t){$('msg').textContent=t;$('msg').hidden=false;}
 function hex(h){return new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));}
 function b64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
-async function enter(){await reg;await navigator.serviceWorker.ready;location.replace('p/index.html');}
+const Q=new URLSearchParams(location.search);
+const GO=/^[A-Za-z0-9_.-]+\.html(#[A-Za-z0-9_-]*)?$/.test(Q.get('go')||'')?Q.get('go'):'index.html';
+const TRIES=+(Q.get('n')||0);
+async function enter(){
+  if(TRIES>=3){show('離線功能還沒啟用，請關閉 app 再開一次。');return;}
+  await reg;await navigator.serviceWorker.ready;const h=GO.indexOf('#');location.replace('p/'+(h<0?GO:GO.slice(0,h))+(TRIES?'?n='+TRIES:'')+(h<0?'':GO.slice(h)));
+}
 async function tryKey(bits){
   const meta=await (await fetch('d/meta.json',{cache:'no-cache'})).json();
   const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
