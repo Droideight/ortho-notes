@@ -1,6 +1,6 @@
 // 骨科講義手機版：解密並離線提供私人講義
-const VERSION='1d90457ec83f';
-const FILES=["img01-xray.html", "img02-balance.html", "img02-deform.html", "img03-mri.html", "index.html", "ls01-3d.html", "ls01.html", "neuro00.html", "neuro01.html", "sim01-plan.html", "sim01.html"];
+const VERSION='c116ae547795';
+const FILES=["img01-xray.html", "img02-balance.html", "img02-deform.html", "img03-mri.html", "index.html", "ls01-3d.html", "ls01.html", "neuro00.html", "neuro01.html", "neuro02.html", "sim01-plan.html", "sim01.html"];
 const CACHE='ortho-m-'+VERSION;
 const SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','d/meta.json','p/lib/three.min.js','p/lib/OrbitControls.js'];
 const BAR="<div id=\"om-bar\"><button type=\"button\" onclick=\"history.back()\">‹ 上一頁</button><a href=\"index.html\">目錄</a></div><style id=\"om-bar-css\">html{scroll-padding-top:calc(44px + env(safe-area-inset-top))}#om-bar{position:sticky;top:0;z-index:2147483647;display:flex;gap:6px;align-items:center;margin:-12px -8px 12px;padding:calc(5px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 5px calc(8px + env(safe-area-inset-left));background:#ece9d8;border-bottom:1px solid #808080;font:14px \"PMingLiU\",\"新細明體\",\"Times New Roman\",serif}#om-bar>*{font:inherit;line-height:1.2;border-radius:2px;padding:6px 12px;white-space:nowrap}#om-bar button{background:#f0f0f0;color:#000;border:1px solid #808080}#om-bar a{background:#1f3a60;color:#fff;border:1px solid #1f3a60;text-decoration:none}</style>";
