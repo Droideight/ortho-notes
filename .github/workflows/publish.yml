@@ -1,0 +1,73 @@
+name: 發布關卡與部署
+
+# gate 不過，後面的網站部署與 droideight.com 更新都不會執行。
+on:
+  push:
+    branches: [main, 'gate-test/**']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'draft (preview page) or live (real page)'
+        default: live
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-${{ github.ref }}
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查規則
+        run: python3 -I .github/scripts/gate_ci.py
+
+  pages:
+    needs: gate
+    runs-on: ubuntu-latest
+    outputs:
+      source: ${{ steps.src.outputs.source }}
+    environment: ${{ github.ref == 'refs/heads/main' && 'github-pages' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: src
+        name: 看 Pages 的來源設定
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(gh api repos/${{ github.repository }}/pages --jq .build_type || echo unknown)
+          echo "source=$s" >> "$GITHUB_OUTPUT"
+          [ "$s" = workflow ] || echo "::warning::Pages 來源仍是分支（$s），網站會直接從 main 部署，關卡擋不住。到 Settings > Pages > Source 選 GitHub Actions。"
+      - name: 準備網站檔案
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/gate.json
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && steps.src.outputs.source == 'workflow'
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        if: github.ref == 'refs/heads/main' && steps.src.outputs.source == 'workflow'
+
+  wordpress:
+    needs: [gate, pages]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite the WordPress page
+        env:
+          MODE: ${{ github.event.inputs.mode || vars.WP_MODE || 'live' }}
+          WPCOM_CLIENT_ID: ${{ secrets.WPCOM_CLIENT_ID }}
+          WPCOM_CLIENT_SECRET: ${{ secrets.WPCOM_CLIENT_SECRET }}
+          WPCOM_USERNAME: ${{ secrets.WPCOM_USERNAME }}
+          WPCOM_PASSWORD: ${{ secrets.WPCOM_PASSWORD }}
+        run: python3 .github/scripts/wp_sync.py
+      - name: 打開網站確認每一章都看得到
+        if: (github.event.inputs.mode || vars.WP_MODE || 'live') == 'live'
+        run: python3 -I .github/scripts/verify_live.py

@@ -1,0 +1,122 @@
+{
+ "files": {
+  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "index.html": "86eab665f410ef90b1bb4abd3f6b3b61714bdc54066db5d31f726a282941c0e9",
+  "lumbar-sacral/3d.html": "c9f8b0295109db70714448c90ce0a4f80a78e43719a17988c708cb02796e6670",
+  "lumbar-sacral/index.html": "293f30dff10ecd88bc6e6fb3c8e67b60af02c4b6bfe91fbe791db67553178596",
+  "m/d/img01-xray.html.bin": "ee8e418459945c095f31bd1e29433d09428af10cf717e4a0318680a751ce0a23",
+  "m/d/img02-balance.html.bin": "fa5e6fe605686fc0cfdc10749871690c2a61360572be30ef8aaf14a477cbf3fc",
+  "m/d/img02-deform.html.bin": "97899da5e4381614e1fc7020f65bca047ea64a5bb3fdd1f2d6b109e57cc4b88f",
+  "m/d/img03-mri.html.bin": "1d11d00bdb9cf3484b54f8d14a8f08b70e6c3f23e12cc1e172b8310ae747ff9f",
+  "m/d/img04-ctnm.html.bin": "b7967d5f66820cde4e398a9b0871cead47c2a3375c4379c2d7e8587061e7c5cb",
+  "m/d/index.html.bin": "c58586691b95978ac2541ea04191b027c9b768cb73a51d81987616075bd8cbfd",
+  "m/d/ls01-3d.html.bin": "a310f543606053111743a67aa48a9bcbd4e0a6779daa92b7f48a0b647d94a08d",
+  "m/d/ls01.html.bin": "141140456bf8ee40c12d4761cd20a8a82db4aa78ef436cd90fb9c2610276d489",
+  "m/d/meta.json": "75c50c9ff9ae69cd4005dc2f66f70c690f54c7a35ebf757573952bf6f005b89e",
+  "m/d/neuro00.html.bin": "aad35024a8dad9480bea04768c42c9f67095313d4af6253f50c623bda80486b8",
+  "m/d/neuro01.html.bin": "27cb8a0264022a011d544147ed4c02f4390ed2f6e341bbc198f172421d3a2347",
+  "m/d/neuro02.html.bin": "83f746ff84d1459b10dcad4f34c241b03dd35ae3e033dcb44fc7bfda39dd947d",
+  "m/d/sim01-plan.html.bin": "c5722814593f9df4588ca0791761bb12855dddd0e1eee15880e7c047f0f5fe77",
+  "m/d/sim01.html.bin": "74e593c5c38165bc444180140e30cf288ffc5c05f675158e46e9c98130fc05f5",
+  "m/icon-180.png": "ad28bbc16e247af5f535b83859ad8627d07bea63c055f906f0215097ec437f60",
+  "m/icon-512.png": "0791c8bcddc10fbac8d81e1b07e2cfe8aed1c068054166c979d766ef08114359",
+  "m/index.html": "63b7c6914115352e3bc09c83666f2fc84c7b3e44139c820709379ef1296eb974",
+  "m/manifest.webmanifest": "2dabebfceae81d3f4e2e8c1771326f712a83230b426515813c3dc046d5204e98",
+  "m/p/img01-xray.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/img02-balance.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/img02-deform.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/img03-mri.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/img04-ctnm.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/index.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/lib/OrbitControls.js": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
+  "m/p/lib/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+  "m/p/ls01-3d.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/ls01.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/neuro00.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/neuro01.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/neuro02.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/sim01-plan.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/p/sim01.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
+  "m/sw.js": "e857c95e07a3a21a09ff265c24e729d3766cd27b8866cc71d20c0a6d95fc4d89",
+  "neuro-lower/cord-below-t1.html": "54138806a2e2b7b7687922285135fa1a09b3611d7197961f85a05a02e416836b",
+  "neuro-lower/index.html": "4450e03ee3b840e94877087fb0003596525196144897cab0e0e66a1f49ae97e1",
+  "neuro-lower/roots-tracts.html": "8245c979ce2bddcb1cb59e81f0981372b55afbc3f59781cf8e1c3f2127d1c721",
+  "simulator/index.html": "4202fa0f3d6c6a258d99e5597a860c0e2164708a361c74e37d7b6a1e099c03bf",
+  "spine-imaging/balance.html": "eb99ba9a5f53b914148baaa9eeb099544035f2e171e31b9b33fa27f6cfdb562c",
+  "spine-imaging/index.html": "bbcbe3d6d74d621d6dd12574594bd833b0768ed6665e9d0d3dd8ba77d6bec97b",
+  "wp/orthopaedics.html": "1139ddc552d48bdd505bd7319b3ab5880572314ecb5173d0dc423fe69c5c89e8",
+  "wp/target.json": "fa385a01ab137943f35cc80db95b44bf5051a7f4b3ee37967dceabf362e2e247",
+  "wp/thumbs/3d.jpg": "c7721225aa858ba95ea26712c480fa1c089816458a739b0049d7ab5d7ea14ec5",
+  "wp/thumbs/bal.jpg": "96245718e517591df176ef53c13bc4b510ac871b7ef66f12e3717dcd155e66d3",
+  "wp/thumbs/img03.jpg": "22ce7ea511e52214d9bd7561216ecc9c61f0b09b5556d0c4bd898cf8e1f61d31",
+  "wp/thumbs/ls01.jpg": "d5abaca5df73e33b7cfd1d5af5dbf1ff7dc59b935a8b88970a595d006a011a6d",
+  "wp/thumbs/neuro.jpg": "bc7fab2b9de0d07f70459787c6ebe409e60da850322a5ce5f4d511e65531353d",
+  "wp/thumbs/neuro00.jpg": "ca0be4740d7842f3df4d87ebf71cf537df563cbdad9cec260668d7129555a99a",
+  "wp/thumbs/neuro02.jpg": "af9ace9de39e4bb6187ddce1254bd2f6108ed74a1eedbe5993009f2d9a1565e0",
+  "wp/thumbs/sim.jpg": "79c0e3b15cb070deb9bb229059d63b1cff261c90405d49ca2881e0cff5db874e"
+ },
+ "known": [
+  "T4|「幹線」，所以切斷一條神經根壞掉的是一條皮節帶和一組肌節，切",
+  "T4|皮節帶和一組肌節，切斷神經徑壞掉的卻是病灶以下的整片身體。",
+  "T6|加在大腿後側膝上方。屈膝角度書中沒有規定。",
+  "T6|夾窄。Hoppenfeld 原書說峽部完整的滑脫少見，Spi",
+  "T6|書中以枕骨下第 24 節為 L5",
+  "T6|書中建議的下肢神經學檢查順序？",
+  "T6|書中的病例在打釓後，椎間盤周邊強",
+  "T6|頭（眼睛）：椎弓根（原書稱頭）",
+  "T9|zone 2 位於椎弓根下方（神經孔（neural foramen",
+  "T9|前方血管（主動脈（aorta）、下腔靜脈（in",
+  "T9|感覺（皮節（dermatome））",
+  "T9|感覺（皮節（dermatome））",
+  "T9|脛骨前肌（背屈（dorsiflexion）內",
+  "T9|腓骨長短肌（另：腓腸肌，外側膕旁肌（lateral hamstr"
+ ],
+ "one_sided": 0,
+ "pairs": {
+  "05b401e4": [
+   "4477933236ac540d",
+   "371be9d2e725c9ae"
+  ],
+  "17e97238": [
+   "d599e226d5924a83",
+   "c29f3d03b02cbc30"
+  ],
+  "71fea988": [
+   "f9995c0e0140316f",
+   "c29f3d03b02cbc30"
+  ],
+  "74d42f7c": [
+   "1ca656105f495d7b",
+   "c29f3d03b02cbc30"
+  ],
+  "77929c09": [
+   "f64f25ebc39eab4a",
+   "b0b2ece5762e6d3a"
+  ],
+  "7c27cca5": [
+   "d08969529032449b",
+   "2f3e765418e1a4ae"
+  ],
+  "80244d9c": [
+   "3837cc87f623f101",
+   "5f517862f0b7f10c"
+  ],
+  "8aee2ac1": [
+   "8cd71b1673760631",
+   "c29f3d03b02cbc30"
+  ],
+  "df544e46": [
+   "a1b9ee5429d87ec0",
+   "64b608e96bdff5ed"
+  ],
+  "e55a6f6e": [
+   "ac20908ef06acd51",
+   "36e4345c28f0a493"
+  ],
+  "fcffba98": [
+   "e61b1f73fc82d45e",
+   "7ed51753f29c77c6"
+  ]
+ },
+ "time": "2026-12-27 19:18"
+}
