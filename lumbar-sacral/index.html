@@ -151,7 +151,7 @@ details.card[open]{border-color:#1f3a60}
 
 <div class="wrap">
 <header>
-  <h1><!--upd--><small class="upd" title="最後更新（台灣時間）">2026-12-27 19:10</small><!--/upd-->腰薦椎整合筆記</h1>
+  <h1><!--upd--><small class="upd" title="最後更新（台灣時間）">2026-12-27 19:26</small><!--/upd-->腰薦椎整合筆記</h1>
   <nav>
     <a href="../">章節目錄</a><a href="3d.html">3D 模型</a><a href="../neuro-lower/">下肢神經機能階層</a><a href="#ov">總覽</a><a href="#nr">測哪一根</a><a href="#int">整合</a><a href="#quiz">測驗</a>
   </nav>
@@ -203,7 +203,7 @@ details.card[open]{border-color:#1f3a60}
       <tr><td>黃韌帶（ligamentum flavum）</td><td>椎管後壁，連接上下椎板</td><td>肥厚皺折：中央管與 lateral recess，伸展時加重</td></tr>
       <tr><td>椎板、棘突（spinous process）、棘間韌帶、棘上韌帶（supraspinous ligament）</td><td>後方張力帶、肌肉附著、限制屈曲</td><td>減壓手術移除的對象</td></tr>
       <tr><td>硬膜囊與馬尾</td><td>L1-L2 以下容納所有腰、薦、尾神經根</td><td>中央狹窄造成間歇性跛行；大型突出造成馬尾症候群</td></tr>
-      <tr><td>前方血管（主動脈（aorta）、下腔靜脈（inferior vena cava）、分節動脈（segmental artery）、Batson 靜脈叢）</td><td>分節動脈貼著椎體側面走向椎間孔（intervertebral foramen），分支供應腹壁、後方元件與椎管。Batson 叢在椎管內，沒有瓣膜</td><td>腹壓高時，手術出血會往椎管走；腫瘤與感染可沿 Batson 叢轉移到脊椎；前方入路時容易傷到血管</td></tr>
+      <tr><td>前方血管（主動脈 aorta、下腔靜脈 inferior vena cava、分節動脈 segmental artery、Batson 靜脈叢）</td><td>分節動脈貼著椎體側面走向椎間孔（intervertebral foramen），分支供應腹壁、後方元件與椎管。Batson 叢在椎管內，沒有瓣膜</td><td>腹壓高時，手術出血會往椎管走；腫瘤與感染可沿 Batson 叢轉移到脊椎；前方入路時容易傷到血管</td></tr>
       <tr><td>走行根與出口根</td><td>同一層有兩條根：跨過去的是下一號，正在出孔的是同號</td><td>見神經根分區</td></tr>
     </tbody>
   </table>
@@ -233,7 +233,7 @@ const D={
  lf:{g:"後方，骨弓間連接",n:"黃韌帶 ligamentum flavum",f:"連接上下椎板（lamina），構成椎管（spinal canal）後壁，外側延續到 facet 關節囊。",b:"前方即硬膜囊（thecal sac）與 lateral recess 內的走行根（traversing root）；後方為椎板。",x:"肥厚與伸展時往前皺折，造成中央管與 lateral recess 狹窄；前彎時被拉平，所以病人推購物車會舒服。"},
  lamina:{g:"後方元件（posterior elements）",n:"椎板 lamina",f:"後方元件線下三者之一，經 pars 接到椎弓根（pedicle），合成骨弓保護椎管（spinal canal）後方。",b:"前方附著黃韌帶（ligamentum flavum）；外側接 pars 與 facet；中線接棘突（spinous process）。",x:"減壓手術（laminectomy、laminotomy）移除的對象；外側切太多會傷 pars 或 facet。"},
  sp:{g:"後方元件（posterior elements）：骨弓間連接",n:"棘突（spinous process）與棘間，棘上韌帶（supraspinous ligament）",f:"肌肉槓桿與後方張力帶，限制過度屈曲。",b:"兩棘突間為棘間韌帶（interspinous ligament），尖端串著棘上韌帶。",x:"手術時觸診定位層級；後方張力帶受損（例如 flexion-distraction 骨折）影響穩定度。"},
- zone:{g:"定位系統",n:"中央管與側方三區",f:"以椎弓根（pedicle）為參考點，由內到外定位病灶：中央管是硬膜囊（thecal sac）所在區域；zone 1 位於椎弓根內側，SAP 下方（lateral recess）；zone 2 位於椎弓根下方（神經孔（neural foramen））；zone 3 位於椎弓根外側（孔外）。",b:"zone 1 放的是走行根（traversing root），zone 2 與 3 放的是出口根（exiting root）。",x:"同一層的突出，在 zone 1 壓下一號根，在 zone 3 壓同號根。"}
+ zone:{g:"定位系統",n:"中央管與側方三區",f:"以椎弓根（pedicle）為參考點，由內到外定位病灶：中央管是硬膜囊（thecal sac）所在區域；zone 1 位於椎弓根內側，SAP 下方（lateral recess）；zone 2 位於椎弓根下方（神經孔 neural foramen）；zone 3 位於椎弓根外側（孔外）。",b:"zone 1 放的是走行根（traversing root），zone 2 與 3 放的是出口根（exiting root）。",x:"同一層的突出，在 zone 1 壓下一號根，在 zone 3 壓同號根。"}
 };
 const svg=document.getElementById('ovsvg');
 
@@ -258,7 +258,7 @@ document.getElementById('sc-c').onclick=e=>{const on=e.currentTarget.getAttribut
   <p>床邊怎麼測出受壓的神經根，見<a href="../neuro-lower/">下肢神經機能階層</a>。</p>
   <div class="tbl">
   <table>
-    <thead><tr><th>病灶</th><th>受壓的根</th><th>肌肉</th><th>反射</th><th>感覺（皮節（dermatome））</th></tr></thead>
+    <thead><tr><th>病灶</th><th>受壓的根</th><th>肌肉</th><th>反射</th><th>感覺（皮節 dermatome）</th></tr></thead>
     <tbody>
       <tr><td>T12-L1 到 L2-3 後外側，或下一節極外側（T12-L1 層級仍有 conus，可能呈上、下運動神經元混合表現）</td><td><b>L1-L3</b></td><td>髂腰肌（iliopsoas），股四頭肌（quadriceps），內收肌群，都不專屬</td><td>無代表性</td><td>大腿前方斜帶，靠感覺定位</td></tr>
       <tr><td>L3-4 後外側，L4-5 極外側</td><td><b>L4</b></td><td>脛骨前肌（tibialis anterior）</td><td>髕腱反射（patellar tendon reflex）</td><td>小腿與足部內側</td></tr>
