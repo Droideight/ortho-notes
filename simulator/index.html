@@ -148,10 +148,10 @@ button.pri:disabled{background:#c8ccd2;color:#f4f4f4;border-color:#d8d8d8}
 .rootgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:4px}.rootnone{margin-top:6px}.rchip{position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #999;background:#f0f0f0;padding:8px 4px;cursor:pointer;font-size:14px;font-family:"Times New Roman",serif;white-space:nowrap}.rootnone .rchip{font-family:inherit;font-size:13px;white-space:normal}.rchip input{position:absolute;opacity:0;pointer-events:none}.rchip:has(input:checked){background:#1f3a60;border-color:#1f3a60;color:#fff;font-weight:bold}.rchip:has(input:focus-visible){outline:2px solid #b8860b}.rchip.good{background:#2a6a2a!important;border-color:#2a6a2a!important;color:#fff}.rchip.bad{background:#b00000!important;border-color:#b00000!important;color:#fff;text-decoration:line-through}.rchip.miss{border:2px dashed #2a6a2a;color:#2a6a2a;font-weight:bold}@media(max-width:600px){.rootgrid{grid-template-columns:repeat(4,1fr)}}
 .sgrp{font-size:13px;color:#444;margin:8px 0 3px}.zonegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.zchip span{display:flex;flex-direction:column;align-items:center;line-height:1.3;white-space:normal;text-align:center}.zchip small{font-size:11px;font-family:"Times New Roman",serif;opacity:.85}.lvgrid{grid-template-columns:repeat(4,1fr)}.rchip.half{background:#b8860b!important;border-color:#b8860b!important;color:#fff}.rtfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px}.rtfig svg{display:block;width:100%;height:auto;min-width:0}@media(max-width:600px){.zonegrid{grid-template-columns:repeat(2,1fr)}}
 details.fold>summary{cursor:pointer;list-style:none}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary h2::after{content:"展開";margin-left:auto;font-size:12px;font-weight:normal;color:#0033cc;text-decoration:underline;align-self:center}details.fold[open]>summary h2::after{content:"收合"}details.fold[open]>summary{margin-bottom:16px}
-</style><style id="cjk-wrap">.eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}.upd,header nav a,nav a,#bar a{white-space:nowrap}</style><script id="cjk-wbr">(function(){var S=".eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd",H=/\p{Script=Han}/u,seg;try{seg=new Intl.Segmenter("zh-Hant",{granularity:"word"})}catch(e){return}function fix(el){if(el.__w===el.textContent)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())if(H.test(n.data)&&!n.parentNode.closest("svg,script,style"))ns.push(n);ns.forEach(function(t){var d=t.data.replace(/(^|[^A-Za-z0-9.\-])([A-Za-z0-9]{1,3}) (?=\p{Script=Han})/gu,"$1$2\u00a0").replace(/(\p{Script=Han}) (?=[A-Za-z0-9]{1,3}(?![A-Za-z0-9]))/gu,"$1\u00a0");if(d!==t.data)t.data=d});var all=[];ns.forEach(function(t){Array.from(seg.segment(t.data)).forEach(function(x){all.push({t:t,s:x.segment})})});var lh=-1;all.forEach(function(x,i){if(H.test(x.s))lh=i});ns.forEach(function(t){var f=document.createDocumentFragment(),prev="";all.forEach(function(x,i){if(x.t!==t)return;if(prev&&H.test(x.s)&&H.test(prev.slice(-1))&&!(i===lh&&x.s.length<2))f.appendChild(document.createElement("wbr"));f.appendChild(document.createTextNode(x.s));prev=x.s});t.parentNode.replaceChild(f,t)});el.__w=el.textContent}function run(){document.querySelectorAll(S).forEach(fix)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script><style id="frame">html,body{background:#e4e4e4}body{margin:0!important;padding:12px 8px 24px!important}body>.wrap,body>#page{box-sizing:border-box;max-width:980px!important;width:auto!important;margin:0 auto!important;border:1px solid #808080}body>#page:has(.stage){max-width:1180px!important}.wrap>header,#banner{padding:12px 18px 0!important;margin:0!important}.wrap>header nav{margin:6px -18px 0!important;padding:4px 10px!important}#bar{padding:4px 10px!important}.wrap>*:not(header){padding-left:18px!important;padding-right:18px!important}#main{padding:14px 18px 18px!important}#footer{padding:6px 18px!important}.wrap>header h1,#banner h1{font-size:26px!important;line-height:1.2!important;margin:2px 0 8px!important}.eyebrow{font-size:12px!important}.wrap>header h1,#banner h1{position:relative!important;padding-right:120px!important}.upd{position:absolute;right:0;bottom:0;margin:0;font:normal 12px/1.6 "PMingLiU","新細明體","Times New Roman",serif!important;letter-spacing:0!important;color:#cfd8e3!important;white-space:nowrap}@media (max-width:600px){.wrap>header,#banner{padding:10px 12px 0!important}.wrap>header nav{margin:6px -12px 0!important;padding:4px 4px!important}#bar{padding:4px 4px!important}.wrap>*:not(header){padding-left:12px!important;padding-right:12px!important}#main{padding:12px!important}#footer{padding:6px 12px!important}.wrap>header h1,#banner h1{font-size:24px!important;padding-right:0!important;margin:2px 0 4px!important}.wrap>header h1>span,#banner h1>span{display:block!important;margin:3px 0 0!important;padding-right:112px;font-size:17px!important;line-height:1.3!important}.wrap>header h1:not(:has(>span)),#banner h1:not(:has(>span)){padding-right:112px!important}.upd{bottom:1px}}</style></head><body>
+</style><style id="cjk-wrap">.eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}.upd,header nav a,nav a,#bar a{white-space:nowrap}</style><script id="cjk-wbr">(function(){var S=".eyebrow,header h1,#banner h1,header nav a,nav a,#bar a,h2,h3,th,summary,button,label,.code,.info .t,.series h2,.upd",H=/\p{Script=Han}/u,seg;try{seg=new Intl.Segmenter("zh-Hant",{granularity:"word"})}catch(e){return}function fix(el){if(el.__w===el.textContent)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())if(H.test(n.data)&&!n.parentNode.closest("svg,script,style"))ns.push(n);ns.forEach(function(t){var d=t.data.replace(/(^|[^A-Za-z0-9.\-])([A-Za-z0-9]{1,3}) (?=\p{Script=Han})/gu,"$1$2\u00a0").replace(/(\p{Script=Han}) (?=[A-Za-z0-9]{1,3}(?![A-Za-z0-9]))/gu,"$1\u00a0");if(d!==t.data)t.data=d});var all=[];ns.forEach(function(t){Array.from(seg.segment(t.data)).forEach(function(x){all.push({t:t,s:x.segment})})});var lh=-1;all.forEach(function(x,i){if(H.test(x.s))lh=i});ns.forEach(function(t){var f=document.createDocumentFragment(),prev="";all.forEach(function(x,i){if(x.t!==t)return;if(prev&&H.test(x.s)&&H.test(prev.slice(-1))&&!(i===lh&&x.s.length<2))f.appendChild(document.createElement("wbr"));f.appendChild(document.createTextNode(x.s));prev=x.s});t.parentNode.replaceChild(f,t)});el.__w=el.textContent}function run(){document.querySelectorAll(S).forEach(fix)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,50)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();</script><style id="frame">html,body{background:#e4e4e4}body{margin:0!important;padding:12px 8px 24px!important}body>.wrap,body>#page{box-sizing:border-box;max-width:980px!important;width:auto!important;margin:0 auto!important;border:1px solid #808080}body>#page:has(.stage){max-width:1180px!important}.wrap>header,#banner{padding:12px 18px 0!important;margin:0!important}.wrap>header nav{margin:6px -18px 0!important;padding:4px 10px!important}#bar{padding:4px 10px!important}.wrap>*:not(header){padding-left:18px!important;padding-right:18px!important}.wrap>section:last-child{padding-bottom:22px!important}#main{padding:14px 18px 18px!important}#footer{padding:6px 18px!important}.wrap>header h1,#banner h1{font-size:26px!important;line-height:1.2!important;margin:2px 0 8px!important}.eyebrow{font-size:12px!important}.wrap>header h1,#banner h1{position:relative!important;padding-right:120px!important}.upd{position:absolute;right:0;bottom:0;margin:0;font:normal 12px/1.6 "PMingLiU","新細明體","Times New Roman",serif!important;letter-spacing:0!important;color:#cfd8e3!important;white-space:nowrap}@media (max-width:600px){.wrap>header,#banner{padding:10px 12px 0!important}.wrap>header nav{margin:6px -12px 0!important;padding:4px 4px!important}#bar{padding:4px 4px!important}.wrap>*:not(header){padding-left:12px!important;padding-right:12px!important}#main{padding:12px!important}#footer{padding:6px 12px!important}.wrap>header h1,#banner h1{font-size:24px!important;padding-right:0!important;margin:2px 0 4px!important}.wrap>header h1>span,#banner h1>span{display:block!important;margin:3px 0 0!important;padding-right:112px;font-size:17px!important;line-height:1.3!important}.wrap>header h1:not(:has(>span)),#banner h1:not(:has(>span)){padding-right:112px!important}.upd{bottom:1px}}</style></head><body>
 <div class="wrap">
 <header>
-<h1><!--upd--><small class="upd" title="最後更新（台灣時間）">2026-12-12 14:47</small><!--/upd-->臨床讀片模擬器 <span>Clinical Imaging Reading Simulator</span></h1>
+<h1><!--upd--><small class="upd" title="最後更新（台灣時間）">2026-12-27 18:13</small><!--/upd-->臨床讀片模擬器 <span>Clinical Imaging Reading Simulator</span></h1>
 <nav><a href="../">章節目錄</a><a href="../neuro-lower/">下肢神經機能階層</a><a href="../spine-imaging/">脊椎影像</a><a href="#how">使用說明</a><a href="#menu-s">病例選單</a><a href="#sim">模擬區</a><a href="#stat-s">成績與錯題</a><a href="#order">讀片順序</a></nav>
 </header>
 <section id="how"><details class="fold"><summary><h2>使用說明</h2></summary>
@@ -341,7 +341,7 @@ const CASES=[
  locWhy:'伸拇長肌無力與小腿外側、足背感覺遲鈍都屬於 L5，髕腱與跟腱反射正常，所以不是 L4 也不是 S1。神經根在同號椎弓根下方出孔，椎弓根位在椎體上三分之一，所以出口根不經過下方的椎間盤；L4-5 後外側突出壓到的是正要跨過這個椎間盤的 L5 走行根。L5-S1 極外側突出也會壓到 L5 出口根，但較少見，因此只給一半分數。',
  locSrc:[['neuro',''],['ls','']],
  img:{need:['xr','mri'],bad:['obl','flex','full','gd','wmri'],neu:[]},
- imgWhy:'單一節段的根痛先照站立腰椎正側位片，神經根與椎間盤則要靠 MRI。顯影劑主要用於懷疑感染、腫瘤（含硬膜內轉移）或術後；斜位片只在懷疑峽部問題時加照；屈曲伸展片用於懷疑不穩定；全脊椎站立片用於整條脊椎的問題。重要補充：沒有危險徵象的急性根痛，前 6 週通常先保守治療、不照影像；有進行性或嚴重無力、馬尾症狀，或 6 週後仍未改善而考慮手術或介入治療時，才照不加顯影劑的 MRI。本題假設已決定要做影像。',
+ imgWhy:'單一節段的根痛先照站立腰椎正側位片，神經根與椎間盤則要靠 MRI。顯影劑主要用於懷疑感染、腫瘤（含硬膜內轉移）或術後；斜位片只在懷疑峽部問題時加照；屈曲伸展片用於懷疑不穩定；全脊椎站立片用於整條脊椎的問題。沒有危險徵象的急性根痛，前 6 週通常先保守治療、不照影像；有進行性或嚴重無力、馬尾症狀，或 6 週後仍未改善而考慮手術或介入治療時，才照不加顯影劑的 MRI。本題假設已決定要做影像。',
  imgSrc:[['def',''],['mri','']],
  read:{kind:'mri',deg:['L4-5'],level:'L4-5',les:{t:'pl',side:'L'},term:'突出',
   why:'矢狀 T2 上 L4-5 椎間盤變暗，代表脫水退化。正中矢狀切面不經過偏向一側的突出，所以要到 L4-5 軸切面找病灶。軸切面上病人左側在影像右側。椎間盤左後外側有局部凸出，凸出的基底寬於深度，所以是突出。被壓到的是硬膜囊前外側的左側 L5 走行根；已經出孔的 L4 出口根沒有受壓。',
@@ -357,13 +357,13 @@ const CASES=[
  locWhy:'外翻與墊腳尖無力、跟腱反射下降、足外側感覺遲鈍都屬於 S1。L5-S1 後外側突出壓到的是正要跨過這個椎間盤的 S1 走行根；L5 出口根在這一層已經位在椎間孔內，因此通常壓不到。',
  locSrc:[['neuro',''],['ls','']],
  img:{need:['xr','mri'],bad:['obl','flex','full','gd','wmri'],neu:[]},
- imgWhy:'與單側 L5 根痛相同：先照站立腰椎正側位片，再以不加顯影劑的 MRI 看椎間盤與神經根。影像的時機與病例 1 相同（重要補充）。',
+ imgWhy:'與單側 L5 根痛相同：先照站立腰椎正側位片，再以不加顯影劑的 MRI 看椎間盤與神經根。影像的時機與病例 1 相同。',
  imgSrc:[['def',''],['mri','']],
  read:{kind:'mri',deg:['L5-S1'],level:'L5-S1',les:{t:'ext',side:'R'},term:'脫出',
   why:'矢狀 T2 上 L5-S1 椎間盤變暗。L5-S1 軸切面上病人右側在影像左側。凸出部分比它與椎間盤相連的地方寬，也就是頭比脖子寬，所以是脫出。被壓到的是右側 S1 走行根；右側 L5 出口根已經出孔，沒有受壓。',
   src:[['mri','']],
   legend:['脫出的椎間盤','受壓的右側 S1 走行根','右側 L5 出口根，已經出孔，未受壓','硬膜囊']},
- clin:'重要補充：脫出與游離的碎片會往上或往下移位，所以要在矢狀切面上追蹤它的位置。',clinSrc:[['mri','']]},
+ clin:'脫出與游離的碎片會往上或往下移位，所以要在矢狀切面上追蹤它的位置。',clinSrc:[['mri','']]},
 {id:4,title:'腰痛合併排尿困難',
  hist:'52 歲男性，下背痛兩週。昨晚起兩腿都痛，會陰部麻木，今天早上解不出小便。',
  res:{hip:N,quad:N,add:N,ta:N,ehl:'兩側 4 分。',gmed:'兩側 4+ 分。',per:'兩側 4 分。',gs:'兩側單腳墊腳尖跳各只能 2 次。',gmax:'兩側 4+ 分。',sAnt:N,sMed:N,sLat:'兩側感覺遲鈍。',sLft:'兩側感覺遲鈍。',sSad:'肛門周圍三圈的感覺都減退。',knee:'兩側對稱，正常。',ankle:'兩側減弱。',anal:'消失。',slr:'兩側陽性。',ham:'無明顯緊繃。',blad:'解不出小便，下腹部膀胱脹。'},
@@ -373,7 +373,7 @@ const CASES=[
  locWhy:'兩側 L5 與 S1 都受影響，再加上 S2 到 S4 的感覺、肛門反射與膀胱，代表多條神經根同時受壓。S2 到 S4 位在馬尾內；中央大型突出或中央狹窄會一次壓到多根，因此出現馬鞍區麻木、肛門反射消失與膀胱異常。',
  locSrc:[['neuro','']],
  img:{need:['mri'],bad:['obl','flex','full','gd','wmri'],neu:['xr']},
- imgWhy:'要直接看到中央管被壓迫只能靠 MRI，所以 MRI 一項就給滿分。站立正側位片可以照，但不能取代 MRI。重要補充：馬尾症候群要緊急安排 MRI 並評估減壓手術，不應等待。',
+ imgWhy:'要直接看到中央管被壓迫只能靠 MRI，所以 MRI 一項就給滿分。站立正側位片可以照，但不能取代 MRI。馬尾症候群要緊急安排 MRI 並評估減壓手術，不應等待。',
  imgSrc:[['def','']],
  read:{kind:'mri',deg:['L4-5'],level:'L4-5',ext:'L4-5',les:{t:'cen'},term:'脫出',
   why:'矢狀 T2 上 L4-5 椎間盤後方有一團與椎間盤相連的暗色組織，往下延伸超出椎間隙的高度，所以是脫出。L4-5 軸切面上脫出物位在中央，把硬膜囊擠成後方一條新月形，兩側 L5 走行根與其餘馬尾都被擠到後方。',
@@ -389,16 +389,16 @@ const CASES=[
  locWhy:'神經學檢查正常，只有膕旁肌緊繃，所以不是單一神經根受壓。青少年運動後背痛加上膕旁肌緊繃，要想到峽部解離與滑脫；解離最常見於 L5，其次是 L4。',
  locSrc:[['neuro',''],['ls','']],
  img:{need:['xr','obl'],bad:['full','gd','wmri'],neu:['mri','flex']},
- imgWhy:'單一節段問題先照站立正側位片，懷疑峽部問題才加照斜位片。站著照是因為滑脫在站立時加重，平躺時剪力消失而縮回。重要補充：研究顯示斜位片增加的診斷價值有限，輻射卻加倍；正側位片陰性但仍懷疑時，可改做 MRI 或 CT。',
+ imgWhy:'單一節段問題先照站立正側位片，懷疑峽部問題才加照斜位片。站著照是因為滑脫在站立時加重，平躺時剪力消失而縮回。研究顯示斜位片增加的診斷價值有限，輻射卻加倍；正側位片陰性但仍懷疑時，可改做 MRI 或 CT。',
  imgSrc:[['def',''],['xr','']],
  read:{kind:'xr',level:'L5',
   viewQ:{q:'哪一個角度最能把單側峽部單獨展開？',opts:['站立前後位','站立側位','斜位'],a:'斜位',why:'峽部是外側的小骨橋。正面時它疊在椎弓根後方；側位片也常看得到峽部缺損，但左右兩側重疊。轉 45 度後同側的後方元件沿著光束展開，排成蘇格蘭犬。'},
-  gradeQ:{q:'依站立側位片，L5 前滑屬於第幾級？',opts:['一級（25% 以內）','二級（25% 到 50%）','三級（50% 到 75%）','四級（超過 75%）'],a:'一級（25% 以內）',why:'把 S1 上終板分成四等份，L5 後下角落在第一個四分之一以內，所以是一級。分級的名稱 Meyerding 是書外名稱；疼痛與分級不一定相關。'},
+  gradeQ:{q:'依站立側位片，L5 前滑屬於第幾級？',opts:['一級（25% 以內）','二級（25% 到 50%）','三級（50% 到 75%）','四級（超過 75%）'],a:'一級（25% 以內）',why:'把 S1 上終板分成四等份，L5 後下角落在第一個四分之一以內，所以是一級。這套分級稱為 Meyerding 分級；疼痛與分級不一定相關。'},
   why:'斜位片上 L5 的脖子有一條橫過去的暗線，也就是蘇格蘭犬戴上項圈，代表峽部斷裂。峽部位在椎弓根下緣假想線上，上下關節突的力量都經過它，所以斷裂出現在脖子。',
   src:[['xr',''],['ls','']],
-  legend:['鼻子：橫突（重要補充，書中未列鼻子）','耳朵：上關節突','頭（眼睛）：椎弓根（原書稱頭）','脖子：峽部，L5 這裡有項圈','前腳：下關節突','身體：椎板','後腳：對側下關節突','尾巴：棘突'],
+  legend:['鼻子：橫突','耳朵：上關節突','頭（眼睛）：椎弓根（原書稱頭）','脖子：峽部，L5 這裡有項圈','前腳：下關節突','身體：椎板','後腳：對側下關節突','尾巴：棘突'],
   latLegend:['L5 後下角','S1 上終板，黃線分成四等份']},
- clin:'症狀加劇時常合併椎間盤突出，而且位置比骨病變高一節：L5 解離常合併 L4-5 突出，會出現直腿抬高陽性、伸趾無力與足背感覺變差。重要補充：後斜位片主要顯示靠近底片的一側（前斜位則相反），所以左右要各照一張。',clinSrc:[['neuro',''],['xr','']]}
+ clin:'症狀加劇時常合併椎間盤突出，而且位置比骨病變高一節：L5 解離常合併 L4-5 突出，會出現直腿抬高陽性、伸趾無力與足背感覺變差。後斜位片主要顯示靠近底片的一側（前斜位則相反），所以左右要各照一張。',clinSrc:[['neuro',''],['xr','']]}
 ];
 
 const LG=a=>a.map((t,k)=>'①②③④⑤⑥⑦⑧'[k]+' '+t).join('；')+'。';
@@ -407,7 +407,7 @@ CASES.push(
  hist:'58 歲女性，一個月來左側大腿前側到小腿內側疼痛，上下樓梯時左膝無力。排尿正常。',
  res:{ta:'左側 4 分，右側 5 分。',quad:'左側 4+ 分，右側 5 分。',add:'左側 4+ 分，右側 5 分。',sMed:'左側感覺遲鈍，右側正常。',knee:'左側減弱，右側正常。',ankle:'兩側對稱，正常。',slr:'兩側陰性。',gs:'兩側單腳墊腳尖跳各 5 次，正常。'},
  key:['ta','knee','sMed','add'],
- keyWhy:'L4 的肌力、反射與感覺三者合看：脛骨前肌、髕腱反射、小腿與足部內側。重要補充：加測髖內收可以區分 L4 根與股神經，因為內收肌由閉孔神經支配，也來自 L2 到 L4；根病變時內收肌也會弱，股神經病變則不會。',
+ keyWhy:'L4 的肌力、反射與感覺三者合看：脛骨前肌、髕腱反射、小腿與足部內側。加測髖內收可以區分 L4 根與股神經，因為內收肌由閉孔神經支配，也來自 L2 到 L4；根病變時內收肌也會弱，股神經病變則不會。',
  loc:{root:'L4',site:'L4-5 極外側',ok:['L3-4 後外側','L4-5 極外側']},
  locWhy:'脛骨前肌無力、髕腱反射減弱與小腿內側感覺遲鈍一起出現，代表 L4 根。L4 根可以在兩個地方被壓：L3-4 後外側突出壓到 L4 走行根，或 L4-5 極外側突出壓到已經出孔的 L4 出口根。單憑理學檢查分不出這兩處，所以兩個答案都給滿分，要靠影像決定。',
  locSrc:[['neuro',''],['ls','']],
@@ -444,7 +444,7 @@ CASES.push(
    {fig:{f:'ax',o:{level:'L4-5',les:{t:'stn'},deg:1,reveal:true}},cap:'L4-5 軸切 T2，前方在上，病人右側在影像左側。'+LG(['變小的硬膜囊','肥厚的黃韌帶','增生的小面關節，兩側各一','被擠在側隱窩的走行根，兩側各一'])}],
   why:'站立側位片上 L4 相對 L5 往前滑，L4 後下角落在 L5 上終板的第一個四分之一以內。退化性滑脫的後弓完整，會跟著椎體一起往前，因此把椎管夾窄。Hoppenfeld 原書說峽部完整的滑脫少見，Spine Secrets 與現代資料則認為它在中老年 L4-5 常見。軸切面上硬膜囊縮小，後方是肥厚的黃韌帶，兩側是增生的小面關節，走行根被擠在側隱窩。',
   src:[['xr',''],['mri',''],['ls','']]},
- clin:'屈曲伸展片量的是活動節段的活動量；有活動不等於不穩定，判讀錯誤可能導致多餘的融合。重要補充：走路時出現、彎腰或坐下後減輕的腿部痠麻，稱為神經性跛行。',clinSrc:[['xr','']]},
+ clin:'屈曲伸展片量的是活動節段的活動量；有活動不等於不穩定，判讀錯誤可能導致多餘的融合。走路時出現、彎腰或坐下後減輕的腿部痠麻，稱為神經性跛行。',clinSrc:[['xr','']]},
 {id:7,title:'發燒合併持續背痛',
  hist:'50 歲男性，有糖尿病。下背痛兩個月，臥床與止痛藥都無效，最近一週晚上發燒。',
  res:{temp:'38.4°C。',lab:'白血球與發炎指數都上升。',slr:'兩側陰性。',gs:'兩側單腳墊腳尖跳各 5 次，正常。',knee:'兩側對稱，正常。',ankle:'兩側對稱，正常。'},
@@ -459,11 +459,11 @@ CASES.push(
  read:{steps:[
   {t:'click',k:'sag',pts:2,title:'在矢狀切面上點出感染的椎間隙（可切換序列）',seqs:['T1','T2','Gd'],fig:{f:'sag',o:{inf:'L4-5',hit:'L4-5'}},cap:'腰椎正中矢狀切面。前方在左。'},
   {t:'mcq',k:'sig',q:'感染的椎間盤與相鄰椎體，在 T1 與 T2 上的訊號是？',opts:['T1 暗，T2 亮','T1 亮，T2 暗','T1 與 T2 都亮','T1 與 T2 都暗'],a:'T1 暗，T2 亮',why:'發炎使組織含水增加，所以椎間盤與相鄰椎體在 T1 上變暗，在 T2 上變亮。'},
-  {t:'mcq',k:'gd',q:'顯影後 T1 上，椎間盤後方壓迫硬膜囊、均勻強化的團塊代表什麼？',opts:['硬膜外蜂窩組織炎','椎間盤脫出','正常的硬膜外脂肪','腦脊髓液'],a:'硬膜外蜂窩組織炎',why:'書中的病例在打釓後，椎間盤周邊強化，硬膜外團塊均勻強化，代表椎間盤炎合併硬膜外蜂窩組織炎。重要補充：若團塊中央不強化、只有周邊環狀強化，才是已液化的膿瘍。脂肪在脂肪飽和影像上是暗的，腦脊髓液在 T1 上也是暗的。'}],
+  {t:'mcq',k:'gd',q:'顯影後 T1 上，椎間盤後方壓迫硬膜囊、均勻強化的團塊代表什麼？',opts:['硬膜外蜂窩組織炎','椎間盤脫出','正常的硬膜外脂肪','腦脊髓液'],a:'硬膜外蜂窩組織炎',why:'書中的病例在打釓後，椎間盤周邊強化，硬膜外團塊均勻強化，代表椎間盤炎合併硬膜外蜂窩組織炎。若團塊中央不強化、只有周邊環狀強化，才是已液化的膿瘍。脂肪在脂肪飽和影像上是暗的，腦脊髓液在 T1 上也是暗的。'}],
   reveal:['T1','T2','Gd'].map(q=>({fig:{f:'sag',o:{seq:q,inf:'L4-5',hit:'L4-5',reveal:true}},cap:SEQN[q]+'，前方在左。① 感染的 L4-5 椎間隙；② 硬膜外團塊。'})),
   why:'T1 上 L4-5 椎間隙與相鄰的 L4、L5 椎體大範圍變暗，硬膜外團塊壓迫硬膜囊；T2 上椎間盤與相鄰椎體呈高訊號，夾雜等訊號；顯影後椎間盤周邊強化，硬膜外團塊均勻強化。',
   src:[['mri','']]},
- clin:'重要補充：感染會跨過椎間盤侵犯上下兩節，轉移通常保留椎間盤，這是兩者在 MRI 上的重要區別。',clinSrc:[['mri','']]},
+ clin:'感染會跨過椎間盤侵犯上下兩節，轉移通常保留椎間盤，這是兩者在 MRI 上的重要區別。',clinSrc:[['mri','']]},
 {id:8,title:'癌症病史的背痛',
  hist:'70 歲女性，有乳癌與骨質疏鬆病史。兩週前彎腰後開始背痛，晚上也會痛。',
  res:{slr:'兩側陰性。',gs:'兩側單腳墊腳尖跳各 5 次，正常。',knee:'兩側對稱，正常。',ankle:'兩側對稱，正常。'},
@@ -497,14 +497,14 @@ CASES.push(
  imgWhy:'單一節段的根痛先照站立腰椎正側位片，神經根與椎間盤則要靠 MRI。',
  imgSrc:[['def','']],
  read:{steps:[
-  {t:'mcq',k:'cnt',q:'有移行椎時，數腰椎節段最可靠的方法是？',opts:['用全脊椎片由 C2 往下數','只看最下面一對肋骨','由髂嵴的高度往上數','由肚臍的高度判斷'],a:'用全脊椎片由 C2 往下數',why:'書中以枕骨下第 24 節為 L5，並指出只有腰椎片時很難判斷移行椎是第 24 還是第 25 節。腰椎片上習慣由最下面一對肋骨（假設是第 12 肋骨）往下數，但肋骨可能發育不全或多一對（重要補充），所以有移行椎時要用全脊椎片由 C2 往下數。'},
+  {t:'mcq',k:'cnt',q:'有移行椎時，數腰椎節段最可靠的方法是？',opts:['用全脊椎片由 C2 往下數','只看最下面一對肋骨','由髂嵴的高度往上數','由肚臍的高度判斷'],a:'用全脊椎片由 C2 往下數',why:'書中以枕骨下第 24 節為 L5，並指出只有腰椎片時很難判斷移行椎是第 24 還是第 25 節。腰椎片上習慣由最下面一對肋骨（假設是第 12 肋骨）往下數，但肋骨可能發育不全或多一對，所以有移行椎時要用全脊椎片由 C2 往下數。'},
   {t:'click',k:'rib',pts:1,title:'在前後位片上點出第 12 肋骨',fig:{f:'ap',o:{trans:true,hit:'rib'}},cap:'腰椎前後位 X 光。病人右側在影像左側。'},
   {t:'click',k:'trs',pts:1,title:'點出和薦椎翼形成關節的構造',fig:{f:'ap',o:{trans:true,hit:'trans'}},cap:'同一張前後位片。'},
   {t:'mcq',k:'tv',q:'這張片子的診斷是？',opts:['腰薦移行椎','峽部解離','椎弓根影消失','正常變異，不影響手術'],a:'腰薦移行椎',why:'正常時薦椎上方有五節沒有肋骨的腰椎。胚胎時腰薦分界上下移一節，最下面一節的橫突就會像薦椎翼，從橫突肥大、與薦椎成關節到融合都有可能，可以只在單側。'}],
   reveal:[{fig:{f:'ap',o:{trans:true,reveal:true}},cap:'前後位，病人右側在影像左側。'+LG(['第 12 肋骨','病人左側肥大的橫突，與薦椎翼形成關節'])}],
   why:'由最下面一對肋骨（假設是第 12 肋骨）往下數，第五節的病人左側橫突肥大，往下與薦椎翼形成關節，屬於腰薦移行椎。手術前必須正確辨認節段，並把 X 光與 MRI 的數法對齊。',
   src:[['xr','']]},
- clin:'重要補充：全脊椎片從 C2 往下數最可靠。有移行椎時，神經根功能可能與編號差一節，所以要以神經學檢查定出受影響的神經根。',clinSrc:[['xr',''],['neuro','']]}
+ clin:'全脊椎片從 C2 往下數最可靠。有移行椎時，神經根功能可能與編號差一節，所以要以神經學檢查定出受影響的神經根。',clinSrc:[['xr',''],['neuro','']]}
 );
 CASES.sort((a,b)=>a.id-b.id);
 const KN={sub:'皮下脂肪',gut:'腹腔內容物',psoas:'腰大肌',pm:'背側肌群',efat:'硬膜外脂肪',disc:'椎間盤',ffat:'椎間孔脂肪',froot:'出口根',sac:'硬膜囊',trav:'走行根',cauda:'馬尾',facet:'小面關節',lam:'椎板與棘突',lf:'黃韌帶',lesion:'病灶',fat:'皮下脂肪',sp:'棘突',csf:'硬膜囊（腦脊髓液）',conus:'脊髓圓錐',body:'椎體',
