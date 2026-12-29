@@ -51,8 +51,21 @@ jobs:
         if: github.ref == 'refs/heads/main' && steps.src.outputs.source == 'workflow'
         with:
           path: _site
-      - uses: actions/deploy-pages@v4
+      # deploy-pages 有時查不到剛上傳的檔案（actions/deploy-pages#451），只重試部署，不重新上傳。
+      - id: d1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
         if: github.ref == 'refs/heads/main' && steps.src.outputs.source == 'workflow'
+      - if: steps.d1.outcome == 'failure'
+        run: sleep 10
+      - id: d2
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        if: steps.d1.outcome == 'failure'
+      - if: steps.d2.outcome == 'failure'
+        run: sleep 45
+      - uses: actions/deploy-pages@v4
+        if: steps.d2.outcome == 'failure'
 
   wordpress:
     needs: [gate, pages]
@@ -60,6 +73,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 確認新網址打得開
+        run: python3 -I .github/scripts/check_site.py
       - name: Rewrite the WordPress page
         env:
           MODE: ${{ github.event.inputs.mode || vars.WP_MODE || 'live' }}

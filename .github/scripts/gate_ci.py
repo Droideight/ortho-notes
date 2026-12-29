@@ -22,7 +22,7 @@ for f in fs:
     if f.startswith('m/') or not f.endswith(('.html', '.json')):
         continue
     t = open(f, encoding='utf-8').read()
-    if '#k=' in t or re.search(r'ortho-notes/m(/|\b)|href="(\.\./|\./)*m/', t):
+    if '#k=' in t or re.search(r'(ortho-notes|ortho\.droideight\.com)/m(/|\b)|href="(\.\./|\./)*m/', t):
         errs.append(f'{f} 連到私人手機版')
     for s in re.findall(r'claude\.ai/artifact/([A-Za-z0-9]+)', t):
         if s not in PUB:
