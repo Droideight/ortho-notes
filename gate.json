@@ -2,9 +2,9 @@
  "files": {
   ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "CNAME": "3613c31fd38754a4bfd434885047a7b0d9c264ca5377b742d6e63b367d676aae",
-  "index.html": "3b4bcca26a55d377f5788806ae3c9a05097d5fb3e135b1170a35f07de7875a1d",
-  "lumbar-sacral/3d.html": "c9f8b0295109db70714448c90ce0a4f80a78e43719a17988c708cb02796e6670",
-  "lumbar-sacral/index.html": "7c134ae10b0936c8ee1548e3a713a02f43bc0dfd99ff9df4783417cd9bc7d61f",
+  "index.html": "77ff97d8d62218730780fa8bb69eb293a61a45430b3fa82678dca21f1ff3c3fe",
+  "lumbar-sacral/3d.html": "98bbf4b03e434c5e8303aae73dd743c82f8746f48011167a32d7b965795e842d",
+  "lumbar-sacral/index.html": "3948fd39c7604ab511af362add3f833f18b9975e5ee4eed58cfa73b8f534dab7",
   "m/d/img01-xray.html.bin": "eb79ecb4e656e18650026223344c89647a55d0c05471ee27283f79313e3e433c",
   "m/d/img02-balance.html.bin": "4465a01a095220ec30479099e0fccfc141bda574a3cfc9dd747ae8cabd62de13",
   "m/d/img02-deform.html.bin": "4a21fe87ba855dfeb0f373ebbe5771f03f5c559deea597d7fa214784bdf67cf6",
@@ -39,13 +39,13 @@
   "m/p/sim01-plan.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
   "m/p/sim01.html": "cdf7c5f6428d2c60440cc5da09b0143f7d62670063bb2b5e19acc8f764ee8a53",
   "m/sw.js": "6b5e807122d2388f803609681c14452d5fbfaa721f014d82179b8326477b92bc",
-  "neuro-lower/cord-below-t1.html": "ce2cff4d16b9d9b2ad7b3d0b3a3c8370bce832ce2e71ccfb85997055ec846ec7",
-  "neuro-lower/index.html": "dbf936d6022a094698412dc3b66e7d14c6534547a6464a0549a83d2f8d5152f2",
-  "neuro-lower/roots-tracts.html": "d9455e3e1d006736032e83ce6729a8c96b0025c672525c779880dd64e87dc478",
-  "simulator/index.html": "387fb3f253f63d9d63af9923bb00ffd6890c860eaf493f96d134cc0060eb357c",
-  "spine-imaging/balance.html": "eb99ba9a5f53b914148baaa9eeb099544035f2e171e31b9b33fa27f6cfdb562c",
-  "spine-imaging/index.html": "bbcbe3d6d74d621d6dd12574594bd833b0768ed6665e9d0d3dd8ba77d6bec97b",
-  "wp/orthopaedics.html": "6e3fbee3ef535b80ef048d542227b4518f574117b1ee439d7238bcd66dd996f1",
+  "neuro-lower/cord-below-t1.html": "8a3fd2516f881447e7619508c4ea2ac89b4fa36959a6bf117910b7fb41b19705",
+  "neuro-lower/index.html": "822aee5e8c83393e31fde1ef680587598b066691ef00f0b621bfd472b91d3072",
+  "neuro-lower/roots-tracts.html": "2eddb24ef7eb3ae792a59e71de534153e3bf4132c2638b8d567fdff3aa5299b9",
+  "simulator/index.html": "3f414d7afc9523decc5cbd02803c1477dd3cea8c7bdbe4c0af9fac05939780fa",
+  "spine-imaging/balance.html": "87c15c48897961361f14a8b3e142677a3f6f90222dc67b041dbe418ea3d6d299",
+  "spine-imaging/index.html": "d86e648e45d4ee6858bbedd6b38d70a84398b150fd07ac13598eac068da264e6",
+  "wp/orthopaedics.html": "cc871243ca9afd43d5458065f435b7cef78563259156ebb17b67aa2a6e31acd8",
   "wp/target.json": "fa385a01ab137943f35cc80db95b44bf5051a7f4b3ee37967dceabf362e2e247",
   "wp/thumbs/3d.jpg": "c7721225aa858ba95ea26712c480fa1c089816458a739b0049d7ab5d7ea14ec5",
   "wp/thumbs/bal.jpg": "96245718e517591df176ef53c13bc4b510ac871b7ef66f12e3717dcd155e66d3",
@@ -57,52 +57,52 @@
   "wp/thumbs/sim.jpg": "79c0e3b15cb070deb9bb229059d63b1cff261c90405d49ca2881e0cff5db874e"
  },
  "known": [],
- "one_sided": 0,
+ "one_sided": 11,
  "pairs": {
   "05b401e4": [
    "89a437795491ad03",
-   "de895f16f6493e61"
+   "d0732200172344bb"
   ],
   "17e97238": [
    "d599e226d5924a83",
-   "c29f3d03b02cbc30"
+   "0f803dd900496974"
   ],
   "71fea988": [
    "82d6e94388475c1f",
-   "c29f3d03b02cbc30"
+   "0f803dd900496974"
   ],
   "74d42f7c": [
    "cf856e9bcd0a2d0a",
-   "c29f3d03b02cbc30"
+   "0f803dd900496974"
   ],
   "77929c09": [
    "9696065786af0cf2",
-   "716bfd70936f660d"
+   "99503471fbe10178"
   ],
   "7c27cca5": [
    "4e4d2e46190125c2",
-   "5ee9510deaaf94ae"
+   "16f65f9a4fef95a2"
   ],
   "80244d9c": [
    "5b5910382b9a95e2",
-   "20acbd5ef580fd55"
+   "850697b4324d185d"
   ],
   "8aee2ac1": [
    "aed4ae8721991536",
-   "c29f3d03b02cbc30"
+   "0f803dd900496974"
   ],
   "df544e46": [
    "cf012a49f0014dc4",
-   "64b608e96bdff5ed"
+   "f6c388d5b0714dd8"
   ],
   "e55a6f6e": [
    "ac20908ef06acd51",
-   "7fd2e863f22fa287"
+   "8ff651bc63fd523b"
   ],
   "fcffba98": [
    "e61b1f73fc82d45e",
-   "7ed51753f29c77c6"
+   "f0c34efee8177b03"
   ]
  },
- "time": "2026-12-30 02:17"
+ "time": "2027-01-02 02:14"
 }
