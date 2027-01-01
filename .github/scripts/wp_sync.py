@@ -11,6 +11,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 T = json.load(open(os.path.join(ROOT, 'wp', 'target.json')))
 AUTO = open(os.path.join(ROOT, 'wp', 'orthopaedics.html'), encoding='utf-8').read().strip()
+# 換成 droideight.com 的卡片排版（wp_layout.py）。讀不懂目錄格式時照原樣放，不擋更新。
+sys.path.insert(0, HERE)
+try:
+    from wp_layout import restyle
+    AUTO = restyle(AUTO, json.load(open(os.path.join(HERE, 'wp_pics.json'), encoding='utf-8'))).strip()
+except Exception as e:
+    print('::warning::卡片排版失敗，改用原本的目錄：%s' % e)
 MODE = (os.environ.get('MODE') or 'draft').strip().lower()
 PREVIEW_SLUG = 'orthopaedics-preview'
 
